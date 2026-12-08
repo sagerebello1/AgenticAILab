@@ -223,6 +223,18 @@ summary{cursor:pointer;font-weight:600;font-family:var(--head)}
 details p,details li{color:var(--muted);font-size:13.5px}
 .fine{font-size:12.5px;color:var(--faint);margin-top:18px}
 .empty{padding:40px 20px;text-align:center;color:var(--muted)}
+.research{max-width:1120px;margin:0 auto;padding:0 28px 64px}
+.research h2{font-size:18px;font-weight:600;margin-bottom:6px}
+.research .sub{color:var(--muted);font-size:14px;margin:0 0 14px}
+.research-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}
+.research-grid div{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.research-grid small{display:block;color:var(--muted);font-size:12px}
+.research-grid b{font-size:18px;font-variant-numeric:tabular-nums}
+.bars{display:grid;gap:8px;margin-top:12px}
+.bar-row{display:grid;grid-template-columns:150px minmax(0,1fr) 88px;gap:8px;align-items:center;font-size:13px}
+.bar{height:8px;background:var(--soft);border-radius:99px;overflow:hidden}
+.bar span{display:block;height:100%;background:var(--ink)}
+@media (max-width:700px){.research{padding-left:16px;padding-right:16px}.research-grid{grid-template-columns:1fr 1fr}}
 </style>
 
 <header class="top">
@@ -251,6 +263,26 @@ details p,details li{color:var(--muted);font-size:13.5px}
   <aside class="list" id="list" aria-label="Companies being bought"></aside>
   <div><section id="symbolPanel" class="read" aria-live="polite" hidden></section><section id="detail" aria-live="polite"></section></div>
 </main>
+
+<section class="research" id="research" aria-label="Three-model research">
+  <h2>Three-model research</h2>
+  <p class="sub">Deal Radar, Black-Scholes, and a Cox-Ross-Rubinstein binomial tree. A gap between the three prices is a theoretical comparison. It is not proof that one model is more accurate. A realized payoff is the intrinsic value at expiration, not the premium the option traded for.</p>
+  <div id="researchQuality" class="card"><p class="sub">Reading the historical filings…</p></div>
+  <div class="card">
+    <h3>Price the open deal</h3>
+    <p class="sub">Uses the numbers currently on the deal card, including that card’s rate. This is not a historical backtest, and no option quote is filled in.</p>
+    <label for="researchSteps">Binomial steps</label>
+    <input id="researchSteps" type="number" min="1" max="2000" value="100" style="width:88px;margin:0 12px 0 8px">
+    <label for="researchExercise">Exercise</label>
+    <select id="researchExercise" style="margin-left:8px">
+      <option value="european">European</option>
+      <option value="american">American</option>
+    </select>
+    <button class="btn" id="researchPrice" type="button" style="margin-left:12px">Price three ways</button>
+    <div id="researchLive"></div>
+  </div>
+  <div id="researchMetrics" class="card"><p class="sub">No stored historical experiment yet.</p></div>
+</section>
 
 <script>
 /* ---------- Pricing (mirrors pricing.py) ---------- */
@@ -1324,6 +1356,82 @@ function note(msg, err){
   setTimeout(() => el.remove(), 12000);
 }
 
+function researchCount(value){ return value == null ? '0' : String(value); }
+function researchBars(prices){
+  const rows = [['Deal Radar', prices.deal_radar], ['Black-Scholes', prices.black_scholes], ['Binomial', prices.binomial]];
+  const nums = rows.map(row => row[1]).filter(value => value != null && isFinite(value));
+  const top = nums.length ? Math.max.apply(null, nums) : 0;
+  return '<div class="bars">' + rows.map(row => {
+    const width = row[1] == null || !isFinite(row[1]) || top <= 0 ? 0 : Math.max(2, Math.round(100 * row[1] / top));
+    return '<div class="bar-row"><span>' + row[0] + '</span><div class="bar"><span style="width:' + width + '%"></span></div><b class="num">' + (row[1] == null ? 'n/a' : money(row[1])) + '</b></div>';
+  }).join('') + '</div>';
+}
+async function loadResearch(){
+  const box = $('researchQuality');
+  const metrics = $('researchMetrics');
+  try{
+    const quality = await getJson('/api/options/backtest/data-quality', 20000);
+    box.innerHTML = '<h3>What can be tested</h3>'
+      + '<div class="research-grid">'
+      + '<div><small>Verified targets</small><b>' + researchCount(quality.verified_targets) + '</b></div>'
+      + '<div><small>With a post-announcement close</small><b>' + researchCount(quality.valuation_session_after_announcement) + '</b></div>'
+      + '<div><small>Actual option quotes</small><b>' + researchCount(quality.historical_option_quotes) + '</b></div>'
+      + '<div><small>Stored research contracts</small><b>' + researchCount(quality.research_contracts) + '</b></div>'
+      + '</div><p class="sub">' + esc(quality.conclusion || '') + '</p>'
+      + '<p class="fine">Cash terms ' + researchCount(quality.cash_terms) + ', stock terms ' + researchCount(quality.stock_terms)
+      + ', mixed terms ' + researchCount(quality.mixed_terms) + '. Skeleton rows with terms, a later close, and 20 prior closes: '
+      + researchCount(quality.skeleton_for_a_hypothetical_contract) + '. Those rows are not contracts, and no quote was created for them.</p>';
+  }catch(e){
+    box.innerHTML = '<p class="sub">The data-quality report did not load.</p>';
+  }
+  try{
+    const report = await getJson('/api/options/backtest/metrics', 10000);
+    const lines = ['theoretical', 'realized', 'market'].map(name => {
+      const item = report[name] || {};
+      const label = name === 'realized' ? 'Realized payoff' : name === 'market' ? 'Market price' : 'Theoretical';
+      return '<p><b>' + label + '.</b> ' + esc(item.conclusion || 'No run is stored.') + ' Scored ' + researchCount(item.evaluated) + '.</p>';
+    });
+    metrics.innerHTML = '<h3>Stored experiments</h3>' + lines.join('') + '<p class="fine">Theoretical gaps are not accuracy. Realized payoff is not a market quote. Market validation runs only when a historical bid and ask exist.</p>';
+  }catch(e){
+    metrics.innerHTML = '<p class="sub">Stored experiment metrics did not load.</p>';
+  }
+}
+async function priceOpenDeal(){
+  const live = $('researchLive');
+  const deal = DEALS.find(item => item.id === SELECTED);
+  const state = deal && STATE[deal.id];
+  if (!state){
+    live.innerHTML = '<p class="sub">Open a deal first. Nothing was priced.</p>';
+    return;
+  }
+  const body = {
+    steps: num($('researchSteps').value) || 100,
+    exercise: $('researchExercise').value,
+    kind: state.kind, spot: state.spot, strike: state.strike, days: state.days, rate: state.rate,
+    volatility: state.vol, downside: state.downside, days_to_close: state.dtc,
+    p_close: state.pClose, p_pending: state.pPending, consideration: state.consideration,
+    acquisition_price: state.offer,
+    sources: {spot:'deal card', rate:'deal card assumption', volatility:'deal card', downside:'deal card', p_close:'deal card', p_pending:'deal card', days_to_close:'deal card'}
+  };
+  live.innerHTML = '<p class="sub">Pricing the open deal…</p>';
+  try{
+    const priced = await postJson('/api/options/compare-all', body);
+    const gaps = priced.model_differences || {};
+    const bsGap = gaps.black_scholes_vs_binomial || {};
+    live.innerHTML = '<p class="sub">Theoretical comparison of the open deal. Not a historical backtest and not a market-price test.</p>'
+      + researchBars({deal_radar: priced.deal_radar && priced.deal_radar.value, black_scholes: priced.black_scholes && priced.black_scholes.value, binomial: priced.binomial && priced.binomial.value})
+      + '<p class="fine">Black-Scholes versus binomial absolute difference: ' + (bsGap.absolute == null ? 'n/a' : '$' + Math.abs(bsGap.absolute).toLocaleString('en-US', {minimumFractionDigits:4, maximumFractionDigits:4}))
+      + '. Missing inputs: ' + esc((priced.missing || []).join(', ') || 'none') + '.</p>';
+  }catch(e){
+    live.innerHTML = '<p class="sub">The three-model price did not answer.</p>';
+  }
+}
+async function postJson(url, body){
+  const response = await fetch(url, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)});
+  if (!response.ok) throw new Error('HTTP ' + response.status);
+  return response.json();
+}
+
 (async function start(){
   if(location.hash === "#explore"){location.replace("/explore");return;}
   paintList();
@@ -1335,6 +1443,8 @@ function note(msg, err){
   if (incoming && /^[A-Za-z0-9.-]{1,12}$/.test(incoming)) { $('tickerInput').value = incoming; $('lookupForm').requestSubmit(); }
   loadIndices();
   setInterval(loadIndices, 300000);
+  loadResearch();
+  $('researchPrice').addEventListener('click', priceOpenDeal);
   try{
     const st = await getJson('/api/status', 2500);
     STATUS = Object.assign(STATUS, st, {server:true});

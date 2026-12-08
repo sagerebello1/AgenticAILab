@@ -1,0 +1,694 @@
+{
+  "summary": {
+    "evaluated": 20,
+    "excluded": 0,
+    "deal_radar": {
+      "count": 20,
+      "mae": 9.564930320372923,
+      "rmse": 9.871975064586008,
+      "bias": 9.564930320372923
+    },
+    "black_scholes": {
+      "count": 20,
+      "mae": 0.2976684031908526,
+      "rmse": 0.37289663658702005,
+      "bias": 0.15529711726522244
+    },
+    "binomial": {
+      "count": 20,
+      "mae": 0.29753558931186375,
+      "rmse": 0.37473885740112434,
+      "bias": 0.1580473396391971
+    },
+    "by_consideration": {
+      "cash": {
+        "deal_radar": {
+          "count": 20,
+          "mae": 9.564930320372923,
+          "rmse": 9.871975064586008,
+          "bias": 9.564930320372923
+        },
+        "black_scholes": {
+          "count": 20,
+          "mae": 0.2976684031908526,
+          "rmse": 0.37289663658702005,
+          "bias": 0.15529711726522244
+        },
+        "binomial": {
+          "count": 20,
+          "mae": 0.29753558931186375,
+          "rmse": 0.37473885740112434,
+          "bias": 0.1580473396391971
+        }
+      }
+    },
+    "by_kind": {
+      "put": {
+        "deal_radar": {
+          "count": 20,
+          "mae": 9.564930320372923,
+          "rmse": 9.871975064586008,
+          "bias": 9.564930320372923
+        },
+        "black_scholes": {
+          "count": 20,
+          "mae": 0.2976684031908526,
+          "rmse": 0.37289663658702005,
+          "bias": 0.15529711726522244
+        },
+        "binomial": {
+          "count": 20,
+          "mae": 0.29753558931186375,
+          "rmse": 0.37473885740112434,
+          "bias": 0.1580473396391971
+        }
+      }
+    },
+    "exclusion_reasons": {},
+    "conclusion": "Fewer than 30 contracts have all three prices, or one model was not scored. The comparison is inconclusive.",
+    "reference": "historical bid/ask midpoint",
+    "not_used_as_premium": "expiration intrinsic value"
+  },
+  "evaluated_rows": [
+    {
+      "status": "evaluated",
+      "reasons": [],
+      "contract_id": "GILD-2026-02-24-Put-146.00-01",
+      "ticker": "GILD",
+      "consideration": "cash",
+      "kind": "put",
+      "midpoint": 2.6,
+      "errors": {
+        "deal_radar": {
+          "signed": 13.76584933090862,
+          "absolute": 13.76584933090862,
+          "squared": 189.49860780127733
+        },
+        "black_scholes": {
+          "signed": 0.5511549367755051,
+          "absolute": 0.5511549367755051,
+          "squared": 0.30377176433201103
+        },
+        "binomial": {
+          "signed": 0.55339210730846,
+          "absolute": 0.55339210730846,
+          "squared": 0.30624282443129813
+        }
+      },
+      "deal_radar": 16.36584933090862,
+      "black_scholes": 3.151154936775505,
+      "binomial": 3.15339210730846,
+      "claim": "Market-price validation against the historical midpoint. This is not an expiration payoff.",
+      "assumptions_fixed_before_scoring": true
+    },
+    {
+      "status": "evaluated",
+      "reasons": [],
+      "contract_id": "GILD-2026-02-24-Put-146.00-02",
+      "ticker": "GILD",
+      "consideration": "cash",
+      "kind": "put",
+      "midpoint": 3.925,
+      "errors": {
+        "deal_radar": {
+          "signed": 12.276459865216879,
+          "absolute": 12.276459865216879,
+          "squared": 150.7114668222808
+        },
+        "black_scholes": {
+          "signed": 0.5223708055363092,
+          "absolute": 0.5223708055363092,
+          "squared": 0.27287125847665256
+        },
+        "binomial": {
+          "signed": 0.5347042471439858,
+          "absolute": 0.5347042471439858,
+          "squared": 0.28590863191381666
+        }
+      },
+      "deal_radar": 16.20145986521688,
+      "black_scholes": 4.447370805536309,
+      "binomial": 4.459704247143986,
+      "claim": "Market-price validation against the historical midpoint. This is not an expiration payoff.",
+      "assumptions_fixed_before_scoring": true
+    },
+    {
+      "status": "evaluated",
+      "reasons": [],
+      "contract_id": "GILD-2026-02-24-Put-146.00-03",
+      "ticker": "GILD",
+      "consideration": "cash",
+      "kind": "put",
+      "midpoint": 4.0,
+      "errors": {
+        "deal_radar": {
+          "signed": 12.146293424424258,
+          "absolute": 12.146293424424258,
+          "squared": 147.53244395221196
+        },
+        "black_scholes": {
+          "signed": 0.9028902464561881,
+          "absolute": 0.9028902464561881,
+          "squared": 0.8152107971457161
+        },
+        "binomial": {
+          "signed": 0.9172513066430659,
+          "absolute": 0.9172513066430659,
+          "squared": 0.8413499595384116
+        }
+      },
+      "deal_radar": 16.146293424424258,
+      "black_scholes": 4.902890246456188,
+      "binomial": 4.917251306643066,
+      "claim": "Market-price validation against the historical midpoint. This is not an expiration payoff.",
+      "assumptions_fixed_before_scoring": true
+    },
+    {
+      "status": "evaluated",
+      "reasons": [],
+      "contract_id": "GILD-2026-02-24-Put-145.00-04",
+      "ticker": "GILD",
+      "consideration": "cash",
+      "kind": "put",
+      "midpoint": 2.5,
+      "errors": {
+        "deal_radar": {
+          "signed": 12.875504242417735,
+          "absolute": 12.875504242417735,
+          "squared": 165.7786094965171
+        },
+        "black_scholes": {
+          "signed": 0.23225523498697243,
+          "absolute": 0.23225523498697243,
+          "squared": 0.05394249417885378
+        },
+        "binomial": {
+          "signed": 0.2388227746178999,
+          "absolute": 0.2388227746178999,
+          "squared": 0.057036317676192216
+        }
+      },
+      "deal_radar": 15.375504242417735,
+      "black_scholes": 2.7322552349869724,
+      "binomial": 2.7388227746179,
+      "claim": "Market-price validation against the historical midpoint. This is not an expiration payoff.",
+      "assumptions_fixed_before_scoring": true
+    },
+    {
+      "status": "evaluated",
+      "reasons": [],
+      "contract_id": "GILD-2026-02-24-Put-145.00-05",
+      "ticker": "GILD",
+      "consideration": "cash",
+      "kind": "put",
+      "midpoint": 3.965,
+      "errors": {
+        "deal_radar": {
+          "signed": 11.259821395301765,
+          "absolute": 11.259821395301765,
+          "squared": 126.78357785409538
+        },
+        "black_scholes": {
+          "signed": 0.041258209921114286,
+          "absolute": 0.041258209921114286,
+          "squared": 0.0017022398858947334
+        },
+        "binomial": {
+          "signed": 0.030998925991169823,
+          "absolute": 0.030998925991169823,
+          "squared": 0.000960933412606024
+        }
+      },
+      "deal_radar": 15.224821395301765,
+      "black_scholes": 4.006258209921114,
+      "binomial": 3.9959989259911697,
+      "claim": "Market-price validation against the historical midpoint. This is not an expiration payoff.",
+      "assumptions_fixed_before_scoring": true
+    },
+    {
+      "status": "evaluated",
+      "reasons": [],
+      "contract_id": "GILD-2026-02-24-Put-145.00-06",
+      "ticker": "GILD",
+      "consideration": "cash",
+      "kind": "put",
+      "midpoint": 4.6,
+      "errors": {
+        "deal_radar": {
+          "signed": 10.578570252030637,
+          "absolute": 10.578570252030637,
+          "squared": 111.90614857714755
+        },
+        "black_scholes": {
+          "signed": -0.1436411052381299,
+          "absolute": 0.1436411052381299,
+          "squared": 0.020632767114031506
+        },
+        "binomial": {
+          "signed": -0.14662852433929086,
+          "absolute": 0.14662852433929086,
+          "squared": 0.021499924149918012
+        }
+      },
+      "deal_radar": 15.178570252030637,
+      "black_scholes": 4.45635889476187,
+      "binomial": 4.453371475660709,
+      "claim": "Market-price validation against the historical midpoint. This is not an expiration payoff.",
+      "assumptions_fixed_before_scoring": true
+    },
+    {
+      "status": "evaluated",
+      "reasons": [],
+      "contract_id": "GILD-2026-02-24-Put-145.00-07",
+      "ticker": "GILD",
+      "consideration": "cash",
+      "kind": "put",
+      "midpoint": 5.050000000000001,
+      "errors": {
+        "deal_radar": {
+          "signed": 10.051825535180123,
+          "absolute": 10.051825535180123,
+          "squared": 101.03919658969917
+        },
+        "black_scholes": {
+          "signed": 0.3808105404352524,
+          "absolute": 0.3808105404352524,
+          "squared": 0.14501666770658903
+        },
+        "binomial": {
+          "signed": 0.38949150450181236,
+          "absolute": 0.38949150450181236,
+          "squared": 0.15170363207908533
+        }
+      },
+      "deal_radar": 15.101825535180124,
+      "black_scholes": 5.430810540435253,
+      "binomial": 5.439491504501813,
+      "claim": "Market-price validation against the historical midpoint. This is not an expiration payoff.",
+      "assumptions_fixed_before_scoring": true
+    },
+    {
+      "status": "evaluated",
+      "reasons": [],
+      "contract_id": "GILD-2026-02-24-Put-143.00-08",
+      "ticker": "GILD",
+      "consideration": "cash",
+      "kind": "put",
+      "midpoint": 1.82,
+      "errors": {
+        "deal_radar": {
+          "signed": 11.579802475360903,
+          "absolute": 11.579802475360903,
+          "squared": 134.09182536837451
+        },
+        "black_scholes": {
+          "signed": 0.18941342047367749,
+          "absolute": 0.18941342047367749,
+          "squared": 0.03587744385553814
+        },
+        "binomial": {
+          "signed": 0.19520936598248428,
+          "absolute": 0.19520936598248428,
+          "squared": 0.03810669656728349
+        }
+      },
+      "deal_radar": 13.399802475360904,
+      "black_scholes": 2.0094134204736775,
+      "binomial": 2.0152093659824843,
+      "claim": "Market-price validation against the historical midpoint. This is not an expiration payoff.",
+      "assumptions_fixed_before_scoring": true
+    },
+    {
+      "status": "evaluated",
+      "reasons": [],
+      "contract_id": "GILD-2026-02-24-Put-143.00-09",
+      "ticker": "GILD",
+      "consideration": "cash",
+      "kind": "put",
+      "midpoint": 3.22,
+      "errors": {
+        "deal_radar": {
+          "signed": 10.070433011561333,
+          "absolute": 10.070433011561333,
+          "squared": 101.41362104034425
+        },
+        "black_scholes": {
+          "signed": -0.009196810216687279,
+          "absolute": 0.009196810216687279,
+          "squared": 8.458131816176352e-05
+        },
+        "binomial": {
+          "signed": -0.0016281946458502894,
+          "absolute": 0.0016281946458502894,
+          "squared": 2.651017804775549e-06
+        }
+      },
+      "deal_radar": 13.290433011561333,
+      "black_scholes": 3.210803189783313,
+      "binomial": 3.21837180535415,
+      "claim": "Market-price validation against the historical midpoint. This is not an expiration payoff.",
+      "assumptions_fixed_before_scoring": true
+    },
+    {
+      "status": "evaluated",
+      "reasons": [],
+      "contract_id": "GILD-2026-02-24-Put-143.00-10",
+      "ticker": "GILD",
+      "consideration": "cash",
+      "kind": "put",
+      "midpoint": 3.745,
+      "errors": {
+        "deal_radar": {
+          "signed": 9.522484233863445,
+          "absolute": 9.522484233863445,
+          "squared": 90.67770598417788
+        },
+        "black_scholes": {
+          "signed": -0.10200727345174965,
+          "absolute": 0.10200727345174965,
+          "squared": 0.010405483837060029
+        },
+        "binomial": {
+          "signed": -0.08906719092449,
+          "absolute": 0.08906719092449,
+          "squared": 0.007932964499179554
+        }
+      },
+      "deal_radar": 13.267484233863446,
+      "black_scholes": 3.6429927265482505,
+      "binomial": 3.65593280907551,
+      "claim": "Market-price validation against the historical midpoint. This is not an expiration payoff.",
+      "assumptions_fixed_before_scoring": true
+    },
+    {
+      "status": "evaluated",
+      "reasons": [],
+      "contract_id": "GILD-2026-02-24-Put-142.00-11",
+      "ticker": "GILD",
+      "consideration": "cash",
+      "kind": "put",
+      "midpoint": 1.87,
+      "errors": {
+        "deal_radar": {
+          "signed": 10.546264294500677,
+          "absolute": 10.546264294500677,
+          "squared": 111.22369056945986
+        },
+        "black_scholes": {
+          "signed": -0.16668480724928525,
+          "absolute": 0.16668480724928525,
+          "squared": 0.027783824967731376
+        },
+        "binomial": {
+          "signed": -0.16616830625281942,
+          "absolute": 0.16616830625281942,
+          "squared": 0.027611906002930786
+        }
+      },
+      "deal_radar": 12.416264294500676,
+      "black_scholes": 1.7033151927507149,
+      "binomial": 1.7038316937471807,
+      "claim": "Market-price validation against the historical midpoint. This is not an expiration payoff.",
+      "assumptions_fixed_before_scoring": true
+    },
+    {
+      "status": "evaluated",
+      "reasons": [],
+      "contract_id": "GILD-2026-02-24-Put-142.00-12",
+      "ticker": "GILD",
+      "consideration": "cash",
+      "kind": "put",
+      "midpoint": 2.4450000000000003,
+      "errors": {
+        "deal_radar": {
+          "signed": 9.891559014507568,
+          "absolute": 9.891559014507568,
+          "squared": 97.84293973748592
+        },
+        "black_scholes": {
+          "signed": 0.4107607813949343,
+          "absolute": 0.4107607813949343,
+          "squared": 0.16872441953217704
+        },
+        "binomial": {
+          "signed": 0.4062071873779334,
+          "absolute": 0.4062071873779334,
+          "squared": 0.1650042790774915
+        }
+      },
+      "deal_radar": 12.336559014507568,
+      "black_scholes": 2.8557607813949346,
+      "binomial": 2.8512071873779337,
+      "claim": "Market-price validation against the historical midpoint. This is not an expiration payoff.",
+      "assumptions_fixed_before_scoring": true
+    },
+    {
+      "status": "evaluated",
+      "reasons": [],
+      "contract_id": "GILD-2026-02-24-Put-142.00-13",
+      "ticker": "GILD",
+      "consideration": "cash",
+      "kind": "put",
+      "midpoint": 2.6350000000000002,
+      "errors": {
+        "deal_radar": {
+          "signed": 9.693246823240878,
+          "absolute": 9.693246823240878,
+          "squared": 93.95903397626938
+        },
+        "black_scholes": {
+          "signed": 0.6406852687563407,
+          "absolute": 0.6406852687563407,
+          "squared": 0.4104776136013845
+        },
+        "binomial": {
+          "signed": 0.6349928893532546,
+          "absolute": 0.6349928893532546,
+          "squared": 0.40321596952919464
+        }
+      },
+      "deal_radar": 12.328246823240878,
+      "black_scholes": 3.275685268756341,
+      "binomial": 3.269992889353255,
+      "claim": "Market-price validation against the historical midpoint. This is not an expiration payoff.",
+      "assumptions_fixed_before_scoring": true
+    },
+    {
+      "status": "evaluated",
+      "reasons": [],
+      "contract_id": "GILD-2026-02-24-Put-140.00-14",
+      "ticker": "GILD",
+      "consideration": "cash",
+      "kind": "put",
+      "midpoint": 3.31,
+      "errors": {
+        "deal_radar": {
+          "signed": 7.282792337194245,
+          "absolute": 7.282792337194245,
+          "squared": 53.03906422669521
+        },
+        "black_scholes": {
+          "signed": 0.17821202684726467,
+          "absolute": 0.17821202684726467,
+          "squared": 0.031759526513010186
+        },
+        "binomial": {
+          "signed": 0.18178856270231858,
+          "absolute": 0.18178856270231858,
+          "squared": 0.033047081529374814
+        }
+      },
+      "deal_radar": 10.592792337194245,
+      "black_scholes": 3.4882120268472647,
+      "binomial": 3.4917885627023186,
+      "claim": "Market-price validation against the historical midpoint. This is not an expiration payoff.",
+      "assumptions_fixed_before_scoring": true
+    },
+    {
+      "status": "evaluated",
+      "reasons": [],
+      "contract_id": "GILD-2026-02-24-Put-139.00-15",
+      "ticker": "GILD",
+      "consideration": "cash",
+      "kind": "put",
+      "midpoint": 1.27,
+      "errors": {
+        "deal_radar": {
+          "signed": 8.23527605817508,
+          "absolute": 8.23527605817508,
+          "squared": 67.81977175435168
+        },
+        "black_scholes": {
+          "signed": -0.2834675418139452,
+          "absolute": 0.2834675418139452,
+          "squared": 0.08035384726204076
+        },
+        "binomial": {
+          "signed": -0.2794196759672004,
+          "absolute": 0.2794196759672004,
+          "squared": 0.07807535531761528
+        }
+      },
+      "deal_radar": 9.50527605817508,
+      "black_scholes": 0.9865324581860548,
+      "binomial": 0.9905803240327996,
+      "claim": "Market-price validation against the historical midpoint. This is not an expiration payoff.",
+      "assumptions_fixed_before_scoring": true
+    },
+    {
+      "status": "evaluated",
+      "reasons": [],
+      "contract_id": "GILD-2026-02-24-Put-139.00-16",
+      "ticker": "GILD",
+      "consideration": "cash",
+      "kind": "put",
+      "midpoint": 1.9500000000000002,
+      "errors": {
+        "deal_radar": {
+          "signed": 7.610719716980779,
+          "absolute": 7.610719716980779,
+          "squared": 57.92305461043999
+        },
+        "black_scholes": {
+          "signed": 0.003950801423495243,
+          "absolute": 0.003950801423495243,
+          "squared": 1.5608831887892035e-05
+        },
+        "binomial": {
+          "signed": 0.007260185557188992,
+          "absolute": 0.007260185557188992,
+          "squared": 5.2710294324815634e-05
+        }
+      },
+      "deal_radar": 9.56071971698078,
+      "black_scholes": 1.9539508014234954,
+      "binomial": 1.9572601855571892,
+      "claim": "Market-price validation against the historical midpoint. This is not an expiration payoff.",
+      "assumptions_fixed_before_scoring": true
+    },
+    {
+      "status": "evaluated",
+      "reasons": [],
+      "contract_id": "GILD-2026-02-24-Put-139.00-17",
+      "ticker": "GILD",
+      "consideration": "cash",
+      "kind": "put",
+      "midpoint": 1.8499999999999999,
+      "errors": {
+        "deal_radar": {
+          "signed": 7.757926798524718,
+          "absolute": 7.757926798524718,
+          "squared": 60.185428211267975
+        },
+        "black_scholes": {
+          "signed": 0.47589293155369616,
+          "absolute": 0.47589293155369616,
+          "squared": 0.22647408230277094
+        },
+        "binomial": {
+          "signed": 0.46571023233103515,
+          "absolute": 0.46571023233103515,
+          "squared": 0.21688602049782674
+        }
+      },
+      "deal_radar": 9.607926798524717,
+      "black_scholes": 2.325892931553696,
+      "binomial": 2.315710232331035,
+      "claim": "Market-price validation against the historical midpoint. This is not an expiration payoff.",
+      "assumptions_fixed_before_scoring": true
+    },
+    {
+      "status": "evaluated",
+      "reasons": [],
+      "contract_id": "GILD-2026-02-24-Put-136.00-18",
+      "ticker": "GILD",
+      "consideration": "cash",
+      "kind": "put",
+      "midpoint": 0.8150000000000001,
+      "errors": {
+        "deal_radar": {
+          "signed": 5.919572226747054,
+          "absolute": 5.919572226747054,
+          "squared": 35.04133534767507
+        },
+        "black_scholes": {
+          "signed": -0.2888320378787773,
+          "absolute": 0.2888320378787773,
+          "squared": 0.08342394610520745
+        },
+        "binomial": {
+          "signed": -0.2942649622317325,
+          "absolute": 0.2942649622317325,
+          "squared": 0.08659186799724294
+        }
+      },
+      "deal_radar": 6.734572226747054,
+      "black_scholes": 0.5261679621212227,
+      "binomial": 0.5207350377682676,
+      "claim": "Market-price validation against the historical midpoint. This is not an expiration payoff.",
+      "assumptions_fixed_before_scoring": true
+    },
+    {
+      "status": "evaluated",
+      "reasons": [],
+      "contract_id": "GILD-2026-02-24-Put-136.00-19",
+      "ticker": "GILD",
+      "consideration": "cash",
+      "kind": "put",
+      "midpoint": 1.5,
+      "errors": {
+        "deal_radar": {
+          "signed": 5.491823785408129,
+          "absolute": 5.491823785408129,
+          "squared": 30.16012848997447
+        },
+        "black_scholes": {
+          "signed": -0.22235264416031342,
+          "absolute": 0.22235264416031342,
+          "squared": 0.04944069836508296
+        },
+        "binomial": {
+          "signed": -0.21645208307149022,
+          "absolute": 0.21645208307149022,
+          "squared": 0.046851504265987304
+        }
+      },
+      "deal_radar": 6.991823785408129,
+      "black_scholes": 1.2776473558396866,
+      "binomial": 1.2835479169285098,
+      "claim": "Market-price validation against the historical midpoint. This is not an expiration payoff.",
+      "assumptions_fixed_before_scoring": true
+    },
+    {
+      "status": "evaluated",
+      "reasons": [],
+      "contract_id": "GILD-2026-02-24-Put-135.00-20",
+      "ticker": "GILD",
+      "consideration": "cash",
+      "kind": "put",
+      "midpoint": 1.595,
+      "errors": {
+        "deal_radar": {
+          "signed": 4.742381585913627,
+          "absolute": 4.742381585913627,
+          "squared": 22.490183106412648
+        },
+        "black_scholes": {
+          "signed": -0.20753063924741366,
+          "absolute": 0.20753063924741366,
+          "squared": 0.04306896622644015
+        },
+        "binomial": {
+          "signed": -0.20125355929379252,
+          "absolute": 0.20125355929379252,
+          "squared": 0.04050299512842006
+        }
+      },
+      "deal_radar": 6.337381585913627,
+      "black_scholes": 1.3874693607525863,
+      "binomial": 1.3937464407062075,
+      "claim": "Market-price validation against the historical midpoint. This is not an expiration payoff.",
+      "assumptions_fixed_before_scoring": true
+    }
+  ]
+}

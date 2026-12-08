@@ -13,6 +13,17 @@ Routes
   POST /api/quote        same fields as JSON
   GET  /api/quote/live   same, and fill a missing price from Yahoo's public chart.
                          news=1 adds Yahoo's public headline feed.
+  POST /api/options/compare      one contract, both models, same inputs
+  POST /api/options/compare-all  Deal Radar, Black-Scholes, and the binomial tree
+  POST /api/options/sensitivity  one assumption moved at a time
+  POST /api/options/backtest     score stored option quotes, if any exist
+  POST /api/options/backtest/theoretical  three model prices, not an accuracy test
+  POST /api/options/backtest/realized     prices against the expiration payoff
+  POST /api/options/backtest/market       prices against a stored bid/ask midpoint
+  GET  /api/options/backtest     metrics from the latest stored quote run
+  GET  /api/options/backtest/results  rows from the latest stored run
+  GET  /api/options/backtest/metrics  metrics for the three research experiments
+  GET  /api/options/backtest/data-quality  what the filings database can support
 """
 import copy
 import json
@@ -33,10 +44,13 @@ import features
 import market
 import model as model_mod
 import news
+import model_comparison
+import option_comparison
 import options
 import quote
 import terms
 import workflow
+from historical import option_backtest, research_backtest
 from predictive.status import public_status as research_status
 
 
@@ -510,6 +524,17 @@ class Handler(BaseHTTPRequestHandler):
             return self._quote(q, live=True)
         if url.path == "/api/options/status":
             return self._send(200, options.CHAIN)
+        if url.path == "/api/options/backtest/metrics":
+            return self._research_metrics()
+        if url.path == "/api/options/backtest/data-quality":
+            return self._research_quality()
+        if url.path == "/api/options/backtest":
+            return self._backtest_report()
+        if url.path == "/api/options/backtest/results":
+            experiment = (q.get("experiment") or [""])[0]
+            if experiment in research_backtest.EXPERIMENTS:
+                return self._research_rows(experiment, q)
+            return self._backtest_rows(q)
         if url.path == "/api/enrich":
             return self._send(200, {"configured": False, "company": None,
                                     "error": "Dealroom is a paid data service and is not called."})
@@ -519,6 +544,29 @@ class Handler(BaseHTTPRequestHandler):
         url = urllib.parse.urlparse(self.path)
         if url.path == "/api/options":
             return self._options_research(self._json_body())
+        if url.path == "/api/options/compare":
+            body = self._json_body()
+            if body is not None:
+                return self._send(200, option_comparison.compare(body))
+            return
+        if url.path == "/api/options/compare-all":
+            body = self._json_body()
+            if body is not None:
+                return self._send(200, self._compare_all(body))
+            return
+        if url.path in ("/api/options/backtest/theoretical", "/api/options/backtest/realized", "/api/options/backtest/market"):
+            body = self._json_body()
+            if body is not None:
+                return self._research_post(url.path.rsplit("/", 1)[-1], body)
+            return
+        if url.path == "/api/options/sensitivity":
+            body = self._json_body()
+            if body is not None:
+                assumptions = body.get("assumptions") if isinstance(body.get("assumptions"), dict) else body
+                return self._send(200, option_comparison.sensitivity(assumptions, body.get("grids")))
+            return
+        if url.path == "/api/options/backtest":
+            return self._backtest_run()
         if url.path not in ("/api/quote", "/api/quote/live"):
             return self._send(404, {"error": "not found"})
         body = self._json_body()
@@ -545,6 +593,203 @@ class Handler(BaseHTTPRequestHandler):
             self._send(400, {"error": "Body must be a JSON object."})
             return None
         return body
+
+    def _open_backtest(self):
+        deals = option_backtest.open_deals_readonly()
+        quotes = option_backtest.open_quotes()
+        if deals is None:
+            self._send(200, {
+                "evaluated": 0, "excluded": 0, "quotes": 0, "stored": False,
+                "reason": "The historical database is not on this machine. No comparison was scored.",
+            })
+            return None, None
+        if quotes is None:
+            deals.close()
+            self._send(200, {
+                "evaluated": 0, "excluded": 0, "quotes": 0, "stored": False,
+                "reason": "No option quote database has been ingested. The filings database was not modified.",
+            })
+            return None, None
+        return deals, quotes
+
+    def _backtest_run(self):
+        deals, quotes = self._open_backtest()
+        if deals is None:
+            return
+        try:
+            return self._send(200, option_backtest.run_separated(deals, quotes))
+        finally:
+            deals.close()
+            quotes.close()
+
+    def _backtest_report(self):
+        deals, quotes = self._open_backtest()
+        if deals is None:
+            return
+        try:
+            summary, _rows = option_backtest.stored_report(quotes)
+            if summary.get("reason") == "No comparison run has been stored.":
+                summary, _rows = option_backtest.assess_separated(deals, quotes)
+                summary["stored"] = False
+            return self._send(200, summary)
+        finally:
+            deals.close()
+            quotes.close()
+
+    def _backtest_rows(self, q):
+        deals, quotes = self._open_backtest()
+        if deals is None:
+            return
+        deals.close()
+        try:
+            try:
+                limit = int((q.get("limit") or ["50"])[0])
+            except ValueError:
+                limit = 50
+            limit = min(200, max(1, limit))
+            _summary, rows = option_backtest.stored_report(quotes)
+            public = []
+            for row in rows[:limit]:
+                public.append({
+                    "contract_symbol": row.get("contract_symbol"),
+                    "ticker": row.get("ticker"),
+                    "kind": row.get("kind"),
+                    "consideration": row.get("consideration"),
+                    "valuation_at": row.get("valuation_at"),
+                    "status": row.get("status"),
+                    "reasons": row.get("reasons"),
+                    "stock_price": row.get("stock_price"),
+                    "strike": row.get("strike"),
+                    "expiration": row.get("expiration"),
+                    "bid": row.get("bid"),
+                    "ask": row.get("ask"),
+                    "midpoint": row.get("midpoint"),
+                    "volatility": row.get("volatility"),
+                    "volatility_source": row.get("volatility_source"),
+                    "rate": row.get("rate"),
+                    "deal_radar_value": row.get("deal_radar_value"),
+                    "black_scholes_value": row.get("black_scholes_value"),
+                    "deal_radar_absolute": row.get("deal_radar_absolute"),
+                    "black_scholes_absolute": row.get("black_scholes_absolute"),
+                    "smaller_absolute_error": row.get("smaller_absolute_error"),
+                    "bucket": row.get("bucket"),
+                    "model_version": row.get("model_version"),
+                    "calculated_at": row.get("calculated_at"),
+                })
+            return self._send(200, {"rows": public})
+        finally:
+            quotes.close()
+
+    def _compare_all(self, body):
+        assumptions = body.get("assumptions") if isinstance(body.get("assumptions"), dict) else dict(body)
+        assumptions.pop("steps", None)
+        assumptions.pop("exercise", None)
+        assumptions.pop("assumptions", None)
+        return model_comparison.compare_all(assumptions, steps=body.get("steps", 100), exercise=body.get("exercise") or "european")
+
+    def _quote_count(self):
+        quotes = option_backtest.open_quotes()
+        if quotes is None:
+            return 0
+        try:
+            return quotes.execute("SELECT COUNT(*) FROM option_chain_quotes").fetchone()[0]
+        finally:
+            quotes.close()
+
+    def _research_db(self):
+        from historical.research_store import RESEARCH_DATABASE, connect
+        if not os.path.exists(RESEARCH_DATABASE):
+            return None
+        return connect(RESEARCH_DATABASE)
+
+    def _research_quality(self):
+        research = self._research_db()
+        try:
+            return self._send(200, research_backtest.quality(quote_count=self._quote_count(), research_conn=research))
+        finally:
+            if research is not None:
+                research.close()
+
+    def _research_metrics(self):
+        research = self._research_db()
+        if research is None:
+            return self._send(200, {"theoretical": {"evaluated": 0, "conclusion": "No run is stored."},
+                                     "realized": {"evaluated": 0, "conclusion": "No run is stored."},
+                                     "market": {"evaluated": 0, "conclusion": "No run is stored."}})
+        try:
+            return self._send(200, research_backtest.stored_metrics(research))
+        finally:
+            research.close()
+
+    def _research_rows(self, experiment, q):
+        from historical.research_store import latest_results
+        research = self._research_db()
+        if research is None:
+            return self._send(200, {"experiment": experiment, "rows": [], "reason": "No research run is stored."})
+        try:
+            limit = 50
+            try:
+                limit = min(200, max(1, int((q.get("limit") or ["50"])[0])))
+            except ValueError:
+                limit = 50
+            _run, rows = latest_results(research, experiment)
+            return self._send(200, {"experiment": experiment, "rows": rows[:limit]})
+        finally:
+            research.close()
+
+    def _research_post(self, experiment, body):
+        from historical.research_store import connect
+        contracts = body.get("contracts")
+        research = self._research_db()
+        try:
+            if not isinstance(contracts, list):
+                contracts = []
+                if research is not None:
+                    from historical.research_store import contracts as load_contracts
+                    for row in load_contracts(research):
+                        contracts.append(dict(row))
+            if not contracts:
+                return self._send(200, {
+                    "experiment": experiment, "evaluated": 0, "excluded": 0, "rows": [],
+                    "reason": "No research contract is stored. No price was invented.",
+                })
+            summary, rows = research_backtest.execute(experiment, contracts, steps=body.get("steps", 100), exercise=body.get("exercise") or "european")
+            if body.get("store"):
+                if research is None:
+                    research = connect()
+                summary = research_backtest.store_run(research, experiment, summary, rows)
+            public = []
+            for row in rows[:50]:
+                item = {
+                    "contract_id": row.get("contract_id"),
+                    "ticker": row.get("ticker"),
+                    "kind": row.get("kind"),
+                    "origin": row.get("origin"),
+                    "outcome": row.get("outcome"),
+                    "status": row.get("status"),
+                    "reasons": row.get("reasons"),
+                }
+                prices = row.get("prices") or {}
+                if prices:
+                    item["deal_radar"] = (prices.get("deal_radar") or {}).get("value")
+                    item["black_scholes"] = (prices.get("black_scholes") or {}).get("value")
+                    item["binomial"] = (prices.get("binomial") or {}).get("value")
+                    item["model_differences"] = prices.get("model_differences")
+                if row.get("errors"):
+                    item["errors"] = row["errors"]
+                if row.get("realized"):
+                    item["payoff"] = row["realized"].get("payoff")
+                    item["claim"] = row["realized"].get("claim")
+                if row.get("market"):
+                    item["midpoint"] = row["market"].get("midpoint")
+                    item["claim"] = row["market"].get("claim")
+                public.append(item)
+            summary = dict(summary)
+            summary["rows"] = public
+            return self._send(200, summary)
+        finally:
+            if research is not None:
+                research.close()
 
     def _options_research(self, body):
         if body is None:

@@ -1,0 +1,146 @@
+{
+  "source": "https://www.dolthub.com/api/v1alpha1/post-no-preference/options/master",
+  "sql": "SELECT expiration, strike, call_put, bid, ask FROM option_chain WHERE act_symbol='GILD' AND date='2026-02-24' AND call_put='Put' AND strike>=110 AND strike<=147 ORDER BY strike DESC LIMIT 20",
+  "rows": [
+    {
+      "expiration": "2026-03-13",
+      "strike": "146.00",
+      "call_put": "Put",
+      "bid": "1.95",
+      "ask": "3.25"
+    },
+    {
+      "expiration": "2026-03-27",
+      "strike": "146.00",
+      "call_put": "Put",
+      "bid": "3.35",
+      "ask": "4.50"
+    },
+    {
+      "expiration": "2026-04-02",
+      "strike": "146.00",
+      "call_put": "Put",
+      "bid": "3.10",
+      "ask": "4.90"
+    },
+    {
+      "expiration": "2026-03-13",
+      "strike": "145.00",
+      "call_put": "Put",
+      "bid": "2.15",
+      "ask": "2.85"
+    },
+    {
+      "expiration": "2026-03-27",
+      "strike": "145.00",
+      "call_put": "Put",
+      "bid": "2.98",
+      "ask": "4.95"
+    },
+    {
+      "expiration": "2026-04-02",
+      "strike": "145.00",
+      "call_put": "Put",
+      "bid": "3.30",
+      "ask": "5.90"
+    },
+    {
+      "expiration": "2026-04-17",
+      "strike": "145.00",
+      "call_put": "Put",
+      "bid": "4.70",
+      "ask": "5.40"
+    },
+    {
+      "expiration": "2026-03-13",
+      "strike": "143.00",
+      "call_put": "Put",
+      "bid": "1.37",
+      "ask": "2.27"
+    },
+    {
+      "expiration": "2026-03-27",
+      "strike": "143.00",
+      "call_put": "Put",
+      "bid": "2.29",
+      "ask": "4.15"
+    },
+    {
+      "expiration": "2026-04-02",
+      "strike": "143.00",
+      "call_put": "Put",
+      "bid": "2.54",
+      "ask": "4.95"
+    },
+    {
+      "expiration": "2026-03-13",
+      "strike": "142.00",
+      "call_put": "Put",
+      "bid": "1.28",
+      "ask": "2.46"
+    },
+    {
+      "expiration": "2026-03-27",
+      "strike": "142.00",
+      "call_put": "Put",
+      "bid": "1.79",
+      "ask": "3.10"
+    },
+    {
+      "expiration": "2026-04-02",
+      "strike": "142.00",
+      "call_put": "Put",
+      "bid": "1.82",
+      "ask": "3.45"
+    },
+    {
+      "expiration": "2026-04-17",
+      "strike": "140.00",
+      "call_put": "Put",
+      "bid": "2.97",
+      "ask": "3.65"
+    },
+    {
+      "expiration": "2026-03-13",
+      "strike": "139.00",
+      "call_put": "Put",
+      "bid": "0.42",
+      "ask": "2.12"
+    },
+    {
+      "expiration": "2026-03-27",
+      "strike": "139.00",
+      "call_put": "Put",
+      "bid": "1.16",
+      "ask": "2.74"
+    },
+    {
+      "expiration": "2026-04-02",
+      "strike": "139.00",
+      "call_put": "Put",
+      "bid": "0.82",
+      "ask": "2.88"
+    },
+    {
+      "expiration": "2026-03-13",
+      "strike": "136.00",
+      "call_put": "Put",
+      "bid": "0.28",
+      "ask": "1.35"
+    },
+    {
+      "expiration": "2026-03-27",
+      "strike": "136.00",
+      "call_put": "Put",
+      "bid": "0.26",
+      "ask": "2.74"
+    },
+    {
+      "expiration": "2026-04-02",
+      "strike": "135.00",
+      "call_put": "Put",
+      "bid": "0.61",
+      "ask": "2.58"
+    }
+  ]
+}
