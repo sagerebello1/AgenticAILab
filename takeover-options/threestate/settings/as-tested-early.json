@@ -1,0 +1,57 @@
+{
+ "name": "as-tested-early",
+ "description": "Trained on the 251 deals agreed from January 2004 to June 2011 (the paper's main test; scored on the 251 later deals).",
+ "model": "three-state model, constant-rate timing (the paper's MRS-hazard)",
+ "timing": {
+  "mu": -1.4500913741818273,
+  "s": 0.5416002596265678,
+  "note": "log-years; the mean wait is exp(mu + s^2/2 + lth)"
+ },
+ "priors": {
+  "phi": [
+   -0.034763,
+   0.188462
+  ],
+  "lsb": [
+   -0.097321,
+   0.409942
+  ],
+  "lth": [
+   0.220605,
+   0.709349
+  ],
+  "lsp": [
+   -2.813004,
+   0.534571
+  ],
+  "lps": [
+   -4.143275,
+   1.662017
+  ],
+  "lhz": [
+   -2.2809,
+   0.5
+  ]
+ },
+ "prior_weight": 0.5,
+ "s_J": 0.05,
+ "raise_size": 0.1,
+ "close_width": 0.004,
+ "fallback_cap": 0.98,
+ "free": [
+  "phi",
+  "lsb",
+  "lth",
+  "lsp",
+  "lps",
+  "lhz"
+ ],
+ "phi_slope": 0.0,
+ "trained_on": {
+  "deals": 251,
+  "calibration_days": 5288,
+  "weak_fits": 5095,
+  "duration_law_deals": 336,
+  "source": "OptionMetrics, CRSP and SDC via WRDS"
+ }
+}

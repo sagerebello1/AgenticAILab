@@ -1,0 +1,880 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Takeover options</title>
+<meta name="claude:search" content="A live board of pending US takeovers whose option prices are read through a three-state model: each deal's chance of closing, its fallback price if it breaks, and the expected wait. Pick a deal to see the stock's three possible fates drawn as a price distribution, its volatility smile against the model, and every quote priced; or paste a chain to price a deal of your own. Like a merger-arbitrage desk sheet or an options analytics terminal.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a merger-arbitrage desk's morning sheet, newspaper-graphics restraint
+   IDEA every takeover target's stock ends in one of three fates; the page draws them
+   PICTURE the selected deal's price distribution at an expiry: a spike at the offer (closes), a hump at the fallback (breaks), a narrow hump near today's price (still pending)
+   COLOUR white ground, ink #121212, closed slate-blue, pending amber, broken red; pale blue-grey panels
+   TYPE Source Serif 4 600 for titles and big figures + Inter for everything else
+   LAYOUT laptop: title band, then board table left and the deal's figures and distribution right; phone: title, deal picture, then the board */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f171c);--ink:light-dark(#121212,#e9eef1);--soft:light-dark(#4d5459,#a9b4bb);--faint:light-dark(#8a9196,#6c777e);
+--rule:light-dark(#d9dee1,#26343c);--panel:light-dark(#eef3f6,#16222a);--hi:light-dark(#e3ecf0,#1c2b34);
+--closed:light-dark(#1f5f86,#6cb4dc);--pending:light-dark(#d39b1a,#e8b543);--broken:light-dark(#d7261e,#ff6a5c);
+--model:light-dark(#121212,#e9eef1);--good:light-dark(#1d7a46,#5cc28a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1320px;margin:0 auto}
+h1,h2,h3,.serif{font-family:"Source Serif 4",Georgia,serif;font-weight:600;letter-spacing:-.015em;line-height:1.08;margin:0}
+h1{font-size:clamp(34px,4.4vw,52px)}
+h2{font-size:clamp(24px,2.6vw,32px)}
+h3{font-size:19px;letter-spacing:-.01em}
+p{margin:.4em 0}
+a{color:inherit;text-underline-offset:2px}
+.mast{border-top:6px solid var(--ink);padding-block:22px 18px;border-bottom:1px solid var(--rule)}
+.mast .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 40px;align-items:end}
+.dek{font-size:17px;color:var(--soft);max-width:62ch;margin-top:10px}
+.meta{display:grid;grid-template-columns:repeat(3,auto);gap:4px 26px;font-size:13px;color:var(--soft);text-align:left}
+.meta b{display:block;font:600 22px/1.1 "Source Serif 4",Georgia,serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.desk{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0 36px;padding-block:22px 10px}
+.board{border-top:2px solid var(--ink)}
+.boardhead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0 6px;flex-wrap:wrap}
+.boardhead input{font:inherit;font-size:16px;padding:6px 10px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink);width:min(220px,100%)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th{font-weight:500;color:var(--soft);font-size:12.5px;text-align:right;padding:6px 6px;border-bottom:1px solid var(--rule);white-space:nowrap;cursor:pointer;user-select:none}
+th:first-child,td:first-child{text-align:left}
+td{padding:7px 6px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
+#boardtable tbody tr{cursor:pointer}
+#boardtable tbody tr:hover{background:var(--panel)}
+#boardtable tbody tr.on{background:var(--hi);box-shadow:inset 3px 0 0 var(--ink)}
+.tk{font-weight:600}
+.nm{display:block;font-size:12.5px;color:var(--soft);max-width:19ch;overflow:hidden;text-overflow:ellipsis}
+.tag{display:inline-block;font-size:11px;color:var(--soft);border:1px solid var(--rule);border-radius:3px;padding:0 4px;margin-left:5px;vertical-align:1px;font-weight:500}
+th.sorted{color:var(--ink)}
+.dealhead{border-top:2px solid var(--ink);padding-top:10px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start}
+.terms{color:var(--soft);font-size:14px;margin-top:6px;max-width:70ch}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:16px 0 4px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.fig1{padding:10px 12px 10px 0;border-right:1px solid var(--rule)}
+.fig1:last-child{border-right:0}
+.fig1+.fig1{padding-left:12px}
+.fig1 .v{font:600 clamp(24px,2.6vw,32px)/1.05 "Source Serif 4",Georgia,serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fig1 .l{font-size:12.5px;color:var(--soft)}
+.fig1 .s{font-size:12.5px;color:var(--soft);white-space:nowrap}
+.fates{display:flex;height:30px;margin:14px 0 4px;border-radius:3px;overflow:hidden;gap:2px}
+.fates div{display:flex;align-items:center;padding:0 8px;color:#fff;font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--soft)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.fig{position:relative;min-height:330px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig.tall{min-height:360px}
+.fig.short{min-height:250px}
+svg text{font:12.5px Inter,system-ui,sans-serif;fill:var(--soft);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+svg text.k{fill:var(--ink);font-weight:600}
+.hz{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:6px 0 0}
+.hz button,.seg button,.btn{font:inherit;font-size:13px;padding:6px 10px;min-height:34px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:5px;cursor:pointer}
+.hz button:hover,.seg button:hover,.btn:hover{border-color:var(--soft)}
+.hz button.on,.seg button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600;padding:8px 16px}
+input[type=range]{accent-color:var(--ink);width:min(260px,100%)}
+.sec{padding-block:30px 8px}
+.sec>.wrap>h2{margin-bottom:6px}
+.sec .lede{color:var(--soft);max-width:75ch;margin-bottom:14px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 36px}
+.card{border-top:1px solid var(--ink);padding-top:10px}
+.card h3{margin-bottom:2px}
+.note{font-size:12.5px;color:var(--soft)}
+.qt td,.qt th{font-size:13px;padding:6px 5px}
+.pos{color:var(--good)}.neg{color:var(--broken)}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px;background:var(--panel);padding:16px;border-radius:6px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:10px}
+label{font-size:12.5px;color:var(--soft);display:grid;gap:3px}
+input[type=number],input[type=text],input[type=date],select,textarea{font:inherit;font-size:16px;padding:6px 8px;border:1px solid var(--rule);border-radius:5px;background:var(--bg);color:var(--ink)}
+input[type=number]{width:118px}
+textarea{width:100%;min-height:170px;font:13px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace}
+.parts{display:flex;height:22px;border-radius:3px;overflow:hidden;gap:2px;margin:8px 0}
+.parts div{min-width:2px}
+.big{font:600 34px/1 "Source Serif 4",Georgia,serif;font-variant-numeric:tabular-nums}
+.own{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px}
+.fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.fields input,.fields select{width:100%}
+.err{color:var(--broken);font-size:13.5px;min-height:1.2em}
+.ev td:first-child{white-space:normal}
+.lim{columns:2;column-gap:36px;padding-left:18px}
+.lim li{margin-bottom:6px;break-inside:avoid}
+.pt{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px 24px}
+.pt div{border-top:1px solid var(--rule);padding-top:8px}
+.pt b{display:block;font-weight:600}
+footer{border-top:1px solid var(--rule);margin-top:34px;padding-block:20px 40px;color:var(--soft);font-size:13px}
+.empty{padding:40px 0;color:var(--soft)}
+details summary{cursor:pointer;color:var(--soft);font-size:13px;margin:8px 0}
+@media (min-width:1021px){.board .scroll{max-height:calc(100svh - 150px);min-height:560px;overflow-y:auto}.board thead th{position:sticky;top:0;background:var(--bg);z-index:1}}
+.warn{margin:12px 0 0;padding:0;list-style:none;font-size:13px;color:var(--soft)}
+.warn li{padding:6px 0 6px 12px;border-left:3px solid var(--pending);margin-bottom:6px;background:var(--panel)}
+.warn li.anchor,.warn li.above_pv{border-left-color:var(--broken)}
+@media (max-width:1020px){.desk{grid-template-columns:minmax(0,1fr)}.deal{order:-1;margin-bottom:26px}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.fig1:nth-child(2){border-right:0}.fig1:nth-child(3){padding-left:0}.fig1:nth-child(n+3){border-top:1px solid var(--rule)}}
+@media (max-width:820px){.two,.calc,.own{grid-template-columns:minmax(0,1fr)}.lim{columns:1}.mast .wrap{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.hide-s{display:none}th,td{padding:6px 4px}.meta{gap:4px 16px}.meta b{font-size:19px}.fig{min-height:290px}}
+@media (prefers-reduced-motion:no-preference){.fates div,.parts div{transition:flex-basis .25s ease}}
+</style>
+</head>
+<body>
+<header class="band mast">
+  <div class="wrap">
+    <div>
+      <h1>Takeover options</h1>
+      <p class="dek" id="dek">Pending US takeovers, priced from their option quotes with a model trained on 502 past deals. Pick a deal to see how its options say it will end.</p>
+    </div>
+    <div class="meta" id="meta"></div>
+  </div>
+</header>
+
+<main>
+<section class="band"><div class="wrap desk">
+  <div class="board">
+    <div class="boardhead">
+      <h3 id="boardtitle">Pending deals</h3>
+      <input id="filter" type="text" placeholder="Filter by name or ticker" aria-label="Filter deals">
+    </div>
+    <div class="scroll"><table id="boardtable">
+      <thead><tr>
+        <th data-k="ticker">Deal</th>
+        <th data-k="offer" class="hide-s">Offer</th>
+        <th data-k="spread">Spread</th>
+        <th data-k="p">Closes</th>
+        <th data-k="wait" class="hide-s">Wait</th>
+        <th data-k="down">If it breaks</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table></div>
+    <p class="note" style="margin-top:8px">Spread: offer over stock price. Closes: the model's chance the deal completes. Wait: expected days until it is decided. If it breaks: the model's fallback price, as a fall from today's price. <span class="tag">few quotes</span> fewer than three usable option quotes, so the fit leans on the stock price and the trained priors. <span class="tag" style="border-color:var(--broken);color:var(--broken)">check</span> the fallback sits near today's price, so the closing chance is unreliable. <span class="tag">stock</span> more than half the offer is paid in shares, outside what the model was trained and tested on.</p>
+    <details id="skipped"></details>
+  </div>
+
+  <div class="deal" id="deal">
+    <div class="empty" id="loading">Loading the board…</div>
+  </div>
+</div></section>
+
+<section class="band sec" id="smilesec"><div class="wrap">
+  <h2 id="smiletitle">What the options say</h2>
+  <p class="lede" id="smilelede"></p>
+  <div class="two">
+    <div class="card">
+      <h3>Volatility smile at the chosen expiry</h3>
+      <p class="note" id="smilenote">Implied volatility of each quote (bar: bid to ask) against the model's (line) and Black–Scholes at the pre-deal volatility (dashed).</p>
+      <div class="fig" id="smile"><svg></svg></div>
+    </div>
+    <div class="card">
+      <h3>How the three fates build up over time</h3>
+      <p class="note">Chance of each state at each horizon. The deal is decided at a constant rate, so the pending share shrinks as time passes.</p>
+      <div class="fig" id="weights"><svg></svg></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band sec"><div class="wrap">
+  <h2>Every quote, priced</h2>
+  <p class="lede">The quotes the model was fitted to, with its price, its error in half-spreads (positive: the model is above the mid), the implied volatilities and the hedge ratio. Delta re-solves the closing chance from the moved stock price.</p>
+  <div class="two">
+    <div>
+      <div class="scroll"><table class="qt" id="quotetable"><thead><tr><th>Expiry</th><th>Strike</th><th>Type</th><th>Bid</th><th>Ask</th><th>Model</th><th>Error</th><th class="hide-s">IV mkt</th><th class="hide-s">IV model</th><th>Delta</th></tr></thead><tbody></tbody></table></div>
+      <details id="dropped"><summary>Quotes the filters dropped</summary><div class="scroll"><table class="qt"><thead><tr><th>Expiry</th><th>Strike</th><th>Type</th><th>Bid</th><th>Ask</th><th>Model</th><th>Why dropped</th></tr></thead><tbody></tbody></table></div></details>
+    </div>
+    <div class="calc" id="calc">
+      <div>
+        <h3>Price any contract</h3>
+        <div class="row" style="margin-top:10px">
+          <div class="seg" id="cp"><button data-v="put" class="on">Put</button><button data-v="call">Call</button></div>
+        </div>
+        <div class="row">
+          <label>Strike<input id="cK" type="number" step="0.5"></label>
+          <label>Expiry<select id="cE"></select></label>
+        </div>
+        <p class="note">Values are per share, from the fitted model on the board's date.</p>
+      </div>
+      <div id="cout"></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band sec"><div class="wrap">
+  <h2>The deal so far</h2>
+  <p class="lede" id="histlede">The same fit every two weeks since the announcement.</p>
+  <div class="two">
+    <div class="card"><h3>Chance the deal closes</h3><div class="fig short" id="histp"><svg></svg></div></div>
+    <div class="card"><h3>Stock price, offer and fallback</h3><div class="fig short" id="histpx"><svg></svg></div></div>
+  </div>
+</div></section>
+
+<section class="band sec" id="price"><div class="wrap">
+  <h2>Price a deal yourself</h2>
+  <p class="lede">Enter a deal's terms and paste its option chain; the model is calibrated in your browser with the same code as the board. Load the selected deal to start from its numbers.</p>
+  <form class="own" id="ownform" autocomplete="off" novalidate>
+    <div>
+      <div class="fields">
+        <label>Name<input id="o_name" type="text" value="My deal"></label>
+        <label>Stock price<input id="o_spot" type="number" step="any" required></label>
+        <label>Cash per share<input id="o_cash" type="number" step="any" value="0"></label>
+        <label>Acquirer shares per share<input id="o_ratio" type="number" step="any" value="0"></label>
+        <label>Acquirer price<input id="o_acq" type="number" step="any" value="0"></label>
+        <label>Acquirer volatility<input id="o_acqvol" type="number" step="any" value="0.30"></label>
+        <label>Unaffected price<input id="o_pre" type="number" step="any" required></label>
+        <label>Market move since<input id="o_mkt" type="number" step="any" value="1"></label>
+        <label>Pre-deal implied vol<input id="o_vol" type="number" step="any" value="0.35"></label>
+        <label>Interest rate<input id="o_r" type="number" step="any" value="0.04"></label>
+        <label>Dividend yield<input id="o_q" type="number" step="any" value="0"></label>
+        <label>Pricing date<input id="o_date" type="date"></label>
+        <label>Settings<select id="o_set"></select></label>
+        <label>Search<select id="o_search"><option value="paper" selected>As tested in the paper</option><option value="wide">Wide (more starting points)</option></select></label>
+      </div>
+      <p class="note" style="margin-top:10px">Unaffected price: the stock's close before the deal was first reported. Market move: the S&amp;P 500 (SPY) now over its level then. Rates and volatilities as decimals (0.04 = 4%).</p>
+    </div>
+    <div>
+      <label>Option chain: one quote per line, as expiry (YYYY-MM-DD, or days), strike, C or P, bid, ask
+        <textarea id="o_chain" spellcheck="false"></textarea></label>
+      <div class="row" style="margin-top:10px">
+        <button type="button" class="btn" id="o_load">Load the selected deal</button>
+        <button type="submit" class="btn primary" id="o_go">Calibrate and price</button>
+      </div>
+      <div class="err" id="o_err" role="status"></div>
+    </div>
+  </form>
+</div></section>
+
+<section class="band sec" id="resolved" hidden><div class="wrap">
+  <h2>Recently decided: what the model said the day before</h2>
+  <p class="lede">Deals that closed or broke in the last few weeks, priced on their last trading day before the news, with the same settings as the board. A break tests the fallback price as well as the closing chance.</p>
+  <div class="scroll"><table class="qt" id="restable"><thead><tr><th>Deal</th><th>Outcome</th><th>Day before</th><th>Closing chance</th><th>Stock then</th><th>Offer</th><th>Model's fallback</th><th>Stock after</th></tr></thead><tbody></tbody></table></div>
+  <p class="note" id="resnote"></p>
+</div></section>
+
+<section class="band sec" id="evidence"><div class="wrap">
+  <h2>How well it works</h2>
+  <p class="lede">From the research paper: the model was trained on 251 deals agreed from 2004 to mid-2011 and then priced, untouched, the options of the 251 deals agreed from mid-2011 to 2018, using OptionMetrics quotes from WRDS. Each row is the model's average error divided by an alternative's on quotes it had not seen, with a 95% interval; left of the line favours the model.</p>
+  <div class="two">
+    <div class="fig" id="evfig" style="min-height:380px"><svg></svg></div>
+    <div>
+      <h3>Where to trust it, and where not</h3>
+      <ul class="lim" style="columns:1;margin-top:10px">
+        <li><b>Strikes without quotes.</b> Hidden strikes inside the quoted range: 30% lower error than a tuned volatility smile. Strikes beyond the quoted range: a third lower, and far ahead of holding the nearest volatility flat.</li>
+        <li><b>Not against a contract's own recent quote.</b> When a contract was quoted yesterday, yesterday's mid beats the model today. Use the model where there is no fresh quote.</li>
+        <li><b>Between two quoted strikes,</b> a straight line between their volatilities nearly matches it when every quote counts equally.</li>
+        <li><b>Recent deals.</b> On 51 deals announced from 2022 to 2026, with free end-of-day data, the model showed no advantage on hidden strikes.</li>
+        <li><b>Breaks.</b> The model is built for the jump when a deal fails, but the samples hold only nine breaks it could be scored on; it was more accurate on five.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="band sec" id="method"><div class="wrap">
+  <h2>How the model works</h2>
+  <p class="lede">On any expiry date the target's stock is in one of three states. The option's value is the chance of each state times the option's value in it.</p>
+  <div class="pt">
+    <div><b style="color:var(--closed)">Closed</b>The deal has completed and holders receive the offer, paid on the closing date, with a small chance the offer was raised. For a stock deal the payment moves with the acquirer's shares.</div>
+    <div><b style="color:var(--broken)">Broken</b>The deal has failed and the stock trades around a fallback price: its unaffected price moved with the market and shifted by a fitted amount, spread by a break volatility.</div>
+    <div><b style="color:var(--pending)">Still pending</b>Nothing is decided yet. The stock trades in a narrow band near today's price, centred so the stock's forward price is matched exactly.</div>
+    <div><b>Closing chance</b>Never a free parameter: it is solved from the stock price, so the model always agrees with the stock market. It is the share of the gap between the fallback and the offer's present value that the stock has closed.</div>
+    <div><b>Timing</b>A deal is decided at a constant rate whose mean wait comes from 694 past deals (median about 88 days from announcement), scaled by a fitted factor, with a separate rate for early breaks.</div>
+    <div><b>Calibration</b>Six parameters are fitted to the day's quotes, each pulled towards its value across the 502 training deals; errors are counted in half-spreads, and a few bad quotes cannot dominate. The search starts where the paper's code started. A wider search runs alongside it, and a deal is flagged when the two disagree.</div>
+  </div>
+  <h3 style="margin-top:24px">Trained settings</h3>
+  <div class="scroll"><table class="qt" id="settab" style="max-width:760px;margin-top:6px"><thead><tr><th>Parameter</th><th>Typical value</th><th>Spread across deals</th></tr></thead><tbody></tbody></table></div>
+  <p class="note" id="setnote"></p>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap" id="foot">
+  Data: end-of-day option chains, stock prices and implied volatilities from DoltHub (post-no-preference/options and /stocks); Treasury bill rates from the US Treasury; deal terms from company filings. Model settings trained on OptionMetrics, CRSP and SDC data from WRDS (parameters only). Refresh with <code>python3 -m threestate board</code>. Research, not investment advice.
+</div></footer>
+
+<script src="threestate.js"></script>
+<script>
+{
+const TS = window.ThreeState;
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const nf = (d) => new Intl.NumberFormat("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+const money = (v, d = 2) => (v == null || !isFinite(v) ? "–" : (v < 0 ? "−$" : "$") + nf(d).format(Math.abs(v)));
+const pct = (v, d = 0) => (v == null || !isFinite(v) ? "–" : (v < 0 ? "−" : "") + nf(d).format(Math.abs(v) * 100) + "%");
+const num = (v, d = 2) => (v == null || !isFinite(v) ? "–" : (v < 0 ? "−" : "") + nf(d).format(Math.abs(v)));
+const utc = (s) => Date.parse(s + "T00:00:00Z");
+const days = (a, b) => Math.round((utc(b) - utc(a)) / 864e5);
+const fdate = (s, y = true) => new Date(utc(s)).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: y ? "numeric" : undefined, timeZone: "UTC" });
+const addDays = (s, n) => new Date(utc(s) + n * 864e5).toISOString().slice(0, 10);
+const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+const REASONS = { expiry: "expiry under 5 days", in_the_money: "in the money", one_sided: "no bid", too_cheap: "mid under 5¢", too_wide: "spread wider than mid", bound: "above no-arbitrage bound", parity: "breaks put-call parity" };
+
+let BOARD = null, SETS = {}, ALL = [], cur = null, horizon = 90, expSel = null, sortKey = "spread", sortDir = -1;
+
+/* ---------- a deal, ready to price ---------- */
+function curveFn(c, r0) {
+  const pts = c && c.length ? c : [[0.25, r0]];
+  return (T) => {
+    if (T <= pts[0][0]) return pts[0][1];
+    if (T >= pts[pts.length - 1][0]) return pts[pts.length - 1][1];
+    for (let i = 0; i < pts.length - 1; i++) {
+      const [t0, a] = pts[i], [t1, b] = pts[i + 1];
+      if (T >= t0 && T <= t1) return a + (b - a) * (T - t0) / (t1 - t0);
+    }
+    return r0;
+  };
+}
+
+function prep(row, st) {
+  const inp = row.inputs, deal = new TS.Deal(inp), rate = curveFn(inp.bill_curve, inp.r), asof = inp.date;
+  const mk = (q) => {
+    const T = q.T ?? days(asof, q.exp) / 365, r = rate(T);
+    return new TS.Quote(q.K, T, q.call, q.bid, q.ask, deal.spot * Math.exp((r - deal.q_div) * T), Math.exp(-r * T), r, q.exp);
+  };
+  const quotes = (row.quotes || []).map(mk);
+  const raw = ((row.chain && row.chain.rows) || []).map((q) => Object.assign(mk(q), { used: q.used, reason: q.reason }));
+  const exps = [...new Set(raw.map((q) => q.exp).concat(quotes.map((q) => q.exp)))].filter((e) => {
+    const d = days(asof, e); return d >= 5 && d <= 912;
+  }).sort();
+  return { row, st, deal, vals: row.fit.params, rate, asof, quotes, raw, exps, fit: row.fit };
+}
+
+function summaryOf(row) {
+  const i = row.inputs, f = row.fit;
+  return { ticker: row.ticker, name: row.target || row.ticker, offer: i.offer, spot: i.spot, spread: i.offer / i.spot - 1,
+    p: f.p_close, wait: 365 * f.expected_wait_years, down: f.fallback / i.spot - 1, few: f.basis !== "quotes",
+    check: (row.warnings || []).some((w) => w.key === "anchor"), stock: (i.stock_frac || 0) > 0.5 };
+}
+
+/* ---------- board table ---------- */
+function renderBoard() {
+  const q = $("#filter").value.trim().toLowerCase();
+  const rows = ALL.filter((d) => !d.row.error).map((d) => ({ d, s: summaryOf(d.row) }))
+    .filter(({ s, d }) => !q || (s.ticker + " " + s.name + " " + (d.row.acquirer || "")).toLowerCase().includes(q));
+  rows.sort((a, b) => {
+    const x = a.s[sortKey], y = b.s[sortKey];
+    return (typeof x === "string" ? x.localeCompare(y) : (x ?? -1e9) - (y ?? -1e9)) * sortDir;
+  });
+  $$("#boardtable th").forEach((th) => th.classList.toggle("sorted", th.dataset.k === sortKey));
+  $("#boardtable tbody").innerHTML = rows.map(({ d, s }) => `<tr data-t="${esc(s.ticker)}" class="${cur && cur.row === d.row ? "on" : ""}">
+    <td><span class="tk">${esc(s.ticker)}</span>${s.check ? '<span class="tag" style="border-color:var(--broken);color:var(--broken)">check</span>' : ""}${s.stock ? '<span class="tag" title="More than half paid in shares: outside the training sample">stock</span>' : ""}${!s.check && s.few ? '<span class="tag">few quotes</span>' : ""}<span class="nm">${esc(s.name)}</span></td>
+    <td class="hide-s">${money(s.offer)}</td><td>${pct(s.spread, 1)}</td><td>${pct(s.p)}</td>
+    <td class="hide-s">${Math.round(s.wait)}d</td><td>${pct(s.down)}</td></tr>`).join("") ||
+    `<tr><td colspan="6" class="note">No deal matches.</td></tr>`;
+  const skipped = ALL.filter((d) => d.row.error);
+  $("#boardtitle").textContent = `${rows.length} pending deal${rows.length === 1 ? "" : "s"}`;
+  $("#skipped").innerHTML = skipped.length ? `<summary>${skipped.length} more pending deal${skipped.length === 1 ? "" : "s"} could not be priced</summary><ul class="note" style="padding-left:18px">` +
+    skipped.map((d) => `<li><b>${esc(d.row.ticker)}</b> ${esc(d.row.target || "")}: ${esc(String(d.row.error).slice(0, 240))}</li>`).join("") + "</ul>" : "";
+}
+
+/* ---------- the selected deal ---------- */
+function select(d, keepHorizon) {
+  cur = d;
+  if (!keepHorizon) {
+    const target = Math.max(30, Math.min(365, 365 * d.fit.expected_wait_years));
+    const pool = d.exps.filter((e) => days(d.asof, e) >= 20);
+    expSel = pool.length ? pool.reduce((a, e) => Math.abs(days(d.asof, e) - target) < Math.abs(days(d.asof, a) - target) ? e : a) : (d.exps[0] || null);
+    horizon = expSel ? days(d.asof, expSel) : Math.round(target);
+  }
+  renderBoard();
+  renderDeal();
+  renderSmileSection();
+  renderQuotes();
+  renderCalc();
+  renderHistory();
+  try { if (d.row.ticker) history.replaceState(null, "", "#" + d.row.ticker.replace(/[^A-Za-z0-9-]/g, "")); } catch (e) {}
+}
+
+function stateAt(d, T) { return TS.state(d.st, d.deal, d.vals, T, d.rate(T)); }
+
+function renderDeal() {
+  const d = cur, r = d.row, i = r.inputs, f = d.fit, T = horizon / 365, c = stateAt(d, T);
+  const terms = [];
+  if (i.cash) terms.push(money(i.cash) + " cash");
+  if (i.ratio) terms.push(num(i.ratio, 4) + " " + esc(r.terms && r.terms.acquirer_ticker || "acquirer") + " shares");
+  const meta = [terms.join(" + ") + (r.acquirer ? " from " + esc(r.acquirer) : "")];
+  if (r.announced) meta.push("announced " + fdate(r.announced));
+  if (r.expected_close) meta.push("expected close: " + esc(String(r.expected_close).split(/[(;]/)[0].trim()));
+  meta.push(`stock ${money(i.spot)} and offer worth ${money(i.offer)} on ${fdate(i.date)}`);
+  const warns = (r.warnings || []).filter((w) => w.key !== "few_quotes");
+  const fitTxt = f.basis === "quotes" ? num(f.mean_abs_error_half_spreads, 2) : f.quotes + (f.quotes === 1 ? " quote" : " quotes");
+  const fitSub = f.basis === "quotes" ? `half-spreads, ${f.quotes} quotes` : "fit to stock price and priors";
+  $("#deal").innerHTML = `
+    <div class="dealhead"><div><h2>${esc(r.target || r.ticker)} <span class="tag" style="font:500 13px Inter,sans-serif">${esc(r.ticker)}</span></h2>
+      <div class="terms">${meta.join(" · ")}</div></div></div>
+    <div class="figs">
+      <div class="fig1"><div class="l">Chance it closes</div><div class="v">${pct(f.p_close)}</div><div class="s">solved from the stock price</div></div>
+      <div class="fig1"><div class="l">If it breaks</div><div class="v">${money(f.fallback, f.fallback < 100 ? 2 : 0)}</div><div class="s">${pct(f.fallback / i.spot - 1)} from today</div></div>
+      <div class="fig1"><div class="l">Expected wait</div><div class="v">${Math.round(365 * f.expected_wait_years)} days</div><div class="s">until closed or broken</div></div>
+      <div class="fig1"><div class="l">Fit error</div><div class="v">${fitTxt}</div><div class="s">${fitSub}</div></div>
+    </div>
+    ${warns.length ? `<ul class="warn">${warns.map((w) => `<li class="${esc(w.key)}">${esc(w.text)}</li>`).join("")}</ul>` : ""}
+    <div class="fates" id="fates"></div>
+    <div class="legend" id="fateslegend"></div>
+    <div class="fig tall" id="dist"><svg></svg></div>
+    <div class="hz" id="hz"></div>
+    <div class="row" style="margin-top:8px"><label style="grid-auto-flow:column;align-items:center;gap:10px">Horizon
+      <input type="range" id="hzr" min="5" max="540" step="1" value="${horizon}"></label><span class="note" id="hzlab"></span></div>`;
+  $("#hz").innerHTML = d.exps.slice(0, 10).map((e) => `<button data-e="${e}" class="${e === expSel ? "on" : ""}">${fdate(e, false)}${d.quotes.some((q) => q.exp === e) ? "" : ""}</button>`).join("");
+  $$("#hz button").forEach((b) => b.onclick = () => { expSel = b.dataset.e; horizon = days(d.asof, expSel); updateHorizon(); });
+  $("#hzr").oninput = (e) => { horizon = +e.target.value; expSel = d.exps.find((x) => days(d.asof, x) === horizon) || null; updateHorizon(true); };
+  observe($("#dist"), drawDist);
+  updateFates(c);
+}
+
+function updateHorizon(fromSlider) {
+  const d = cur;
+  if (!fromSlider) $("#hzr").value = horizon;
+  $$("#hz button").forEach((b) => b.classList.toggle("on", b.dataset.e === expSel));
+  updateFates(stateAt(d, horizon / 365));
+  redraw();
+}
+
+function updateFates(c) {
+  const d = cur, when = addDays(d.asof, horizon);
+  const parts = [["closed", "Closed", c.w_c], ["pending", "Still pending", c.w_p], ["broken", "Broken", c.w_b]];
+  $("#fates").innerHTML = parts.map(([k, n, w]) => `<div style="flex:${Math.max(w, 0.0001)} 1 0;background:var(--${k})" title="${n} ${pct(w, 1)}">${w > 0.09 ? n + " " + pct(w) : w > 0.035 ? pct(w) : ""}</div>`).join("");
+  $("#fateslegend").innerHTML = parts.map(([k, n, w]) => `<span><i style="background:var(--${k})"></i>${n} ${pct(w, 1)}</span>`).join("") +
+    `<span>on ${fdate(when)} (${horizon} days)</span>`;
+  const lab = $("#hzlab");
+  if (lab) lab.textContent = fdate(when) + (expSel ? " · listed expiry" : "");
+}
+
+/* ---------- drawing helpers ---------- */
+const figs = new Map();
+function observe(box, fn) {
+  if (!box) return;
+  const draw = () => { const svg = box.querySelector("svg"); const W = box.clientWidth, H = box.clientHeight; if (W > 0 && H > 0) fn(svg, W, H); };
+  if (figs.has(box)) figs.get(box).ro.disconnect();
+  const ro = new ResizeObserver(draw);
+  ro.observe(box);
+  figs.set(box, { ro, draw });
+}
+function redraw() { for (const [box, f] of figs) if (box.isConnected) f.draw(); else { f.ro.disconnect(); figs.delete(box); } }
+function ticks(lo, hi, n) {
+  const span = hi - lo, step0 = span / Math.max(n, 1), mag = 10 ** Math.floor(Math.log10(step0));
+  const step = [1, 2, 2.5, 5, 10].map((m) => m * mag).find((s) => span / s <= n) || 10 * mag;
+  const out = [];
+  for (let v = Math.ceil(lo / step) * step; v <= hi + 1e-9; v += step) out.push(+v.toFixed(10));
+  return out;
+}
+const path = (pts) => pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + "," + p[1].toFixed(1)).join("");
+const tx = (x, y, s, a = "middle", cls = "") => `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${a}" class="${cls}">${esc(s)}</text>`;
+
+/* ---------- the picture: where the stock could be ---------- */
+function drawDist(svg, W, H) {
+  const d = cur, st = d.st, T = horizon / 365, r = d.rate(T), c = stateAt(d, T);
+  const sb = Math.sqrt(c.v_b), sp = Math.sqrt(c.v_p), sc = Math.sqrt(c.v_c), cashDeal = c.stock_frac < 0.01;
+  const raised = c.m_close * (1 + st.u);
+  let lo = Math.min(c.m_b * Math.exp(-2.4 * sb), c.m_p * Math.exp(-3.2 * sp), d.deal.spot * 0.9);
+  let hi = Math.max(raised * 1.03, c.m_p * Math.exp(3.2 * sp), d.deal.spot * 1.06, cashDeal ? 0 : c.m_close * Math.exp(2.6 * sc));
+  if (c.w_b > 0.002) hi = Math.max(hi, Math.min(c.m_b * Math.exp(2.2 * sb), raised * 1.25));
+  lo = Math.max(lo, 0.01);
+  const m = { l: 12, r: 14, t: 36, b: 34 }, iw = W - m.l - m.r, ih = H - m.t - m.b;
+  const X = (v) => m.l + (v - lo) / (hi - lo) * iw;
+  const N = Math.max(160, Math.min(520, Math.round(iw)));
+  const xs = Array.from({ length: N + 1 }, (_, k) => lo + (hi - lo) * k / N);
+  const brk = xs.map((x) => c.w_b * TS.lognormalPdf(x, c.m_b, c.v_b));
+  const pnd = xs.map((x) => c.w_p * TS.lognormalPdf(x, c.m_p, c.v_p));
+  const cls = cashDeal ? null : xs.map((x) => c.w_c * ((1 - c.psi) * TS.lognormalPdf(x, c.m_close, c.v_c) + c.psi * TS.lognormalPdf(x, raised, c.v_c)));
+  const ymax = Math.max(1e-12, ...brk, ...pnd, ...(cls || [0])) * 1.08;
+  const Y = (v) => m.t + ih - v / ymax * ih;
+  const area = (ys) => path([[X(lo), Y(0)], ...xs.map((x, k) => [X(x), Y(ys[k])]), [X(hi), Y(0)]]) + "Z";
+  let s = "";
+  for (const t of ticks(lo, hi, Math.max(3, Math.floor(iw / 90)))) s += `<line x1="${X(t)}" x2="${X(t)}" y1="${m.t + ih}" y2="${m.t + ih + 4}" stroke="var(--faint)"/>` + tx(X(t), m.t + ih + 18, "$" + (t >= 100 ? nf(0).format(t) : nf(t < 10 ? 2 : 1).format(t)));
+  s += `<path d="${area(brk)}" fill="var(--broken)" fill-opacity=".85"/>`;
+  s += `<path d="${area(pnd)}" fill="var(--pending)" fill-opacity=".9"/>`;
+  if (cls) s += `<path d="${area(cls)}" fill="var(--closed)" fill-opacity=".9"/>`;
+  s += `<line x1="${m.l}" x2="${m.l + iw}" y1="${m.t + ih}" y2="${m.t + ih}" stroke="var(--ink)"/>`;
+  // today's price
+  const xs0 = X(d.deal.spot);
+  s += `<line x1="${xs0}" x2="${xs0}" y1="${m.t - 6}" y2="${m.t + ih}" stroke="var(--ink)" stroke-dasharray="3 3"/>`;
+  // closed state: a spike at the offer for cash deals
+  const labels = [];
+  if (cashDeal && c.w_c < 0.003) {
+    /* nothing to draw: the deal is read as almost certain not to close by this date */
+  } else if (cashDeal) {
+    const xc = X(c.m_close), hr = c.psi > 0 ? Math.max(4, ih * c.psi / Math.max(1 - c.psi, 1e-9)) : 0;
+    s += `<line x1="${xc}" x2="${xc}" y1="${m.t + ih}" y2="${m.t + 4}" stroke="var(--closed)" stroke-width="3"/><circle cx="${xc}" cy="${m.t + 4}" r="4.5" fill="var(--closed)"/>`;
+    if (c.w_c * c.psi > 0.003) s += `<line x1="${X(raised)}" x2="${X(raised)}" y1="${m.t + ih}" y2="${m.t + ih - Math.min(hr, ih * 0.5)}" stroke="var(--closed)" stroke-width="2"/>`;
+    labels.push({ x: xc, y: m.t - 8, t: `Closes ${pct(c.w_c * (1 - c.psi))}: ${money(c.m_close)}`, k: "closed" });
+  } else {
+    let km = 0; cls.forEach((v, k) => { if (v > cls[km]) km = k; });
+    labels.push({ x: X(xs[km]), y: Y(cls[km]) - 10, t: `Closes ${pct(c.w_c)}: about ${money(c.m_close)}`, k: "closed" });
+  }
+  let kp = 0; pnd.forEach((v, k) => { if (v > pnd[kp]) kp = k; });
+  if (c.w_p > 0.004) labels.push({ x: X(xs[kp]), y: Y(pnd[kp]) - 10, t: `Pending ${pct(c.w_p)}`, k: "pending" });
+  let kb = 0; brk.forEach((v, k) => { if (v > brk[kb]) kb = k; });
+  if (c.w_b > 0.004) labels.push({ x: X(xs[kb]), y: Math.min(Y(brk[kb]) - 10, m.t + ih - 18), t: `Breaks ${pct(c.w_b)}: near ${money(c.m_b, c.m_b < 100 ? 2 : 0)}`, k: "broken" });
+  labels.push({ x: xs0, y: m.t + ih - 6, t: "Stock " + money(d.deal.spot), k: "ink", side: true });
+  // place labels without collisions: keep inside, nudge upwards on overlap
+  const placed = [];
+  for (const L of labels) {
+    const w = L.t.length * 6.9 + 6;
+    let a = "middle", x = L.x;
+    if (L.side) { a = x > m.l + iw * 0.6 ? "end" : "start"; x += a === "end" ? -6 : 6; }
+    let x0 = a === "middle" ? x - w / 2 : a === "start" ? x : x - w;
+    if (x0 < m.l) { x += m.l - x0; x0 = m.l; }
+    if (x0 + w > m.l + iw) { x -= x0 + w - (m.l + iw); x0 = m.l + iw - w; }
+    let y = Math.max(L.y, 14);
+    for (let tries = 0; tries < 8; tries++) {
+      const hit = placed.find((p) => !(x0 + w < p.x0 || x0 > p.x0 + p.w) && Math.abs(p.y - y) < 16);
+      if (!hit) break;
+      y = L.side ? hit.y + 17 : hit.y - 17;
+    }
+    placed.push({ x0, w, y });
+    s += `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${a}" class="k" style="fill:var(--${L.k === "ink" ? "ink" : L.k})">${esc(L.t)}</text>`;
+  }
+  svg.innerHTML = s;
+}
+
+/* ---------- smile ---------- */
+function renderSmileSection() {
+  const d = cur, f = d.fit, i = d.row.inputs;
+  $("#smiletitle").textContent = "What " + (d.row.ticker || "the") + "'s options say";
+  const used = d.quotes.length, raw = d.raw.length;
+  $("#smilelede").textContent = raw ?
+    `${raw} quotes in the chain on ${fdate(d.asof)}; ${used} passed the paper's filters (out of the money, two-sided, a mid of at least 5 cents, a spread no wider than the mid, inside the no-arbitrage bounds). ` +
+    (f.basis === "quotes" ? "The model was calibrated to them." : "With fewer than three, the fit uses the stock price and the priors trained on past deals, and the model still prices every strike.") :
+    "No chain for this deal: the model prices every strike from the deal terms, the stock price and the trained priors.";
+  $("#smilenote").textContent = `Implied volatility of each quote (bar: bid to ask; grey: dropped by the filters), the model's (line) and Black–Scholes at the pre-deal volatility of ${pct(i.vol_ref)} (dashed).`;
+  observe($("#smile"), drawSmile);
+  observe($("#weights"), drawWeights);
+}
+
+function drawSmile(svg, W, H) {
+  const d = cur, T = horizon / 365, r = d.rate(T), fwd = d.deal.spot * Math.exp((r - d.deal.q_div) * T), disc = Math.exp(-r * T);
+  const rows = expSel ? d.raw.filter((q) => q.exp === expSel && q.reason !== "in_the_money" && q.reason !== "expiry") : [];
+  const ivs = rows.map((q) => ({ q, b: q.bid > 0 ? TS.impliedVol(q.bid, q.fwd, q.K, q.T, q.disc, q.call) : null, a: q.ask > 0 ? TS.impliedVol(q.ask, q.fwd, q.K, q.T, q.disc, q.call) : null }));
+  const Ks = rows.map((q) => q.K);
+  const kLo = Math.min(...Ks, d.fit.fallback * 0.85, d.deal.spot * 0.8), kHi = Math.max(...Ks, d.deal.offer * 1.12);
+  const model = [];
+  for (let k = 0; k <= 180; k++) {
+    const K = kLo + (kHi - kLo) * k / 180, call = K >= fwd;
+    const p = TS.priceOption(d.st, d.deal, d.vals, K, T, call, r);
+    const iv = TS.impliedVol(p, fwd, K, T, disc, call);
+    if (iv != null && iv < 4) model.push([K, iv]);
+  }
+  const vol0 = d.deal.vol_ref;
+  const vals = model.map((p) => p[1]).concat(ivs.filter((v) => v.q.used).flatMap((v) => [v.b, v.a]).filter((v) => v != null && v < 4), [vol0]);
+  const vHi = Math.min(Math.max(...vals) * 1.3, 4), vLo = 0;
+  const m = { l: 44, r: 12, t: 14, b: 34 }, iw = W - m.l - m.r, ih = H - m.t - m.b;
+  const X = (K) => m.l + (K - kLo) / (kHi - kLo) * iw, Y = (v) => m.t + ih - (v - vLo) / (vHi - vLo) * ih;
+  let s = "";
+  for (const t of ticks(vLo, vHi, 5)) s += `<line x1="${m.l}" x2="${m.l + iw}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--rule)"/>` + tx(m.l - 6, Y(t) + 4, pct(t), "end");
+  for (const t of ticks(kLo, kHi, Math.max(3, Math.floor(iw / 80)))) s += tx(X(t), m.t + ih + 18, "$" + nf(t >= 100 ? 0 : 1).format(t));
+  s += `<line x1="${m.l}" x2="${m.l + iw}" y1="${m.t + ih}" y2="${m.t + ih}" stroke="var(--ink)"/>`;
+  // offer and fallback guides
+  for (const [v, lab, col] of [[d.deal.offer, "offer", "--closed"], [d.fit.fallback, "fallback", "--broken"], [d.deal.spot, "stock", "--ink"]]) {
+    if (v >= kLo && v <= kHi) s += `<line x1="${X(v)}" x2="${X(v)}" y1="${m.t}" y2="${m.t + ih}" stroke="var(${col})" stroke-opacity=".5" stroke-dasharray="2 4"/>` + tx(X(v), m.t + 10, lab, "middle");
+  }
+  s += `<line x1="${m.l}" x2="${m.l + iw}" y1="${Y(vol0)}" y2="${Y(vol0)}" stroke="var(--faint)" stroke-width="1.5" stroke-dasharray="6 4"/>`;
+  // Black–Scholes is labelled at the left end, below its line if the model curve starts close above it
+  const near = model.length && Math.abs(Y(model[0][1]) - (Y(vol0) - 6)) < 16 && Y(model[0][1]) <= Y(vol0);
+  s += tx(m.l + 4, Y(vol0) + (near ? 16 : -6), "Black–Scholes " + pct(vol0), "start");
+  for (const v of ivs) {
+    const x = X(v.q.K), used = v.q.used, col = used ? "var(--ink)" : "var(--faint)";
+    if (v.b != null && v.b > vHi) continue;
+    if (v.b != null && v.a != null) s += `<line x1="${x}" x2="${x}" y1="${Y(Math.min(v.a, vHi))}" y2="${Y(v.b)}" stroke="${col}" stroke-width="${used ? 3 : 2}" stroke-linecap="round" stroke-opacity="${used ? 1 : .55}"/>`;
+    else if (v.a != null) s += `<line x1="${x}" x2="${x}" y1="${Y(Math.min(v.a, vHi))}" y2="${m.t + ih}" stroke="${col}" stroke-width="1.5" stroke-opacity=".35" stroke-dasharray="2 3"/>`;
+  }
+  if (model.length) s += `<path d="${path(model.map(([K, v]) => [X(K), Y(v)]))}" fill="none" stroke="var(--closed)" stroke-width="2.5"/>`;
+  const last = model[model.length - 1];
+  if (last) s += tx(Math.min(X(last[0]), m.l + iw) - 4, Y(last[1]) - 8, "model", "end", "k");
+  if (!expSel) s += tx(m.l + iw / 2, m.t + ih / 2, "No listed expiry at this horizon: model only", "middle");
+  svg.innerHTML = s;
+}
+
+function drawWeights(svg, W, H) {
+  const d = cur, Tmax = Math.max(1.2, horizon / 365 * 1.3), n = 120;
+  const pts = Array.from({ length: n + 1 }, (_, k) => { const T = Tmax * k / n; const c = k ? stateAt(d, T) : { w_c: 0, w_b: 0, w_p: 1 }; return [T, c.w_c, c.w_p, c.w_b]; });
+  const m = { l: 40, r: 104, t: 12, b: 34 }, iw = W - m.l - m.r, ih = H - m.t - m.b;
+  const X = (T) => m.l + T / Tmax * iw, Y = (v) => m.t + ih - v * ih;
+  const band = (a, b) => path(pts.map((p) => [X(p[0]), Y(a(p))]).concat(pts.slice().reverse().map((p) => [X(p[0]), Y(b(p))]))) + "Z";
+  let s = "";
+  s += `<path d="${band((p) => p[1], () => 0)}" fill="var(--closed)"/>`;
+  s += `<path d="${band((p) => p[1] + p[2], (p) => p[1])}" fill="var(--pending)"/>`;
+  s += `<path d="${band(() => 1, (p) => p[1] + p[2])}" fill="var(--broken)"/>`;
+  for (const t of [0, 0.25, 0.5, 0.75, 1]) s += tx(m.l - 6, Y(t) + 4, pct(t), "end");
+  for (let mo = 0; mo <= Tmax * 12 + 1e-9; mo += Tmax > 1.6 ? 6 : 3) s += tx(X(mo / 12), m.t + ih + 18, mo ? mo + "m" : "now");
+  const xh = X(horizon / 365);
+  s += `<line x1="${xh}" x2="${xh}" y1="${m.t - 4}" y2="${m.t + ih}" stroke="var(--bg)" stroke-width="3"/><line x1="${xh}" x2="${xh}" y1="${m.t - 4}" y2="${m.t + ih}" stroke="var(--ink)" stroke-width="1.5"/>`;
+  const e = pts[n];
+  const ys = [["Closed", Y(e[1] / 2), "closed"], ["Pending", Y(e[1] + e[2] / 2), "pending"], ["Broken", Y(e[1] + e[2] + e[3] / 2), "broken"]];
+  for (let k = 1; k < ys.length; k++) if (ys[k][1] > ys[k - 1][1] - 15) ys[k][1] = ys[k - 1][1] - 15;
+  for (const [n2, y, k] of ys) s += `<text x="${m.l + iw + 8}" y="${(y + 4).toFixed(1)}" class="k" style="fill:var(--${k})">${n2}</text>`;
+  svg.innerHTML = s;
+}
+
+/* ---------- quotes and the calculator ---------- */
+function renderQuotes() {
+  const d = cur;
+  const rows = d.quotes.map((q) => {
+    const p = TS.priceQuotes(d.st, d.deal, d.vals, [q])[0], err = (p - q.mid) / q.h;
+    const ivm = TS.impliedVol(q.mid, q.fwd, q.K, q.T, q.disc, q.call), ivp = TS.impliedVol(p, q.fwd, q.K, q.T, q.disc, q.call);
+    const dl = TS.delta(d.st, d.deal, d.vals, q.K, q.T, q.call, q.rate);
+    return `<tr><td>${fdate(q.exp, false)}</td><td>${num(q.K, q.K % 1 ? 2 : 0)}</td><td>${q.call ? "Call" : "Put"}</td><td>${num(q.bid)}</td><td>${num(q.ask)}</td>
+      <td><b>${num(p, 3)}</b></td><td class="${Math.abs(err) <= 1 ? "pos" : ""}">${err > 0 ? "+" : ""}${num(err, 2)}</td><td class="hide-s">${pct(ivm, 1)}</td><td class="hide-s">${pct(ivp, 1)}</td><td>${num(dl, 3)}</td></tr>`;
+  });
+  $("#quotetable tbody").innerHTML = rows.join("") || `<tr><td colspan="10" class="note" style="text-align:left">No quote passed the filters on this date.</td></tr>`;
+  const drop = d.raw.filter((q) => !q.used && q.reason !== "in_the_money");
+  $("#dropped summary").textContent = `Quotes the filters dropped (${drop.length}, plus ${d.raw.filter((q) => q.reason === "in_the_money").length} in the money)`;
+  $("#dropped tbody").innerHTML = drop.map((q) => {
+    const p = q.T > 0.004 ? TS.priceOption(d.st, d.deal, d.vals, q.K, q.T, q.call, q.rate) : null;
+    return `<tr><td>${fdate(q.exp, false)}</td><td>${num(q.K, q.K % 1 ? 2 : 0)}</td><td>${q.call ? "Call" : "Put"}</td><td>${num(q.bid)}</td><td>${num(q.ask)}</td><td>${num(p, 3)}</td><td style="text-align:left">${esc(REASONS[q.reason] || q.reason)}</td></tr>`;
+  }).join("");
+}
+
+let cpKind = "put";
+function renderCalc() {
+  const d = cur;
+  const opts = d.exps.length ? d.exps : [addDays(d.asof, 30), addDays(d.asof, 60), addDays(d.asof, 120)];
+  $("#cE").innerHTML = opts.map((e) => `<option value="${e}" ${e === (expSel || opts[0]) ? "selected" : ""}>${fdate(e)} (${days(d.asof, e)}d)</option>`).join("");
+  const near = d.quotes.find((q) => !q.call) || null;
+  const K0 = near ? near.K : Math.round((d.fit.fallback + d.deal.spot) / 2);
+  $("#cK").value = cpKind === "put" ? K0 : Math.round(d.deal.offer);
+  calc();
+}
+function calc() {
+  const d = cur, K = +$("#cK").value, e = $("#cE").value;
+  if (!(K > 0) || !e) { $("#cout").innerHTML = ""; return; }
+  const T = Math.max(days(d.asof, e), 1) / 365, r = d.rate(T), call = cpKind === "call";
+  const res = TS.priceParts(d.st, d.deal, d.vals, K, T, call, r);
+  const q = TS.makeQuote(d.deal, K, T, call, 0, 0, r);
+  const bs = TS.black(q.fwd, K, T, d.deal.vol_ref, q.disc, call);
+  const dl = TS.delta(d.st, d.deal, d.vals, K, T, call, r);
+  const mk = d.raw.find((x) => x.exp === e && x.K === K && x.call === call);
+  const tot = res.price || 1e-12, P = res.parts;
+  const seg = (k, v) => `<div style="flex:${Math.max(v / tot, 0)} 1 0;background:var(--${k})" title="${k} ${money(v, 3)}"></div>`;
+  $("#cout").innerHTML = `<div class="note">Model value of the ${num(K, K % 1 ? 2 : 0)} ${call ? "call" : "put"}, ${fdate(e)}</div>
+    <div class="big">${money(res.price, res.price < 1 ? 3 : 2)}</div>
+    <div class="parts">${seg("closed", P.closed)}${seg("pending", P.pending)}${seg("broken", P.broken)}</div>
+    <div class="legend"><span><i style="background:var(--closed)"></i>if it closes ${money(P.closed, 3)}</span><span><i style="background:var(--pending)"></i>if still pending ${money(P.pending, 3)}</span><span><i style="background:var(--broken)"></i>if it breaks ${money(P.broken, 3)}</span></div>
+    <table class="qt" style="margin-top:10px"><tbody>
+      <tr><td>Black–Scholes at ${pct(d.deal.vol_ref)}</td><td>${money(bs, 3)}</td></tr>
+      <tr><td>Delta (closing chance re-solved)</td><td>${num(dl, 3)}</td></tr>
+      <tr><td>Market on ${fdate(d.asof)}</td><td>${mk ? num(mk.bid) + " / " + num(mk.ask) + (mk.used ? "" : " (dropped: " + esc(REASONS[mk.reason] || mk.reason) + ")") : "not quoted"}</td></tr>
+    </tbody></table>`;
+}
+$$("#cp button").forEach((b) => b.onclick = () => { cpKind = b.dataset.v; $$("#cp button").forEach((x) => x.classList.toggle("on", x === b)); renderCalc(); });
+$("#cK").oninput = calc;
+$("#cE").onchange = calc;
+
+/* ---------- history ---------- */
+function histRows(d) {
+  const h = (d.row.history || []).filter((x) => !x.error && x.p_close != null).map((x) => ({ date: x.date, p: x.p_close, F: x.fallback, spot: x.spot, offer: x.offer, few: x.basis !== "quotes" }));
+  h.push({ date: d.asof, p: d.fit.p_close, F: d.fit.fallback, spot: d.deal.spot, offer: d.deal.offer, few: d.fit.basis !== "quotes" });
+  return h.sort((a, b) => utc(a.date) - utc(b.date));
+}
+function renderHistory() {
+  const h = histRows(cur);
+  $("#histlede").textContent = h.length > 1 ? `The same fit every two weeks since the announcement (${h.length} dates). Hollow points: fewer than three usable quotes that day.` : "No earlier dates for this deal.";
+  observe($("#histp"), (svg, W, H) => drawLines(svg, W, H, h, [{ k: "p", col: "--closed", lab: "closes" }], [0, 1], (v) => pct(v)));
+  observe($("#histpx"), (svg, W, H) => {
+    const ys = h.flatMap((x) => [x.spot, x.offer, x.F]);
+    const lo = Math.min(...ys) * 0.95, hi = Math.max(...ys) * 1.03;
+    drawLines(svg, W, H, h, [{ k: "offer", col: "--closed", lab: "offer" }, { k: "spot", col: "--ink", lab: "stock" }, { k: "F", col: "--broken", lab: "fallback" }], [lo, hi], (v) => "$" + nf(v >= 100 ? 0 : 2).format(v));
+  });
+}
+function drawLines(svg, W, H, h, series, [lo, hi], fmt) {
+  const m = { l: 48, r: 70, t: 12, b: 30 }, iw = W - m.l - m.r, ih = H - m.t - m.b;
+  const t0 = utc(h[0].date), t1 = Math.max(utc(h[h.length - 1].date), t0 + 864e5);
+  const X = (s) => m.l + (utc(s) - t0) / (t1 - t0) * iw, Y = (v) => m.t + ih - (v - lo) / (hi - lo) * ih;
+  let s = "";
+  for (const t of ticks(lo, hi, 4)) s += `<line x1="${m.l}" x2="${m.l + iw}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--rule)"/>` + tx(m.l - 6, Y(t) + 4, fmt(t), "end");
+  const nx = Math.max(2, Math.floor(iw / 110)), step = Math.max(1, Math.ceil(h.length / nx));
+  h.forEach((x, k) => { if (k % step === 0 || k === h.length - 1) s += tx(X(x.date), m.t + ih + 18, fdate(x.date, false)); });
+  const ends = [];
+  for (const S of series) {
+    const pts = h.filter((x) => x[S.k] != null).map((x) => [X(x.date), Y(x[S.k]), x.few]);
+    if (!pts.length) continue;
+    s += `<path d="${path(pts)}" fill="none" stroke="var(${S.col})" stroke-width="2"/>`;
+    if (series.length === 1) for (const p of pts) s += `<circle cx="${p[0]}" cy="${p[1]}" r="3.6" fill="${p[2] ? "var(--bg)" : `var(${S.col})`}" stroke="var(${S.col})" stroke-width="1.6"/>`;
+    ends.push({ y: pts[pts.length - 1][1], S, v: h[h.length - 1][S.k] });
+  }
+  ends.sort((a, b) => a.y - b.y);
+  for (let k = 1; k < ends.length; k++) if (ends[k].y < ends[k - 1].y + 15) ends[k].y = ends[k - 1].y + 15;
+  for (const e of ends) s += `<text x="${m.l + iw + 6}" y="${(e.y + 4).toFixed(1)}" class="k" style="fill:var(${e.S.col})">${esc(e.S.lab)}</text>`;
+  svg.innerHTML = s;
+}
+
+/* ---------- evidence (numbers from the paper) ---------- */
+const EVIDENCE = [
+  ["Hidden strikes, vs tuned smile", 0.70, 0.62, 0.78, "main"],
+  ["Hidden strikes, vs straight line between neighbours", 0.88, 0.76, 1.00, "main"],
+  ["Outer strikes, vs tuned smile", 0.67, 0.61, 0.73, "main"],
+  ["Outer strikes, vs nearest strike held flat", 0.39, 0.34, 0.44, "main"],
+  ["Re-quoted contracts, vs yesterday's quote", 1.23, 1.08, 1.40, "main"],
+  ["Recent deals 2022–26: hidden strikes, vs tuned smile", 1.23, 0.95, 1.63, "recent"],
+  ["Recent deals 2022–26: outer strikes, vs tuned smile", 0.97, 0.85, 1.07, "recent"],
+];
+function drawEvidence(svg, W, H) {
+  const narrow = W < 560, m = { l: narrow ? 8 : 300, r: 56, t: 24, b: 30 }, iw = W - m.l - m.r;
+  const rowH = narrow ? 44 : (H - m.t - m.b) / EVIDENCE.length, lo = Math.log(0.3), hi = Math.log(2);
+  const X = (v) => m.l + (Math.log(v) - lo) / (hi - lo) * iw;
+  let s = "";
+  const bottom = m.t + rowH * EVIDENCE.length;
+  for (const t of [0.3, 0.5, 0.75, 1, 1.5, 2]) s += `<line x1="${X(t)}" x2="${X(t)}" y1="${m.t - 6}" y2="${bottom}" stroke="${t === 1 ? "var(--ink)" : "var(--rule)"}" ${t === 1 ? 'stroke-dasharray="4 3"' : ""}/>` + tx(X(t), bottom + 18, t === 1 ? "1 (equal)" : String(t));
+  s += tx(X(0.55), m.t - 10, "← model more accurate", "middle") + tx(X(1.45), m.t - 10, "alternative more accurate →", "middle");
+  EVIDENCE.forEach(([lab, v, a, b, grp], k) => {
+    const y = m.t + rowH * k + rowH * (narrow ? 0.72 : 0.5);
+    const col = b < 1 ? "var(--closed)" : a > 1 ? "var(--broken)" : "var(--faint)";
+    if (narrow) s += `<text x="${m.l}" y="${(y - 14).toFixed(1)}" text-anchor="start" class="k">${esc(lab)}</text>`;
+    else s += `<text x="${m.l - 12}" y="${(y + 4).toFixed(1)}" text-anchor="end" class="${grp === "recent" ? "" : "k"}">${esc(lab)}</text>`;
+    s += `<line x1="${X(a)}" x2="${X(b)}" y1="${y}" y2="${y}" stroke="${col}" stroke-width="3" stroke-linecap="round"/><circle cx="${X(v)}" cy="${y}" r="6" fill="${col}" stroke="var(--bg)" stroke-width="2"/>`;
+    s += `<text x="${m.l + iw + 8}" y="${(y + 4).toFixed(1)}" text-anchor="start" class="k">${v.toFixed(2)}</text>`;
+  });
+  svg.innerHTML = s;
+  svg.parentElement.style.minHeight = (narrow ? m.t + 44 * EVIDENCE.length + m.b : 380) + "px";
+}
+
+/* ---------- settings table ---------- */
+function renderSettings() {
+  const st = SETS.production || Object.values(SETS)[0];
+  if (!st) return;
+  const P = st.raw.priors, ex = (a) => Math.exp(a), sig = (a) => 1 / (1 + Math.exp(-a));
+  const wait = (l) => Math.round(365 * st.meanWait(l));
+  const rows = [
+    ["Fallback, as a share of the unaffected price moved with the market", pct(ex(P.phi[0])), `${pct(ex(P.phi[0] - P.phi[1]))} to ${pct(ex(P.phi[0] + P.phi[1]))}`],
+    ["Break volatility, as a multiple of pre-deal volatility", num(ex(P.lsb[0]), 2) + "×", `${num(ex(P.lsb[0] - P.lsb[1]), 2)}× to ${num(ex(P.lsb[0] + P.lsb[1]), 2)}×`],
+    ["Expected wait until the deal is decided", wait(P.lth[0]) + " days", `${wait(P.lth[0] - P.lth[1])} to ${wait(P.lth[0] + P.lth[1])} days`],
+    ["Volatility while pending", pct(ex(P.lsp[0]), 1), `${pct(ex(P.lsp[0] - P.lsp[1]), 1)} to ${pct(ex(P.lsp[0] + P.lsp[1]), 1)}`],
+    ["Chance the offer is raised (by " + pct(st.u) + ")", pct(sig(P.lps[0]), 1), `${pct(sig(P.lps[0] - P.lps[1]), 1)} to ${pct(sig(P.lps[0] + P.lps[1]), 1)}`],
+    ["Early-break rate", pct(ex(P.lhz[0]), 0) + " a year", `${pct(ex(P.lhz[0] - P.lhz[1]), 0)} to ${pct(ex(P.lhz[0] + P.lhz[1]), 0)}`],
+  ];
+  $("#settab tbody").innerHTML = rows.map((r) => `<tr><td style="white-space:normal">${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("");
+  const t = st.raw.trained_on || {};
+  $("#setnote").textContent = `Production settings: trained on ${t.deals || "–"} deals (${num(t.calibration_days, 0)} calibration days) from 2004 to 2018, with the timing law from ${t.duration_law_deals || "–"} deals. Ranges are one standard deviation of each parameter across deals; a fit may move up to four.`;
+}
+
+/* ---------- your own deal ---------- */
+function fillOwn(d) {
+  const i = d.row.inputs;
+  $("#o_name").value = (d.row.ticker || "My deal") + " (copy)";
+  $("#o_spot").value = i.spot; $("#o_cash").value = i.cash; $("#o_ratio").value = i.ratio; $("#o_acq").value = i.acq_price || 0;
+  $("#o_acqvol").value = (i.acq_vol || 0.3).toFixed(4); $("#o_pre").value = i.s_pre; $("#o_mkt").value = (+i.mkt_move).toFixed(4);
+  $("#o_vol").value = (+i.vol_ref).toFixed(4); $("#o_r").value = (+i.r).toFixed(4); $("#o_q").value = (+i.q_div).toFixed(4);
+  $("#o_date").value = d.asof;
+  $("#o_chain").value = d.raw.map((q) => `${q.exp}, ${q.K}, ${q.call ? "C" : "P"}, ${q.bid}, ${q.ask}`).join("\n");
+}
+function parseChain(text, asof) {
+  const out = [], bad = [];
+  text.split(/\r?\n/).forEach((line, n) => {
+    const t = line.trim();
+    if (!t || t.startsWith("#")) return;
+    const f = t.split(/[,\t;]+|\s{2,}/).map((x) => x.trim()).filter(Boolean);
+    if (f.length < 5) { bad.push(n + 1); return; }
+    let [e, K, cp, bid, ask] = f;
+    const exp = /^\d{4}-\d{2}-\d{2}$/.test(e) ? e : /^\d+$/.test(e) ? addDays(asof, +e) : null;
+    const call = /^c/i.test(cp), put = /^p/i.test(cp);
+    if (!exp || !(+K > 0) || !(call || put) || !(+bid >= 0) || !(+ask >= 0)) { bad.push(n + 1); return; }
+    out.push({ exp, K: +K, call, bid: +bid, ask: +ask, T: days(asof, exp) / 365 });
+  });
+  return { rows: out, bad };
+}
+$("#o_load").onclick = () => { if (cur) { fillOwn(cur); $("#o_err").textContent = "Loaded " + (cur.row.ticker || "the deal") + ". Change anything and calibrate."; } };
+$("#ownform").onsubmit = (ev) => {
+  ev.preventDefault();
+  const v = (id) => +$(id).value, err = $("#o_err");
+  const asof = $("#o_date").value || (BOARD && BOARD.as_of) || new Date().toISOString().slice(0, 10);
+  const inp = { spot: v("#o_spot"), cash: v("#o_cash"), ratio: v("#o_ratio"), acq_price: v("#o_acq"), acq_vol: v("#o_acqvol"), s_pre: v("#o_pre"),
+    mkt_move: v("#o_mkt") || 1, vol_ref: v("#o_vol"), r: v("#o_r"), q_div: v("#o_q"), date: asof };
+  inp.offer = inp.cash + inp.ratio * inp.acq_price;
+  if (!(inp.spot > 0) || !(inp.s_pre > 0) || !(inp.offer > 0) || !(inp.vol_ref > 0)) { err.textContent = "Enter a stock price, an unaffected price, a positive offer and a pre-deal volatility."; return; }
+  if (inp.ratio > 0 && !(inp.acq_price > 0)) { err.textContent = "A stock deal needs the acquirer's price."; return; }
+  const { rows, bad } = parseChain($("#o_chain").value, asof);
+  const st = SETS[$("#o_set").value] || SETS.production;
+  const deal = new TS.Deal(inp), rate = () => inp.r;
+  const raw = rows.map((q) => Object.assign({ rate: inp.r }, q));
+  const cleaned = TS.cleanQuotes(raw, deal);
+  err.textContent = "Fitting…";
+  setTimeout(() => {
+    const t0 = performance.now();
+    const fit = TS.calibrate(st, deal, cleaned.quotes, null, 0, $("#o_search").value === "wide" ? "wide" : "paper");
+    const sm = fit.summary();
+    const used = new Set(cleaned.quotes.map((q) => q.exp + "|" + q.K + "|" + q.call));
+    const row = { ticker: "YOURS", target: $("#o_name").value || "My deal", acquirer: "", announced: null,
+      inputs: Object.assign({}, inp, { offer: deal.offer, bill_curve: [[0.25, inp.r]] }),
+      chain: { rows: rows.map((q) => {
+        const T = q.T, fwd = deal.spot * Math.exp((inp.r - deal.q_div) * T), disc = Math.exp(-inp.r * T);
+        const itm = (q.call && q.K < fwd) || (!q.call && q.K >= fwd);
+        return Object.assign({}, q, { used: used.has(q.exp + "|" + q.K + "|" + q.call), reason: used.has(q.exp + "|" + q.K + "|" + q.call) ? null : itm ? "in_the_money" : (T < 5 / 365 || T > 2.5) ? "expiry" : "filtered" });
+      }) },
+      fit: sm, quotes: cleaned.quotes.map((q) => ({ exp: q.exp, T: q.T, K: q.K, call: q.call, bid: q.bid, ask: q.ask })), history: [] };
+    REASONS.filtered = "filtered (one-sided, under 5¢, too wide, a bound or parity)";
+    const d = prep(row, st);
+    ALL = ALL.filter((x) => x.row.ticker !== "YOURS");
+    ALL.unshift(d);
+    select(d);
+    err.textContent = `Calibrated to ${cleaned.quotes.length} of ${rows.length} quotes in ${Math.round(performance.now() - t0)} ms` +
+      (bad.length ? `; skipped line${bad.length > 1 ? "s" : ""} ${bad.slice(0, 8).join(", ")}` : "") + ". Shown above as YOURS.";
+    $("#deal").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+  }, 20);
+};
+
+/* ---------- recently decided deals ---------- */
+function renderResolved(list) {
+  const ok = (list || []).filter((r) => !r.error && r.p_close != null).sort((a, b) => utc(b.resolved_date) - utc(a.resolved_date));
+  if (!ok.length) return;
+  $("#resolved").hidden = false;
+  const broke = (o) => /termin|broke|withdr|abandon|block/i.test(o || "");
+  $("#restable tbody").innerHTML = ok.map((r) => {
+    const b = broke(r.outcome);
+    const after = r.spot_after != null ? money(r.spot_after) + (r.after_date ? ` <span class="note">${fdate(r.after_date, false)}</span>` : "") : b ? "–" : "paid out";
+    return `<tr><td><span class="tk">${esc(r.ticker)}</span><span class="nm">${esc(r.target || "")}</span></td>
+      <td style="color:var(--${b ? "broken" : "closed"});font-weight:600">${b ? "Broke" : "Closed"} <span class="note">${fdate(r.resolved_date, false)}</span></td>
+      <td>${fdate(r.before, false)}</td><td><b>${pct(r.p_close)}</b>${r.basis !== "quotes" ? '<span class="tag">few quotes</span>' : ""}</td>
+      <td>${money(r.spot_before)}</td><td>${money(r.offer)}</td><td>${money(r.fallback)}</td><td>${after}</td></tr>`;
+  }).join("");
+  const n = (list || []).length - ok.length;
+  const closed = ok.filter((r) => !broke(r.outcome)), broken = ok.filter((r) => broke(r.outcome));
+  const hit = (a, f) => a.filter(f).length;
+  const parts = [];
+  if (closed.length) parts.push(`Of ${closed.length} deal${closed.length === 1 ? "" : "s"} that closed, the model gave ${hit(closed, (r) => r.p_close >= 0.5)} a closing chance of 50% or more the day before.`);
+  if (broken.length) parts.push(`Of ${broken.length} that broke, it gave ${hit(broken, (r) => r.p_close < 0.5)} less than 50%.`);
+  parts.push("The day before the news, most of the answer is already in the stock price, so this is a check on the reading, not a forecast test.");
+  if (n) parts.push(`${n} other recently decided deal${n === 1 ? "" : "s"} could not be priced (no data before the news, or terms not in dollars).`);
+  $("#resnote").textContent = parts.join(" ");
+}
+
+/* ---------- boot ---------- */
+function boot(board) {
+  BOARD = board;
+  for (const [n, raw] of Object.entries(board.settings_all || { production: board.settings })) SETS[n] = new TS.Settings(raw);
+  if (!SETS.production) SETS.production = new TS.Settings(board.settings);
+  $("#o_set").innerHTML = Object.keys(SETS).map((n) => `<option ${n === "production" ? "selected" : ""}>${esc(n)}</option>`).join("");
+  ALL = board.deals.map((row) => (row.error ? { row } : prep(row, SETS.production)));
+  const ok = ALL.filter((d) => !d.row.error);
+  const fit = ok.filter((d) => d.fit.basis === "quotes").length;
+  $("#meta").innerHTML = `<div><b>${ok.length}</b>pending deals</div><div><b>${fit}</b>fitted to quotes</div><div><b>${fdate(board.as_of)}</b>prices as of</div>`;
+  $("#dek").textContent = `${ok.length} pending US takeovers, priced from their option quotes with a model trained on 502 past deals. Pick a deal to see how its options say it will end.`;
+  $$("#boardtable th").forEach((th) => th.onclick = () => { const k = th.dataset.k; sortDir = sortKey === k ? -sortDir : (k === "ticker" ? 1 : -1); sortKey = k; renderBoard(); });
+  $("#boardtable tbody").onclick = (e) => { const tr = e.target.closest("tr[data-t]"); if (tr) { const d = ALL.find((x) => x.row.ticker === tr.dataset.t); if (d) select(d); } };
+  $("#filter").oninput = renderBoard;
+  renderSettings();
+  renderResolved(board.resolved);
+  observe($("#evfig"), drawEvidence);
+  const want = decodeURIComponent((location.hash || "").slice(1)).toUpperCase();
+  const first = ok.find((d) => d.row.ticker === want) || ok.slice().sort((a, b) => (summaryOf(b.row).spread - summaryOf(a.row).spread))
+    .find((d) => d.fit.basis === "quotes") || ok[0];
+  if (first) { select(first); fillOwn(first); }
+  else $("#deal").innerHTML = '<div class="empty">The board has no priced deals.</div>';
+  addEventListener("hashchange", () => { const t = location.hash.slice(1).toUpperCase(); const d = ok.find((x) => x.row.ticker === t); if (d && d !== cur) select(d); });
+}
+
+fetch("board.json").then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(boot).catch((e) => {
+  $("#deal").innerHTML = `<div class="empty">Could not load board.json (${esc(e.message)}). Serve this folder over HTTP, for example <code>python3 -m http.server -d web</code>, or price a deal of your own below.</div>`;
+  fetchSettingsOnly();
+});
+function fetchSettingsOnly() {
+  const st = { name: "production", timing: { mu: -1.4236471975294775, s: 0.5897186764533072 },
+    priors: { phi: [-0.03288, 0.193704], lsb: [-0.215953, 0.500147], lth: [0.169962, 0.80456], lsp: [-2.831198, 0.616791], lps: [-4.378991, 1.697765], lhz: [-2.288042, 0.5] },
+    prior_weight: 1.0, s_J: 0.05, raise_size: 0.1, close_width: 0.004, fallback_cap: 0.98, free: ["phi", "lsb", "lth", "lsp", "lps", "lhz"], phi_slope: 0, trained_on: { deals: 502, calibration_days: 10664, duration_law_deals: 694 } };
+  SETS.production = new TS.Settings(st);
+  $("#o_set").innerHTML = "<option>production</option>";
+  renderSettings();
+  observe($("#evfig"), drawEvidence);
+}
+}
+</script>
+</body>
+</html>

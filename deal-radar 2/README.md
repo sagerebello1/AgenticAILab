@@ -73,6 +73,21 @@ at least 20% above the premium, Fair if no more than 10% below, otherwise Avoid.
 
 `pricing.py` is the reference; the JavaScript in `static/app.html` mirrors it (checked to match to 5 decimals).
 
+## The trained model instead of the hand-set weights
+
+`threestate_bridge.py` prices the same three scenarios with the model from `../takeover-options`, which was
+trained on 502 completed and failed deals from 2004 to 2018 and tested on later ones. The closing chance comes
+from the stock price instead of filing rules, the wait from a fitted duration law, and each state's width from
+trained settings. Given the target's option quotes for the day, every parameter is fitted to them.
+
+    import threestate_bridge as tb
+    out = tb.scenario_value(deal, contract)                  # the deal and contract dicts pricing.py takes
+    out = tb.scenario_value(deal, contract, quotes=chain)    # chain: [(strike, days, "call"/"put", bid, ask)]
+
+It returns `pricing.scenario_value`'s keys (the three scenarios, fair, plain Black-Scholes, implied close and
+edge) plus `p_close`, `fallback`, `expected_wait_days` and `basis`. The server does not call it yet; the hand-set
+version stays the default. Run `python3 -m pytest test_threestate_bridge.py` to check it.
+
 ## Files
 
 - `server.py` local web server and API (`/api/scan`, `/api/status`, `/api/enrich`)
@@ -82,6 +97,7 @@ at least 20% above the premium, Fair if no more than 10% below, otherwise Avoid.
 - `training/` collect.py, label.py, train.py (see above)
 - `news.py` Yahoo headlines to an odds adjustment; `market.py` Yahoo prices, volatility and option quotes
 - `pricing.py` Black-Scholes and the three-scenario model
+- `threestate_bridge.py` the same scenarios from the trained model in `../takeover-options`
 - `llm.py` and `dealroom.py` are not imported by the server. Both need a paid account, so the app does not call them.
 - `sample_data.py` holds fictional deals used only by `python3 quote.py` to check the quote math. The server refuses those ids.
 

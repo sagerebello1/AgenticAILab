@@ -1,0 +1,72 @@
+{
+ "name": "production",
+ "description": "Trained on all 502 deals agreed from 2004 to 2018 with usable option quotes (US targets, OptionMetrics quotes). Use this for live deals.",
+ "model": "three-state model, constant-rate timing (the paper's MRS-hazard)",
+ "timing": {
+  "mu": -1.4236471975294775,
+  "s": 0.5897186764533072,
+  "note": "log-years; the mean wait is exp(mu + s^2/2 + lth)"
+ },
+ "priors": {
+  "phi": [
+   -0.03288,
+   0.193704
+  ],
+  "lsb": [
+   -0.215953,
+   0.500147
+  ],
+  "lth": [
+   0.169962,
+   0.80456
+  ],
+  "lsp": [
+   -2.831198,
+   0.616791
+  ],
+  "lps": [
+   -4.378991,
+   1.697765
+  ],
+  "lhz": [
+   -2.288042,
+   0.5
+  ]
+ },
+ "prior_weight": 1.0,
+ "s_J": 0.05,
+ "raise_size": 0.1,
+ "close_width": 0.004,
+ "fallback_cap": 0.98,
+ "free": [
+  "phi",
+  "lsb",
+  "lth",
+  "lsp",
+  "lps",
+  "lhz"
+ ],
+ "phi_slope": 0.0,
+ "trained_on": {
+  "deals": 502,
+  "calibration_days": 10664,
+  "weak_fits": 10403,
+  "duration_law_deals": 694,
+  "duration_law_resolved": 671,
+  "duration_law_censored": 23,
+  "tuning_pairs": 9247,
+  "source": "OptionMetrics, CRSP and SDC via WRDS"
+ },
+ "tuning": {
+  "rule": "the prior weight, the break-size spread and the raised-offer size chosen by the error on the next snapshot's quotes (half-spreads) across 9,247 pairs of snapshots, averaging the every-quote and every-deal errors",
+  "chosen": {
+   "prior_weight": 1.0,
+   "s_J": 0.05,
+   "raise_size": 0.1,
+   "next_day_error_every_quote": 1.3427,
+   "next_day_error_every_deal": 1.4162,
+   "inside_spread": 0.6085
+  },
+  "settings_tried": 20
+ }
+}

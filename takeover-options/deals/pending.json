@@ -1,0 +1,2112 @@
+{
+ "as_of": "2026-12-11",
+ "pending": [
+  {
+   "ticker": "TXNM",
+   "target": "TXNM Energy, Inc.",
+   "acquirer": "Blackstone Infrastructure (Troy ParentCo LLC, an affiliate of Blackstone Infrastructure Partners L.P.)",
+   "announced": "2025-05-19",
+   "unaffected_date": "2025-03-05",
+   "leak": {
+    "date": "2025-03-06",
+    "source": "Media article reporting a developing acquisition of TXNM; TXNM's 19 May 2025 release measures its premium from 5 Mar 2025, 'the day prior to an article reporting a developing acquisition'. The outlet is not named in the release. Bloomberg separately reported Blackstone talks on 2025-05-12."
+   },
+   "cash": 61.25,
+   "stock_ratio": null,
+   "acquirer_ticker": null,
+   "election_or_collar": null,
+   "cvr": null,
+   "special_dividend": null,
+   "revisions": [],
+   "expected_close": "first half of 2027 (Q3 2026 earnings release, 30 Oct 2026; originally second half of 2026)",
+   "key_approvals_remaining": "NMPRC approval only: amended application accepted 2026-10-16, evidentiary hearings 2027-01-19 to 2027-02-01. Shareholders approved 2025-08-28; FERC (Feb 2026), PUCT settlement (Feb 2026), FCC, HSR and NRC (2026-08-21) obtained.",
+   "go_shop_or_competing_bid": null,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1108426/000110842625000048/a05192025txnmex991.htm",
+    "https://www.sec.gov/Archives/edgar/data/1108426/000110842626000068/ex99110302026earningsrelea.htm",
+    "https://www.abqjournal.com/business/prc-examiners-wont-probe-sale-of-txnm-stock-to-zimmer/3144251"
+   ],
+   "confidence": "high",
+   "notes": "Merger agreement dated 2025-05-18; $61.25 cash. Separately, Blackstone bought 8M new TXNM shares at $50 in a $400M private placement, which the NMPRC (2-1 vote, July 2026) ruled illegal and ordered unwound; the amended merger application reflects the unwind. Regular dividends expected to continue through closing. No completion or termination filing on EDGAR through 2026-12-11."
+  },
+  {
+   "ticker": "NSC",
+   "target": "Norfolk Southern Corporation",
+   "acquirer": "Union Pacific Corporation",
+   "announced": "2025-07-29",
+   "unaffected_date": "2025-07-16",
+   "leak": {
+    "date": "2025-07-17",
+    "source": "Press speculation about a potential Union Pacific acquisition of Norfolk Southern; the joint 29 Jul 2025 release calls 16 Jul 2025 the 'last trading day prior to press speculation' (outlet not named in the release)."
+   },
+   "cash": 88.82,
+   "stock_ratio": 1.0,
+   "acquirer_ticker": "UNP",
+   "election_or_collar": null,
+   "cvr": null,
+   "special_dividend": null,
+   "revisions": [],
+   "expected_close": "targeting closing by early 2027 (joint release, 29 Jul 2025); not updated in UNP's Q3 2026 release",
+   "key_approvals_remaining": "STB approval: proceeding resumed 2026-08-18; 54 responsive applications accepted 2026-12-11; rebuttals due 2027-03-29, final briefs 2027-05-28. Both shareholder votes obtained 2025-11-14.",
+   "go_shop_or_competing_bid": null,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/702165/000119312525167156/d936589dex991.htm",
+    "https://www.sec.gov/Archives/edgar/data/702165/000119312525283950/d30760d8k.htm",
+    "https://www.sec.gov/Archives/edgar/data/100885/000010088526000319/a2026-10x228xkex991earning.htm",
+    "https://freightwaves.com/news/union-pacific-norfolk-southern-merger-regulator-sets-timeline-for-54-condition-requests"
+   ],
+   "confidence": "high",
+   "notes": "1 UNP share + $88.82 cash per NSC share (implied $320 at UNP's unaffected 16 Jul 2025 close). $2.5B reverse termination fee. The STB schedule (final briefs 2027-05-28) makes the 'early 2027' target look stale; BNSF, CSX and CPKC asked the STB to dismiss. No completion or termination filing through 2026-12-11."
+  },
+  {
+   "ticker": "PEN",
+   "target": "Penumbra, Inc.",
+   "acquirer": "Boston Scientific Corporation",
+   "announced": "2026-01-15",
+   "unaffected_date": "2026-01-14",
+   "leak": null,
+   "cash": 273.99,
+   "stock_ratio": 1.0354,
+   "acquirer_ticker": "BSX",
+   "election_or_collar": "Election, subject to proration: each share may elect $374.00 cash OR 3.8721 BSX shares. Proration fixes the mix at 73.26% of shares receiving cash and 26.74% stock (cancelled and dissenting shares excluded). The cash and stock_ratio fields hold the blended per-share consideration under that mix (0.7326 x $374 = $273.99; 0.2674 x 3.8721 = 1.0354 BSX). An individual holder can receive a different mix depending on elections. No collar.",
+   "cvr": null,
+   "special_dividend": null,
+   "revisions": [],
+   "expected_close": "early 2027 (BSX Q3 2026 10-Q, filed 2026-11-02; originally 'in 2026')",
+   "key_approvals_remaining": "FTC Second Request (issued 2026-03-16) still open; BSX agreed 2026-12-07 to sell its peripheral embolization coil business to Merit Medical for $750M, conditional on and closing with Penumbra. Other antitrust approvals per the proxy. Stockholders approved 2026-05-06. Initial outside date 2027-01-14 (extendable under the agreement).",
+   "go_shop_or_competing_bid": null,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1321732/000094787126000035/ss5822817_ex9901.htm",
+    "https://www.sec.gov/Archives/edgar/data/1321732/000114036126012785/ny20065749x1_defm14a.htm",
+    "https://www.sec.gov/Archives/edgar/data/885725/000088572526000070/bsx-20260930.htm",
+    "https://www.sec.gov/Archives/edgar/data/885725/000088572526000081/bsx-20261207.htm"
+   ],
+   "confidence": "high",
+   "notes": "Announced before the open on 2026-01-15 (8:00 a.m. ET call; PEN up ~13% premarket). No pre-announcement leak found. Each stock election is 3.8721 BSX shares, valued at $374 on BSX's 10-day VWAP to 2026-01-13. BSX issued notes in Nov 2026 to fund the cash portion, with a special mandatory redemption if the deal fails. No completion filing through 2026-12-11."
+  },
+  {
+   "ticker": "SLAB",
+   "target": "Silicon Laboratories Inc.",
+   "acquirer": "Texas Instruments Incorporated",
+   "announced": "2026-02-04",
+   "unaffected_date": "2026-02-03",
+   "leak": {
+    "date": "2026-02-03",
+    "source": "Financial Times report, after the close on 3 Feb 2026, that TI was in advanced talks to buy Silicon Labs (SLAB rose more than 35% in late trading). The 3 Feb close was the last unaffected close."
+   },
+   "cash": 231.0,
+   "stock_ratio": null,
+   "acquirer_ticker": "TXN",
+   "election_or_collar": null,
+   "cvr": null,
+   "special_dividend": null,
+   "revisions": [],
+   "expected_close": "first half of 2027 (announcement release 2026-02-04; reaffirmed in SLAB 10-Q filed 2026-11-10)",
+   "key_approvals_remaining": "Remaining non-US regulatory approvals (unspecified in filings; Singapore CCCS review opened July 2026; China SAMR status not disclosed). HSR waiting period expired 2026-05-22; stockholders approved 2026-04-30.",
+   "go_shop_or_competing_bid": null,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1038074/000119312526036712/d62897dex991.htm",
+    "https://www.sec.gov/Archives/edgar/data/1038074/000119312526237879/d467226d8k.htm",
+    "https://www.sec.gov/Archives/edgar/data/1038074/000103807426000035/slab-20261003.htm",
+    "https://news.bgov.com/mergers-and-acquisitions/silicon-labs-soars-on-report-that-texas-instruments-is-suitor"
+   ],
+   "confidence": "high",
+   "notes": "All cash, no financing condition. Reported termination fees: $259M payable by SLAB, $499M by TI (news, not checked against the agreement). The SLAB filings carry 425 legends only because TI filed communications; the consideration is all cash. No completion filing through 2026-12-11."
+  },
+  {
+   "ticker": "NATL",
+   "target": "NCR Atleos Corporation",
+   "acquirer": "The Brink's Company",
+   "announced": "2026-02-26",
+   "unaffected_date": "2026-02-26",
+   "leak": null,
+   "cash": 30.0,
+   "stock_ratio": 0.1574,
+   "acquirer_ticker": "BCO",
+   "election_or_collar": null,
+   "cvr": null,
+   "special_dividend": null,
+   "revisions": [],
+   "expected_close": "early in the first quarter of 2027 (NATL 10-Q filed 2026-11-04; announcement said Q1 2027)",
+   "key_approvals_remaining": "Remaining regulatory approvals (not itemised in filings). Both shareholder votes obtained 2026-06-30. Brink's priced about $3.6B of notes on 2026-12-02 to fund the cash portion (special mandatory redemption if the deal fails).",
+   "go_shop_or_competing_bid": null,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1974138/000110465926020528/tm267403d1_ex99-1.htm",
+    "https://www.sec.gov/Archives/edgar/data/1974138/000162828026069800/natl-20260930.htm",
+    "https://www.sec.gov/Archives/edgar/data/78890/000114036126046688/ef20086998_8k.htm"
+   ],
+   "confidence": "high",
+   "notes": "Announced after the close on Thursday 2026-02-26 (8-K accepted 21:26 UTC; 4:30 pm ET call), so the 26 Feb close is the last unaffected close. The release itself measured its ~24% premium against the 25 Feb close. No collar or election. No completion filing through 2026-12-11."
+  },
+  {
+   "ticker": "UNF",
+   "target": "UniFirst Corporation",
+   "acquirer": "Cintas Corporation",
+   "announced": "2026-03-11",
+   "unaffected_date": "2025-12-19",
+   "leak": {
+    "date": "2025-12-21",
+    "source": "Cintas press release (Business Wire, dated Sunday 21 Dec 2025; Bloomberg 22 Dec) disclosing a renewed $275/share cash proposal delivered 12 Dec 2025; UNF rose about $30 on 22 Dec. Bloomberg later reported renewed talks (2026-02-10) and advanced talks (2026-03-05, stock up as much as 17%)."
+   },
+   "cash": 155.0,
+   "stock_ratio": 0.772,
+   "acquirer_ticker": "CTAS",
+   "election_or_collar": null,
+   "cvr": null,
+   "special_dividend": null,
+   "revisions": [],
+   "expected_close": "second half of calendar 2026 (announcement release 2026-03-11); not updated since. FTC suit filed 2026-12-02",
+   "key_approvals_remaining": "FTC, seven states and D.C. sued to block on 2026-12-02 (D. Mass.); Canadian Competition Bureau applied to the Tribunal to block the same day. Shareholder approval obtained (8-K 2026-06-12; Croatti family holds about 2/3 of the vote under a support agreement). Outside date 2027-01-10 with two conditional four-month extensions to 2027-05-10 and 2027-09-10 (per commentary, not checked in the agreement).",
+   "go_shop_or_competing_bid": null,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/717954/000119312526101128/d55520dex991.htm",
+    "https://www.sec.gov/Archives/edgar/data/717954/000119312526486962/d106295dex991.htm",
+    "https://www.cooley.com/news/insight/2026/2026-12-10-cintas-unifirst-merger-challenge-antitrust-lessons-for-merging-companies",
+    "https://www.bostonglobe.com/2026/12/04/business/cintas-unifirst-merger-ftc-antitrust-lawsuit/"
+   ],
+   "confidence": "high",
+   "notes": "$155 cash + 0.7720 CTAS per share; Class B gets the same consideration. Cintas had made and withdrawn a $275 proposal in Jan-Mar 2025; the 2026 deal followed the renewed proposal of Dec 2025, so the unaffected date is set before that renewal. UniFirst said on 2026-12-03 it will defend the deal alongside Cintas. High break risk from the litigation. No completion or termination filing through 2026-12-11."
+  },
+  {
+   "ticker": "CZR",
+   "target": "Caesars Entertainment, Inc.",
+   "acquirer": "Fertitta Entertainment, Inc. (Tilman Fertitta)",
+   "announced": "2026-05-28",
+   "unaffected_date": "2026-02-25",
+   "leak": {
+    "date": "2026-02-26",
+    "source": "Financial Times report that Caesars was weighing takeover interest, including from Fertitta Entertainment (CZR up about 19%). Caesars' release calls 25 Feb 2026 'the last trading day before rumors of a potential transaction'. WSJ later reported talks at about $34/share."
+   },
+   "cash": 31.0,
+   "stock_ratio": null,
+   "acquirer_ticker": null,
+   "election_or_collar": null,
+   "cvr": null,
+   "special_dividend": null,
+   "revisions": [],
+   "expected_close": "No date given by the company. A ticking fee accrues if not closed by 2027-06-26. End date 2027-05-27, auto-extending to 2027-08-27 and 2027-11-27 if regulatory conditions remain unsatisfied.",
+   "key_approvals_remaining": "Requisite gaming approvals in multiple jurisdictions. HSR filed 2026-07-13 and refiled 2026-08-13; the waiting period was due to expire 2026-09-14 (no second request disclosed). Stockholders approved 2026-09-22.",
+   "go_shop_or_competing_bid": "45-day go-shop ended 2026-07-11; no superior proposal announced.",
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1590895/000119312526242995/d143382dex991.htm",
+    "https://www.sec.gov/Archives/edgar/data/1590895/000119312526365696/d143368ddefm14a.htm",
+    "https://www.sec.gov/Archives/edgar/data/1590895/000119312526398606/d743488d8k.htm",
+    "https://www.sec.gov/Archives/edgar/data/1590895/000159089526000032/ex991-2026q3ceiearningsrel.htm"
+   ],
+   "confidence": "high",
+   "notes": "Ticking fee (from the proxy): if the merger has not closed by 2027-06-26, holders get an extra $0.007150 per share per day, accruing from the first day of the month after 2027-06-26 (2027-07-01) until the day before closing. Merger agreement dated 2026-05-27. The Q3 2026 release (2026-10-27) still calls the deal pending. No completion filing through 2026-12-11."
+  },
+  {
+   "ticker": "PAYO",
+   "target": "Payoneer Global Inc.",
+   "acquirer": "Nuvei (Neon Maple Parent Inc.)",
+   "announced": "2026-06-15",
+   "unaffected_date": "2026-06-08",
+   "leak": {
+    "date": "2026-06-09",
+    "source": "Reuters report (during market hours) that Nuvei was in advanced talks to buy Payoneer for about $2.7B; PAYO rose more than 27% that day."
+   },
+   "cash": 7.4,
+   "stock_ratio": null,
+   "acquirer_ticker": null,
+   "election_or_collar": null,
+   "cvr": null,
+   "special_dividend": null,
+   "revisions": [],
+   "expected_close": "mid-2027 (announcement release 2026-06-15)",
+   "key_approvals_remaining": "Remaining regulatory and licensing approvals (global payments licences). Stockholders voted at the 2026-09-14 special meeting (8-K 5.07 filed 2026-09-14). HSR reportedly cleared (early termination 2026-07-28, per secondary source).",
+   "go_shop_or_competing_bid": null,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1845815/000095010326008945/dp248400_ex9901.htm",
+    "https://www.sec.gov/Archives/edgar/data/1845815/000095010326013665/dp253036_8k.htm",
+    "https://www.ctvnews.ca/business/article/nuvei-in-advanced-talks-to-acquire-payment-firm-payoneer-for-us27-billion-reuters-sources-say"
+   ],
+   "confidence": "high",
+   "notes": "Merger agreement dated 2026-06-12 (Friday); announced before the open on Monday 2026-06-15 (8-K accepted 12:10 UTC). The unaffected date is set before the Reuters leak. Q3 10-Q (2026-11-05) still treats the merger as pending. No completion filing through 2026-12-11."
+  },
+  {
+   "ticker": "SYNA",
+   "target": "Synaptics Incorporated",
+   "acquirer": "onsemi (ON Semiconductor Corporation)",
+   "announced": "2026-06-25",
+   "unaffected_date": "2026-06-25",
+   "leak": null,
+   "cash": 123.0,
+   "stock_ratio": null,
+   "acquirer_ticker": "ON",
+   "election_or_collar": null,
+   "cvr": null,
+   "special_dividend": null,
+   "revisions": [
+    {
+     "date": "2026-10-01",
+     "new_cash": 123.0,
+     "new_ratio": null
+    }
+   ],
+   "expected_close": "by mid-2027 (amended-agreement release 2026-10-01)",
+   "key_approvals_remaining": "Other non-US regulatory approvals ('regulators in other jurisdictions are reviewing'). FTC cleared; stockholders adopted the amended agreement 2026-11-17.",
+   "go_shop_or_competing_bid": "An unsolicited competing proposal from an unnamed third party led to the 2026-10-01 amendment (all-stock 1.350 ON per share replaced by $123.00 cash).",
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/817720/000114036126026434/ef20076748_ex99-1.htm",
+    "https://www.sec.gov/Archives/edgar/data/817720/000114036126038301/ef20083029_ex99-1.htm",
+    "https://www.sec.gov/Archives/edgar/data/817720/000081772026000111/syna-20261117.htm"
+   ],
+   "confidence": "high",
+   "notes": "ORIGINAL TERMS (2026-06-25): all stock, fixed 1.350 ON shares per SYNA share, no collar. Announced after the close (5:00 pm EDT call), so the unaffected date is 2026-06-25; no earlier leak found. CURRENT TERMS: $123.00 cash (amended and restated agreement 2026-10-01), no financing condition. The seed list still showed the old stock terms. No completion filing through 2026-12-11."
+  },
+  {
+   "ticker": "SAFT",
+   "target": "Safety Insurance Group, Inc.",
+   "acquirer": "MAPFRE S.A. (via MAPFRE U.S.A. Corp.)",
+   "announced": "2026-07-23",
+   "unaffected_date": "2026-07-23",
+   "leak": null,
+   "cash": 105.0,
+   "stock_ratio": null,
+   "acquirer_ticker": null,
+   "election_or_collar": null,
+   "cvr": null,
+   "special_dividend": null,
+   "revisions": [],
+   "expected_close": "during the first quarter of 2027 (announcement release 2026-07-23)",
+   "key_approvals_remaining": "Prior approval of the Massachusetts Commissioner of Insurance (plus other customary conditions). Stockholders approved 2026-11-03.",
+   "go_shop_or_competing_bid": null,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1172052/000110465926086331/tm2621207d3_ex99-1.htm",
+    "https://www.sec.gov/Archives/edgar/data/1172052/000117205226000026/saft-20261103x8k.htm"
+   ],
+   "confidence": "high",
+   "notes": "Announced after the close on 2026-07-23 (8-K Item 7.01 accepted 21:07 UTC); the release's 44% premium is measured on the 23 Jul close. Merger agreement 8-K filed 2026-07-24. MAPFRE trades in Madrid (MAP.MC), not in the US. Regular quarterly dividends continued (per secondary source). No completion filing through 2026-12-11."
+  },
+  {
+   "ticker": "MKTX",
+   "target": "MarketAxess Holdings Inc.",
+   "acquirer": "Intercontinental Exchange, Inc.",
+   "announced": "2026-07-30",
+   "unaffected_date": "2026-07-29",
+   "leak": null,
+   "cash": 167.0,
+   "stock_ratio": null,
+   "acquirer_ticker": "ICE",
+   "election_or_collar": null,
+   "cvr": null,
+   "special_dividend": null,
+   "revisions": [],
+   "expected_close": "first quarter of 2027 (MKTX 8-K, 2026-10-29); the 2026-07-30 announcement said first half of 2027",
+   "key_approvals_remaining": "'Other required regulatory approvals' (non-US financial regulators; not itemised). Stockholders approved 2026-10-29. HSR reportedly granted early termination 2026-10-21 (secondary source).",
+   "go_shop_or_competing_bid": null,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1278021/000119312526324933/d159148dex991.htm",
+    "https://www.sec.gov/Archives/edgar/data/1278021/000119312526437772/mktx-20261029.htm",
+    "https://www.sec.gov/Archives/edgar/data/1278021/000119312526430472/d150415d8k.htm"
+   ],
+   "confidence": "high",
+   "notes": "Merger agreement signed 2026-07-29; announced before the open on 2026-07-30 alongside ICE's Q2 results (8:30 a.m. ET call); the 33% premium is measured on the 29 Jul close. All cash, debt-financed. No leak found. No completion filing through 2026-12-11."
+  },
+  {
+   "ticker": "PTC",
+   "target": "PTC Inc.",
+   "acquirer": "Schneider Electric SE",
+   "announced": "2026-10-05",
+   "unaffected_date": "2026-10-02",
+   "leak": {
+    "date": "2026-10-04",
+    "source": "Financial Times (Sunday 4 Oct 2026) reported Schneider was nearing a roughly $20B deal for PTC; Bloomberg and Reuters followed. PTC rose about 17% in overnight trading. The leak came after Friday 2 Oct's close."
+   },
+   "cash": 205.0,
+   "stock_ratio": null,
+   "acquirer_ticker": null,
+   "election_or_collar": null,
+   "cvr": null,
+   "special_dividend": null,
+   "revisions": [],
+   "expected_close": "by Q3 2027 (announcement release 2026-10-05)",
+   "key_approvals_remaining": "Shareholder vote at the special meeting on 2026-12-17; required regulatory approvals (HSR and foreign/FDI; status not disclosed). Schneider agreed to a 'hell or high water' regulatory commitment (per proxy supplement).",
+   "go_shop_or_competing_bid": null,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/857005/000119312526413124/d174191dex991.htm",
+    "https://www.sec.gov/Archives/edgar/data/857005/000095014226003241/eh260865002_8k.htm",
+    "https://finimize.com/content/schneider-electric-eyes-20-billion-ptc-deal"
+   ],
+   "confidence": "high",
+   "notes": "Announced before the open on Monday 2026-10-05 (8-K accepted 11:22 UTC). Premiums: 42.3% to the last close (2 Oct) and 46.1% to the 30-day VWAP. Schneider is listed in Paris (SU.PA) and has no US listing. DEFM14A filed 2026-11-13. No completion filing through 2026-12-11."
+  },
+  {
+   "ticker": "RXO",
+   "target": "RXO, Inc.",
+   "acquirer": "C.H. Robinson Worldwide, Inc.",
+   "announced": "2026-10-05",
+   "unaffected_date": "2026-10-02",
+   "leak": null,
+   "cash": 17.25,
+   "stock_ratio": 0.0856,
+   "acquirer_ticker": "CHRW",
+   "election_or_collar": "Default is mixed: $17.25 cash + 0.0856 CHRW per share. Holders may elect all cash ($30.25) or all stock (0.1992 CHRW), subject to proration so that about 57% of total consideration is paid in cash and 43% in stock. The election deadline is expected about two business days before closing. No collar.",
+   "cvr": null,
+   "special_dividend": null,
+   "revisions": [],
+   "expected_close": "first half of 2027 (definitive proxy 2026-12-10)",
+   "key_approvals_remaining": "RXO stockholder vote 2027-01-12; HSR expiry or termination; clearances in other jurisdictions including Canada and Mexico. MFN Partners (about 17%) signed a voting agreement.",
+   "go_shop_or_competing_bid": null,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1929561/000114036126038548/ef20083265_ex99-1.htm",
+    "https://www.sec.gov/Archives/edgar/data/1929561/000114036126047703/ny20083642x4_defm14a.htm"
+   ],
+   "confidence": "high",
+   "notes": "Announced before the open on Monday 2026-10-05 (8-K accepted 12:17 UTC); the release measures its 29% premium from Friday 2 Oct's close. The implied $30.25 used CHRW's 16-day VWAP of $151.88. No leak found. No completion filing through 2026-12-11."
+  },
+  {
+   "ticker": "OPCH",
+   "target": "Option Care Health, Inc.",
+   "acquirer": "Clayton, Dubilier & Rice (about 51%) and McKesson Corporation (about 49%)",
+   "announced": "2026-10-06",
+   "unaffected_date": "2026-10-05",
+   "leak": {
+    "date": "2026-10-05",
+    "source": "Financial Times report, after the close on 5 Oct 2026, of advanced talks with McKesson and CD&R; OPCH rose about 22% after hours. The company's release uses the 5 Oct close as the reference price."
+   },
+   "cash": 32.05,
+   "stock_ratio": null,
+   "acquirer_ticker": null,
+   "election_or_collar": null,
+   "cvr": null,
+   "special_dividend": null,
+   "revisions": [],
+   "expected_close": "first half of calendar year 2027 (OPCH 8-K, 2026-12-07)",
+   "key_approvals_remaining": "Stockholder vote at the special meeting on 2026-12-15; HSR (buyer withdrew and refiled 2026-12-07, waiting period now ends 2027-01-06 unless extended); certain state healthcare approvals.",
+   "go_shop_or_competing_bid": null,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1014739/000110465926113904/tm2627097d1_ex99-1.htm",
+    "https://www.sec.gov/Archives/edgar/data/1014739/000110465926135252/tm2631356d1_8k.htm",
+    "https://newsable.asianetnews.com/markets/opch-stock-soars-22-after-hours-on-5b-mckesson-buyout-talks-articleshow-nh22mss"
+   ],
+   "confidence": "high",
+   "notes": "Announced before the open on 2026-10-06 (8-K accepted 12:22 UTC). The deal includes a framework for McKesson to later buy CD&R's stake. No completion filing through 2026-12-11."
+  },
+  {
+   "ticker": "PAG",
+   "target": "Penske Automotive Group, Inc.",
+   "acquirer": "Penske Corporation and Mitsui & Co., Ltd. (controlling holders, about 72.6% together with affiliates)",
+   "announced": "2026-10-15",
+   "unaffected_date": "2026-07-21",
+   "leak": {
+    "date": "2026-07-22",
+    "source": "Unsolicited non-binding $210/share cash proposal from Penske Corporation and Mitsui, disclosed in a Schedule 13D/A filed before the open on 22 Jul 2026 and in PAG's 8-K (22 Jul 2026, after the close). The definitive-agreement release calls 21 Jul 2026 the last trading day before the proposal."
+   },
+   "cash": 212.0,
+   "stock_ratio": null,
+   "acquirer_ticker": null,
+   "election_or_collar": null,
+   "cvr": null,
+   "special_dividend": null,
+   "revisions": [],
+   "expected_close": "first quarter of 2027 (announcement release 2026-10-15)",
+   "key_approvals_remaining": "Vote of a majority of outstanding shares AND of a majority of votes cast by unaffiliated stockholders (meeting date not yet set; PREM14A and Schedule 13E-3 filed 2026-11-24); regulatory approvals. No financing condition.",
+   "go_shop_or_competing_bid": null,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1019849/000114036126039664/ef20083688_ex99-1.htm",
+    "https://www.sec.gov/Archives/edgar/data/1019849/000162828026049230/pag-20260722.htm"
+   ],
+   "confidence": "high",
+   "notes": "Going-private deal by the controlling holders. The initial $210 proposal (2026-07-22) was raised to $212 in the definitive agreement (premium 8.6% to the 21 Jul close, 8.84% to the 14 Oct close). Regular quarterly dividends may continue (up to $0.02 above the prior quarter), plus a pro-rated stub dividend for a partial quarter before closing. Announced before the open on 2026-10-15 (8-K accepted 10:59 UTC). No completion filing through 2026-12-11."
+  },
+  {
+   "ticker": "ADT",
+   "target": "ADT Inc.",
+   "acquirer": "Thrive Holdings (Abode Parent, LLC); financing committed by Apollo-managed funds",
+   "announced": "2026-10-29",
+   "unaffected_date": "2026-10-27",
+   "leak": {
+    "date": "2026-10-28",
+    "source": "Octus reported (post on X) that Thrive was in talks to acquire ADT, with a large private loan under consideration. ADT's release refers to the 27 Oct 2026 close as unaffected."
+   },
+   "cash": 10.0,
+   "stock_ratio": null,
+   "acquirer_ticker": null,
+   "election_or_collar": null,
+   "cvr": null,
+   "special_dividend": null,
+   "revisions": [],
+   "expected_close": "first quarter of 2027 (announcement release 2026-10-29)",
+   "key_approvals_remaining": "Stockholder vote at the special meeting on 2027-01-07 (majority of outstanding shares). HSR early termination granted 2026-12-03. Outside date 2027-07-29.",
+   "go_shop_or_competing_bid": "Go-shop ended 2026-11-29 (12:00 a.m. NYC) with no takeover proposal received (definitive proxy). Company termination fee is $227M; parent fee $473M.",
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1703056/000119312526437123/d572133dex991.htm",
+    "https://www.sec.gov/Archives/edgar/data/1703056/000162828026076564/adt-defm14a.htm",
+    "https://www.sec.gov/Archives/edgar/data/1703056/000162828026077505/adt-20261203.htm"
+   ],
+   "confidence": "high",
+   "notes": "Announced before the open on 2026-10-29 (8-K Item 8.01 with release accepted 13:23 UTC; merger agreement 8-K that evening). Premium: 45.6% to the 27 Oct close. No financing condition. No completion filing through 2026-12-11."
+  },
+  {
+   "ticker": "ARX",
+   "target": "Accelerant Holdings",
+   "acquirer": "Thoma Bravo (Cherry Tree BidCo)",
+   "announced": "2026-08-13",
+   "unaffected_date": "2026-08-12",
+   "leak": null,
+   "cash": 20.25,
+   "stock_ratio": null,
+   "acquirer_ticker": null,
+   "election_or_collar": "Ticking amount: an extra $0.00333 cash per share per calendar day from the 'Ticking Amount Start Date' (when all conditions other than specified insurance regulatory approvals are met, with some tolling) until those approvals are obtained. The release describes it as 6% per annum.",
+   "cvr": null,
+   "special_dividend": null,
+   "revisions": [],
+   "expected_close": "first half of 2027 (announcement release 2026-08-13)",
+   "key_approvals_remaining": "Shareholder vote at an extraordinary general meeting (DEFM14A filed 2026-12-01; date not confirmed; Altamont-affiliated holders with about 82% of the votes agreed to vote in favour); specified insurance regulatory change-of-control approvals (regulators not named in the documents I read); Schedule 13E-3 going-private deal.",
+   "go_shop_or_competing_bid": null,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1997350/000119312526347925/d286225dex992.htm",
+    "https://www.sec.gov/Archives/edgar/data/1997350/000110465926133472/tm2630357d3_sc13e3a.htm"
+   ],
+   "confidence": "high",
+   "notes": "Announced before the open on 2026-08-13 (8-K accepted 11:57 UTC, alongside Q2 results; the earnings call was cancelled). The 49% premium is to the 12 Aug close. Cayman company. No leak found. No completion filing through 2026-12-11. Meeting date not confirmed because the DEFM14A was too large to fetch."
+  },
+  {
+   "ticker": "BMBL",
+   "target": "Bumble Inc.",
+   "acquirer": "Ithaca Holdings",
+   "announced": "2026-10-13",
+   "unaffected_date": "2026-10-09",
+   "leak": {
+    "date": "2026-10-12",
+    "source": "Wall Street Journal (also Reuters) reported on Monday 12 Oct 2026 that Bumble was in advanced talks to be taken private by Ithaca Holdings for about $1B; shares rose about 50% that day. The company's release refers to the 9 Oct close as unaffected."
+   },
+   "cash": 6.05,
+   "stock_ratio": null,
+   "acquirer_ticker": null,
+   "election_or_collar": null,
+   "cvr": null,
+   "special_dividend": null,
+   "revisions": [],
+   "expected_close": null,
+   "key_approvals_remaining": "Stockholder approval already given by written consent (Blackstone affiliates and Whitney Wolfe Herd). Closing can occur no earlier than 20 calendar days after the definitive information statement is mailed (PREM14C filed 2026-11-20; no DEFM14C through 2026-12-11). Customary regulatory approvals are not itemised.",
+   "go_shop_or_competing_bid": null,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1830043/000095010326015480/dp254907_ex9901.htm",
+    "https://www.sec.gov/Archives/edgar/data/1830043/000095010326015480/dp254907_8k.htm",
+    "https://www.fool.com/investing/2026/10/13/why-bumble-stock-skyrocketed-today/"
+   ],
+   "confidence": "high",
+   "notes": "Release time 8:24 a.m. ET on 2026-10-13 (pre-open). Premium about 138% to the unaffected 9 Oct close. Schedule 13E-3 going-private deal with a special committee chaired by Ann Mather. The release gives no closing timing, so expected_close is null. Class A cash price is $6.05."
+  },
+  {
+   "ticker": "BRZE",
+   "target": "Braze, Inc.",
+   "acquirer": "Salesforce, Inc.",
+   "announced": "2026-10-20",
+   "unaffected_date": "2026-10-19",
+   "leak": null,
+   "cash": 47.5,
+   "stock_ratio": null,
+   "acquirer_ticker": "CRM",
+   "election_or_collar": null,
+   "cvr": null,
+   "special_dividend": null,
+   "revisions": [],
+   "expected_close": "in Salesforce's fiscal year 2028 (release); proxy says during Braze's fiscal year beginning February 1, 2027",
+   "key_approvals_remaining": "Stockholder vote at the special meeting on 2027-01-12 (founders and insiders signed voting agreements); HSR filed 2026-11-12 (expiry not reported); certain specified antitrust and foreign-investment approvals. Outside date 2027-10-19 plus two automatic 90-day extensions.",
+   "go_shop_or_competing_bid": null,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1676238/000095010326015850/dp254600_ex9902.htm",
+    "https://www.sec.gov/Archives/edgar/data/1676238/000114036126045933/ny20084397x2_defm14a.htm"
+   ],
+   "confidence": "high",
+   "notes": "Announced before the open on 2026-10-20 (8-K accepted 13:11 UTC). The proxy cites a premium of about 58% to the 19 Oct close. No leak found. The price is for Class A shares. No completion filing through 2026-12-11."
+  },
+  {
+   "ticker": "BWIN",
+   "target": "The Baldwin Insurance Group, Inc.",
+   "acquirer": "Sequence Holdings and DFO Management (Dell Family Office) via Square Acquisition Parent, Inc.",
+   "announced": "2026-09-14",
+   "unaffected_date": "2026-06-17",
+   "leak": {
+    "date": "2026-06-18",
+    "source": "Insurance Insider reported that Baldwin had retained advisers to explore a take-private. The company's release refers to the 17 Jun 2026 close as unaffected, 'the day before media reports'. Later FT/Bloomberg reports said DFO was nearing a deal."
+   },
+   "cash": 32.5,
+   "stock_ratio": null,
+   "acquirer_ticker": null,
+   "election_or_collar": null,
+   "cvr": null,
+   "special_dividend": null,
+   "revisions": [],
+   "expected_close": "the first quarter of 2027 (release and definitive proxy)",
+   "key_approvals_remaining": "Stockholder vote at the special meeting on 2027-01-06 (majority of outstanding voting power; no separate unaffiliated vote; rollover holders with about 15% signed voting agreements); HSR expiry and certain other approvals (status not stated in proxy). Initial end date 2027-06-14, extendable to 2027-09-14.",
+   "go_shop_or_competing_bid": null,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1781755/000095010326013874/dp253297_ex9901.htm",
+    "https://www.sec.gov/Archives/edgar/data/1781755/000114036126044248/ny20082659x6_defm14a.htm",
+    "https://news.bgov.com/mergers-and-acquisitions/michael-dells-dfo-nears-deal-to-buy-insurer-baldwin-ft-says"
+   ],
+   "confidence": "high",
+   "notes": "Announced before the open on Monday 2026-09-14 (8-K accepted 13:19 UTC). Premium about 88% to the unaffected 17 Jun close. Schedule 13E-3 deal; Class B shares are cancelled. No completion filing through 2026-12-11."
+  },
+  {
+   "ticker": "CCC",
+   "target": "CCC Intelligent Solutions Holdings Inc.",
+   "acquirer": "GTCR-led consortium including Elliott Investment Management",
+   "announced": "2026-10-15",
+   "unaffected_date": "2026-07-09",
+   "leak": {
+    "date": "2026-07-09",
+    "source": "Reuters exclusive, after the close on 9 Jul 2026, that CCC was exploring a sale (shares +13% after hours). The company's release refers to the 9 Jul close as unaffected, 'the last trading day before media speculation'."
+   },
+   "cash": 7.75,
+   "stock_ratio": null,
+   "acquirer_ticker": null,
+   "election_or_collar": null,
+   "cvr": null,
+   "special_dividend": null,
+   "revisions": [],
+   "expected_close": "first quarter of 2027 (release 2026-10-15)",
+   "key_approvals_remaining": "Stockholder vote at the special meeting on 2026-12-30. HSR waiting period expired 2026-11-27, and the proxy says no other regulatory approval is a closing condition. Termination date 2027-04-14.",
+   "go_shop_or_competing_bid": null,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1818201/000119312526422320/d140608dex991.htm",
+    "https://www.sec.gov/Archives/edgar/data/1818201/000114036126045928/ny20084609x2_defm14a.htm",
+    "https://www.thestar.com.my/tech/tech-news/2026/07/10/exclusive-software-firm-ccc-explores-sale-sources-say"
+   ],
+   "confidence": "high",
+   "notes": "Announced before the open on 2026-10-15 (8-K accepted 12:16 UTC). Premium about 44% to the unaffected 9 Jul close. The CEO and President signed rollover and support agreements. No financing condition. No completion filing through 2026-12-11."
+  },
+  {
+   "ticker": "LFCR",
+   "target": "Lifecore Biomedical, Inc.",
+   "acquirer": "Webster Equity Partners (Lifecore Inc.)",
+   "announced": "2026-09-28",
+   "unaffected_date": "2026-09-25",
+   "leak": null,
+   "cash": 6.28,
+   "stock_ratio": null,
+   "acquirer_ticker": null,
+   "election_or_collar": null,
+   "cvr": "One non-tradable CVR per share paying up to $3.39 in total: $0.67 (2028), $0.94 (2029) and $1.78 (2030) on milestones; aggregate pool up to $160M ($30M, $45M and $85M).",
+   "special_dividend": null,
+   "revisions": [],
+   "expected_close": "at the end of the fourth quarter 2026 (release 2026-09-28)",
+   "key_approvals_remaining": "Stockholder vote at the special meeting on 2026-12-23 (Wynnefield and Legion, about 27.37% of votes, signed voting agreements). HSR early termination granted 2026-11-04.",
+   "go_shop_or_competing_bid": "30-day go-shop ended 2026-10-28 (11:59 p.m. ET) with no acquisition proposal received.",
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1005286/000114036126037767/ef20082009_ex99-1.htm",
+    "https://www.sec.gov/Archives/edgar/data/1005286/000114036126043742/ny20082863x2_defm14a.htm"
+   ],
+   "confidence": "high",
+   "notes": "Agreement signed Sunday 2026-09-27; announced before the open on 2026-09-28 (8-K accepted 12:53 UTC). Cash premium about 49.5% to the 25 Sep close. Series A preferred receives its Conversion Amount (about $6.53 per common-equivalent share) plus CVRs. Small cap: equity value is likely below the ~$300M guide, so check options liquidity. No completion filing through 2026-12-11."
+  },
+  {
+   "ticker": "MG",
+   "target": "Mistras Group, Inc.",
+   "acquirer": "H.I.G. Capital affiliates (Athena Purchaser, LLC)",
+   "announced": "2026-09-18",
+   "unaffected_date": "2026-09-18",
+   "leak": null,
+   "cash": 20.35,
+   "stock_ratio": null,
+   "acquirer_ticker": null,
+   "election_or_collar": null,
+   "cvr": null,
+   "special_dividend": null,
+   "revisions": [],
+   "expected_close": "late 2026 or early 2027 (8-K 2026-11-24)",
+   "key_approvals_remaining": "Stockholders approved 2026-11-24. 'Receipt of all required regulatory approvals' remains (not itemised; no HSR clearance found). Disclosure lawsuits filed 2026-11-05/06 seek to enjoin the deal; the company calls them meritless.",
+   "go_shop_or_competing_bid": "40-day go-shop ended 2026-10-27 (11:59 p.m. ET). 122 parties were contacted and 40 NDAs signed, with no acquisition proposal received.",
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1436126/000114036126037107/ef20082419_ex99-1.htm",
+    "https://www.sec.gov/Archives/edgar/data/1436126/000114036126045518/ef20086431_8k.htm",
+    "https://www.sec.gov/Archives/edgar/data/1436126/000114036126043833/ef20085668_8k.htm"
+   ],
+   "confidence": "medium",
+   "notes": "The announcement 8-K and DEFA14As were accepted at 20:05 UTC (4:05 p.m. ET) on 2026-09-18, so I treat it as after the close and set unaffected to 18 Sep. The release quotes premiums to VWAPs for the period ended 17 Sep, so if it actually went out before the open, unaffected would be 17 Sep. H.I.G. has voting agreements covering about 31% of shares. No completion filing through 2026-12-11."
+  },
+  {
+   "ticker": "LNTH",
+   "target": "Lantheus Holdings, Inc.",
+   "acquirer": "Curium US Holdings LLC",
+   "announced": "2026-08-03",
+   "unaffected_date": "2026-05-21",
+   "leak": {
+    "date": "2026-05-22",
+    "source": "Bloomberg News reported on Friday 22 May 2026 that Lantheus was weighing a sale after an offer from Curium valuing it at about $7B. The company's release refers to 21 May as 'the last trading day prior to the first media report'."
+   },
+   "cash": 102.5,
+   "stock_ratio": null,
+   "acquirer_ticker": null,
+   "election_or_collar": null,
+   "cvr": "Non-transferable CVR worth up to $12.00 per share in cash, tied to commercial milestones through 2030 (total up to $114.50).",
+   "special_dividend": null,
+   "revisions": [],
+   "expected_close": "first half of 2027 (reaffirmed in 8-K 2026-10-22)",
+   "key_approvals_remaining": "Stockholders approved 2026-10-14. HSR: FTC Second Request received 2026-10-21; waiting period runs until 30 days after substantial compliance.",
+   "go_shop_or_competing_bid": null,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1521036/000119312526329622/d148563dex991.htm",
+    "https://www.sec.gov/Archives/edgar/data/1521036/000119312526428324/d19181d8k.htm",
+    "https://www.sec.gov/Archives/edgar/data/1521036/000119312526421732/d183496d8k.htm",
+    "https://finance.yahoo.com/news/lantheus-weighs-potential-7-billion-203132893.html"
+   ],
+   "confidence": "high",
+   "notes": "Announced before the open on Monday 2026-08-03 (8-K accepted 12:37 UTC). Premium 21% to the unaffected 21 May close. Funded with debt and equity; no financing condition. Separately, LNTH agreed to sell its CDMO and Springfield, NJ facility to PharmaLogic (8-K 2026-11-09); I did not check whether this affects the merger. No completion filing through 2026-12-11."
+  },
+  {
+   "ticker": "IRDM",
+   "target": "Iridium Communications Inc.",
+   "acquirer": "Rocket Lab Corporation",
+   "announced": "2026-06-29",
+   "unaffected_date": "2026-06-26",
+   "leak": null,
+   "cash": 27.0,
+   "stock_ratio": null,
+   "acquirer_ticker": "RKLB",
+   "election_or_collar": "$27.00 cash plus RKLB stock under a collar. With RKLB 10-day VWAP (ending on the second full trading day before closing) between $67.50 and $112.50, the ratio is $27.00/VWAP (fixed $27 value). At or below $67.50 the ratio is fixed at 0.4000; at or above $112.50 it is fixed at 0.2400. stock_ratio is null because the ratio floats inside the collar. No election.",
+   "cvr": null,
+   "special_dividend": null,
+   "revisions": [],
+   "expected_close": "mid-2027 (8-K 2026-09-24)",
+   "key_approvals_remaining": "Stockholders approved 2026-09-24. Remaining: HSR; FCC consent to transfer of control; specified foreign investment and satellite/telecom approvals. Outside date 2027-06-28, extendable to 2027-09-28 and 2027-12-28.",
+   "go_shop_or_competing_bid": null,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1418819/000110465926078482/tm2619278d1_ex99-1.htm",
+    "https://www.sec.gov/Archives/edgar/data/1418819/000110465926078482/tm2619278d1_8k.htm",
+    "https://www.sec.gov/Archives/edgar/data/1418819/000095010326014464/dp253851_8k.htm"
+   ],
+   "confidence": "high",
+   "notes": "Agreement signed 2026-06-28; announced before the open on Monday 2026-06-29 (8-K accepted 11:09 UTC). The release gives no premium or unaffected date, and I found no leak. Notional value $54 per share. The company termination fee is $223.62M. IRDM keeps paying regular dividends ($0.16 declared 2026-12-03, payable 2026-12-31). No completion filing through 2026-12-11.",
+   "collar": {
+    "stock_value": 27.0,
+    "low": 67.5,
+    "high": 112.5,
+    "ratio_below": 0.4,
+    "ratio_above": 0.24
+   }
+  },
+  {
+   "ticker": "PRTH",
+   "target": "Priority Technology Holdings, Inc.",
+   "acquirer": "Investor group led by Chairman and CEO Thomas Priore (with Searchlight Capital Partners equity)",
+   "announced": "2026-09-21",
+   "unaffected_date": "2025-11-07",
+   "leak": {
+    "date": "2025-11-10",
+    "source": "Non-binding Initial Proposal from the Priore investor group, disclosed in a Schedule 13D/A (filed 12:43 UTC, before the open) and a PRTH 8-K on 10 Nov 2025. The release calls the 7 Nov 2025 close the 'Unaffected Share Price'."
+   },
+   "cash": 8.05,
+   "stock_ratio": null,
+   "acquirer_ticker": null,
+   "election_or_collar": null,
+   "cvr": null,
+   "special_dividend": null,
+   "revisions": [],
+   "expected_close": "first half of 2027 (release 2026-09-21)",
+   "key_approvals_remaining": "Special meeting on 2027-01-13 (DEFM14A 2026-12-10), requiring a majority of outstanding shares AND a majority of shares not affiliated with the investor group. Regulatory approvals, including state money transmitter licences or alternative compliance arrangements.",
+   "go_shop_or_competing_bid": null,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1653558/000121390026101651/ea030604701ex99-1.htm",
+    "https://www.sec.gov/Archives/edgar/data/1653558/000121390026128438/ea0309852-04.htm",
+    "https://www.sec.gov/Archives/edgar/data/1653558/000165355825000128/prth-20251110.htm"
+   ],
+   "confidence": "high",
+   "notes": "Management buyout and Schedule 13E-3 deal. Announced before the open on 2026-09-21 (8-K accepted 11:40 UTC). Premiums: 65% to the unaffected 7 Nov 2025 close and 38% to the 18 Sep 2026 close. The meeting date and majority-of-minority wording were found by EDGAR full-text search of the DEFM14A. No completion filing through 2026-12-11."
+  },
+  {
+   "ticker": "SGRY",
+   "target": "Surgery Partners, Inc.",
+   "acquirer": "HealthSpan Partners (affiliate of Bon Secours Mercy Health); Bain Capital rolls its ~39% stake",
+   "announced": "2026-10-26",
+   "unaffected_date": "2026-10-23",
+   "leak": {
+    "date": "2026-10-25",
+    "source": "Financial Times reported over the weekend of 24-25 Oct 2026 that Bon Secours Mercy Health was in late-stage talks to take Surgery Partners private at about $6B including debt; SGRY rose more than 21% premarket on Mon 26 Oct. Exact publication day not confirmed (weekend), so unaffected is Fri 23 Oct either way."
+   },
+   "cash": 25.0,
+   "stock_ratio": null,
+   "acquirer_ticker": null,
+   "election_or_collar": "Ticking fee payable to non-Bain holders if the merger has not closed by 2027-03-01, up to $1.61 per share (maximum $26.61 if closing on the 2027-10-23 outside date).",
+   "cvr": null,
+   "special_dividend": null,
+   "revisions": [
+    {
+     "date": "2026-11-09",
+     "new_cash": 25.0,
+     "new_ratio": null
+    }
+   ],
+   "expected_close": "first quarter of 2027 (amendment release 2026-11-09)",
+   "key_approvals_remaining": "Stockholder vote (PREM14A and Schedule 13E-3 filed 2026-12-03; meeting not yet set; Bain's ~39% is committed under its voting agreement); regulatory approvals. Outside date 2027-10-23.",
+   "go_shop_or_competing_bid": "An unnamed third party (Bloomberg reported UnitedHealth Group) made an unsolicited non-binding $28.00 cash proposal on 2026-11-03, updated 2026-11-08. The special committee ruled it not a Superior Proposal, and HealthSpan raised to $25.00 plus a ticking fee. No newer bid found through 2026-12-11.",
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1638833/000110465926118643/tm2628254d1_ex99-1.htm",
+    "https://www.sec.gov/Archives/edgar/data/1638833/000110465926124236/tm2629312d1_ex99-1.htm",
+    "https://www.sec.gov/Archives/edgar/data/1638833/000110465926131732/tm2628254d11_8k.htm",
+    "https://finviz.com/news/407609/surgery-partners-shares-rise-more-than-21-premarket-following-reported-6-billion-bon-secours-deal",
+    "https://www.beckersasc.com/?p=111567"
+   ],
+   "confidence": "high",
+   "notes": "Original agreement dated 2026-10-23 at $23.50 cash; announced before the open on 2026-10-26 (8-K accepted 13:03 UTC). Amendment No. 1 dated 2026-11-08 raised the price to $25.00 plus ticking fee. Bain affiliates receive no cash (rollover). No completion filing through 2026-12-11. Topping bid risk remains."
+  },
+  {
+   "ticker": "SLN",
+   "target": "Silence Therapeutics plc (Nasdaq ADSs)",
+   "acquirer": "Merck KGaA, Darmstadt, Germany",
+   "announced": "2026-10-19",
+   "unaffected_date": "2026-10-16",
+   "leak": null,
+   "cash": 20.0,
+   "stock_ratio": null,
+   "acquirer_ticker": null,
+   "election_or_collar": null,
+   "cvr": null,
+   "special_dividend": null,
+   "revisions": [],
+   "expected_close": "first quarter of 2027 (release 2026-10-19)",
+   "key_approvals_remaining": "Court Meeting and General Meeting on 2027-01-19 (75% in value plus majority in number at the Court Meeting; special resolution); High Court sanction (date TBD; effective two business days later); HSR expiry and German antitrust (status not stated). End date 2027-04-30.",
+   "go_shop_or_competing_bid": null,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1479615/000119312526424695/d172259dex991.htm",
+    "https://www.sec.gov/Archives/edgar/data/1479615/000119312526424695/d172259d8k.htm",
+    "https://www.sec.gov/Archives/edgar/data/1479615/000119312526489943/d88490ddefm14a.htm"
+   ],
+   "confidence": "high",
+   "notes": "UK scheme of arrangement. Cash is per ADS ($20.00 = 3 x $6.6667 per ordinary share), less any ADS fees not borne by the buyer (buyer covers up to $0.05 per ADS). Announced before the open on 2026-10-19 (8-K accepted 12:05 UTC). Premium 130% to the 16 Oct close. Holders of about 14% signed support agreements. Termination fee $13M. No completion filing through 2026-12-11."
+  },
+  {
+   "ticker": "VREX",
+   "target": "Varex Imaging Corporation",
+   "acquirer": "Teledyne Technologies Incorporated",
+   "announced": "2026-08-10",
+   "unaffected_date": "2026-08-07",
+   "leak": null,
+   "cash": 18.9,
+   "stock_ratio": null,
+   "acquirer_ticker": "TDY",
+   "election_or_collar": null,
+   "cvr": null,
+   "special_dividend": null,
+   "revisions": [],
+   "expected_close": "early 2027 (release 2026-08-10)",
+   "key_approvals_remaining": "Stockholders approved 2026-10-28. HSR filed 2026-09-16, with the waiting period set to expire 2026-11-19 (expiry not confirmed). UK NSIA review period ran to 2026-11-18 (outcome not confirmed). Antitrust clearances are also needed in Austria, China, Germany, Japan, Saudi Arabia and Ukraine.",
+   "go_shop_or_competing_bid": null,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1681622/000110465926093349/tm2622593d1_ex99-1.htm",
+    "https://www.sec.gov/Archives/edgar/data/1681622/000110465926117962/tm2628039d1_8k.htm",
+    "https://www.sec.gov/Archives/edgar/data/1681622/000168162226000077/vrex-20261028.htm",
+    "https://stocktwits.com/news-articles/markets/equity/why-is-vrex-stock-surging-today-august-10-2026/cZoj841RJOI"
+   ],
+   "confidence": "high",
+   "notes": "Announced before the open on Monday 2026-08-10 (Business Wire; shares up about 48% premarket); the 8-K was filed after the close. Unaffected is Fri 7 Aug. The release gives no premium. No completion filing through 2026-12-11."
+  },
+  {
+   "ticker": "VRNS",
+   "target": "Varonis Systems, Inc.",
+   "acquirer": "Proofpoint, Inc. (Thoma Bravo portfolio company)",
+   "announced": "2026-10-15",
+   "unaffected_date": "2026-06-22",
+   "leak": {
+    "date": "2026-06-23",
+    "source": "Bloomberg reported on 23 Jun 2026 that Varonis was weighing a sale after takeover interest (stock up as much as 23% intraday). Further media reports on about 2 Sep 2026 said Proofpoint was weighing a bid. The release cites 22 Jun (before initial rumors) and 1 Sep (before additional reports) as reference closes."
+   },
+   "cash": 49.75,
+   "stock_ratio": null,
+   "acquirer_ticker": null,
+   "election_or_collar": null,
+   "cvr": null,
+   "special_dividend": null,
+   "revisions": [],
+   "expected_close": "first half of 2027 (release 2026-10-15)",
+   "key_approvals_remaining": "Stockholder vote at the special meeting on 2026-12-22 (ISS and Glass Lewis both recommend FOR); regulatory approvals from various governmental entities (not itemised; status not disclosed).",
+   "go_shop_or_competing_bid": "No competing bid. Shareholder Verition publicly urged the board (2026-12-10) to reassess the $49.75 price.",
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1361113/000121390026109901/ea030861001ex99-1.htm",
+    "https://www.sec.gov/Archives/edgar/data/1361113/000121390026128926/ea0315277-defa14a_varonis.htm",
+    "https://news.bloomberglaw.com/private-equity/cyber-firm-varonis-is-said-to-weigh-sale-after-takeover-interest",
+    "https://finviz.com/news/432152/verition-urges-varonis-board-to-reassess-4975-proofpoint-acquisition"
+   ],
+   "confidence": "high",
+   "notes": "Announced after the close on 2026-10-15 (8-K accepted 21:20 UTC). Premiums: 52% to the 22 Jun close ($32.71) and 17% to the 1 Sep close ($42.35). Thoma Bravo equity commitment plus debt commitments; Ontario Teachers' investing in Proofpoint. No completion filing through 2026-12-11."
+  },
+  {
+   "ticker": "ULBI",
+   "target": "Ultralife Corporation",
+   "acquirer": "EnerSys",
+   "announced": "2026-10-27",
+   "unaffected_date": "2026-10-26",
+   "leak": null,
+   "cash": 16.0,
+   "stock_ratio": null,
+   "acquirer_ticker": "ENS",
+   "election_or_collar": null,
+   "cvr": null,
+   "special_dividend": null,
+   "revisions": [],
+   "expected_close": "first quarter of calendar year 2027 (release 2026-10-27)",
+   "key_approvals_remaining": "Tender offer now expires 5:00 p.m. NYC time on 2026-12-30 (extended from 2026-12-03). Majority minimum condition already exceeded (about 65.4% tendered as of 2026-12-03). US HSR and UK National Security and Investment Act clearances outstanding.",
+   "go_shop_or_competing_bid": null,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/875657/000143774926033731/ex_1032341.htm",
+    "https://www.sec.gov/Archives/edgar/data/875657/000119312526487689/d174304dsctota.htm"
+   ],
+   "confidence": "medium",
+   "notes": "Cash tender offer (SC TO-T filed 2026-10-28) followed by a merger. The release gives a 166% premium to the 26 Oct close. The SC TO-C was accepted at 21:14 UTC on 27 Oct, so if the announcement was after the close, unaffected would be 27 Oct rather than 26 Oct. Deal value about $320M including net debt, so near the size floor. No completion filing through 2026-12-11."
+  },
+  {
+   "ticker": "CART",
+   "target": "Maplebear Inc. (Instacart)",
+   "acquirer": "DoorDash, Inc.",
+   "announced": "2026-10-29",
+   "unaffected_date": "2026-10-22",
+   "leak": {
+    "date": "2026-10-23",
+    "source": "The Information reported on Fri 23 Oct 2026 that Instacart was weighing a sale (shares +9.2%); WSJ reported advanced DoorDash talks on Mon 26 Oct. The release refers to 22 Oct as the last trading day before media reports."
+   },
+   "cash": 48.75,
+   "stock_ratio": 0.0843,
+   "acquirer_ticker": "DASH",
+   "election_or_collar": "Election among (i) $65.00 cash, (ii) 0.3372 DASH shares, or (iii) $48.75 cash + 0.0843 DASH. Aggregate consideration is at least 75% cash, and stock is capped at 25% with proration if oversubscribed. The stored cash/ratio is the mixed option, which equals the maximum-stock blend. No price collar.",
+   "cvr": null,
+   "special_dividend": null,
+   "revisions": [],
+   "expected_close": "end of 2027 or the first half of 2028 (release 2026-10-29)",
+   "key_approvals_remaining": "Instacart stockholder vote (no proxy filed yet; holders of about 19% agreed to vote in favour); HSR; other regulatory approvals including Canada and Israel.",
+   "go_shop_or_competing_bid": null,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1579091/000119312526437075/d171568dex991.htm",
+    "https://www.sec.gov/Archives/edgar/data/1579091/000119312526437075/d171568d8k.htm",
+    "https://www.foxbusiness.com/retail/doordash-advanced-talks-acquire-instacart-potential-17b-deal-report"
+   ],
+   "confidence": "high",
+   "notes": "Announced before the open on 2026-10-29 (8-K accepted 12:32 UTC). Headline value $65.00 per share (26% premium to the 22 Oct close). The long timeline reflects antitrust review. No completion filing through 2026-12-11."
+  },
+  {
+   "ticker": "LITE",
+   "target": "Lumentum Holdings Inc.",
+   "acquirer": "Marvell Technology, Inc.",
+   "announced": "2026-11-02",
+   "unaffected_date": "2026-10-28",
+   "leak": {
+    "date": "2026-10-28",
+    "source": "Bloomberg, after the close on 28 Oct 2026, reported Marvell was in advanced talks to buy Lumentum. The release uses 28 Oct as 'the last trading day before market speculation'."
+   },
+   "cash": 0,
+   "stock_ratio": 4.5,
+   "acquirer_ticker": "MRVL",
+   "election_or_collar": null,
+   "cvr": null,
+   "special_dividend": null,
+   "revisions": [],
+   "expected_close": "first half of calendar year 2028 (release 2026-11-02)",
+   "key_approvals_remaining": "Marvell and Lumentum stockholder votes (S-4 not yet effective); regulatory approvals (not itemised; likely multi-jurisdiction antitrust).",
+   "go_shop_or_competing_bid": null,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1633978/000119312526442758/d163169dex991.htm",
+    "https://www.sec.gov/Archives/edgar/data/1633978/000119312526442758/d163169d8k.htm",
+    "https://thenextweb.com/news/marvell-lumentum-deal-talks-bloomberg"
+   ],
+   "confidence": "high",
+   "notes": "Announced before the open on 2026-11-02 (8-K accepted 13:39 UTC; joint call at 8:00 a.m. ET). Fixed exchange ratio of 4.500 MRVL per LITE; premium about 23.9% on unaffected 28 Oct closes. The 8-K Item 5.07 on 2026-11-23 covers the annual meeting, not the merger. No completion filing through 2026-12-11."
+  },
+  {
+   "ticker": "MFIC",
+   "target": "MidCap Financial Investment Corporation",
+   "acquirer": "Ares Capital Corporation (cash portion from an Ares Management subsidiary)",
+   "announced": "2026-10-27",
+   "unaffected_date": "2026-10-26",
+   "leak": null,
+   "cash": 1.21,
+   "stock_ratio": null,
+   "acquirer_ticker": "ARCC",
+   "election_or_collar": "NAV-based floating exchange ratio. Total headline value $10.88 per fully diluted share: about $1.21 cash plus about $9.67 in ARCC stock, valued at the greater of ARCC pre-closing NAV per share and its market price. Stock is reduced dollar-for-dollar by MFIC's pre-closing special dividend. MFIC holders share 50% of ARCC's premium to NAV, capped at 102.25% of NAV. stock_ratio is null because it is set at closing; cash of $1.21 is the release's 'approximately'.",
+   "cvr": null,
+   "special_dividend": {
+    "amount": null,
+    "timing": "Before closing, MFIC expects to pay a special dividend of its estimated undistributed taxable income ('expected to be meaningful'; no amount given)."
+   },
+   "revisions": [],
+   "expected_close": "first half of 2027 (release 2026-10-27)",
+   "key_approvals_remaining": "MFIC stockholder approval (proxy not yet filed); applicable regulatory approvals.",
+   "go_shop_or_competing_bid": null,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1278752/000119312526432622/d115048dex991.htm",
+    "https://www.sec.gov/Archives/edgar/data/1278752/000110465926118961/tm2628314d2_425.htm"
+   ],
+   "confidence": "medium",
+   "notes": "BDC merger announced before the open on 2026-10-27 (425 accepted 10:14 UTC). Terms are NAV-linked and approximate, so the per-share stock amount is not fixed until closing. Confirm the formula from the merger agreement before pricing. No completion filing through 2026-12-11.",
+   "skip_reason": "The exchange ratio is set from Ares Capital's net asset value at closing, so the offer per share is not fixed yet."
+  },
+  {
+   "ticker": "CSR",
+   "target": "Centerspace",
+   "acquirer": "Independence Realty Trust, Inc.",
+   "announced": "2026-09-09",
+   "unaffected_date": "2026-09-08",
+   "leak": null,
+   "cash": 0,
+   "stock_ratio": 3.8,
+   "acquirer_ticker": "IRT",
+   "election_or_collar": null,
+   "cvr": null,
+   "special_dividend": {
+    "amount": null,
+    "timing": "No special dividend. CSR may pay regular quarterly dividends up to $0.77 per share through completion, plus a prorated stub dividend ($0.09 referenced) in the closing quarter."
+   },
+   "revisions": [],
+   "expected_close": "as soon as the end of Q4 2026 (announcement materials); IRT may defer closing, at the latest to the tenth business day before 2027-06-30 (8-K 2026-11-10)",
+   "key_approvals_remaining": "Both shareholder votes approved 2026-11-10. Remaining: lender consents and customary conditions; closing timing is at IRT's option within the deferral window.",
+   "go_shop_or_competing_bid": null,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/798359/000114036126035986/ef20081761_ex99-1.htm",
+    "https://www.sec.gov/Archives/edgar/data/798359/000114036126043039/ef20085203_ex99-1.htm",
+    "https://www.sec.gov/Archives/edgar/data/798359/000114036126037453/ef20082596_8k.htm"
+   ],
+   "confidence": "medium",
+   "notes": "Announced before the open on 2026-09-09 (425 accepted 10:49 UTC). Amendment of 2026-09-22 changed the merger structure (Alternative Structure); I could not confirm from the exhibit whether economics changed, but later filings still describe 3.800. No premium stated. No completion filing through 2026-12-11."
+  },
+  {
+   "ticker": "D",
+   "target": "Dominion Energy, Inc.",
+   "acquirer": "NextEra Energy, Inc.",
+   "announced": "2026-05-18",
+   "unaffected_date": "2026-05-15",
+   "leak": {
+    "date": "2026-05-16",
+    "source": "Financial Times (Sat 16 May 2026) reported NextEra-Dominion combination talks; Bloomberg followed on 16-17 May (about $76/share discussed). D rose 11-14% premarket on Mon 18 May."
+   },
+   "cash": null,
+   "stock_ratio": 0.8138,
+   "acquirer_ticker": "NEE",
+   "election_or_collar": null,
+   "cvr": null,
+   "special_dividend": null,
+   "revisions": [],
+   "expected_close": "12 to 18 months from announcement (release 2026-05-18)",
+   "key_approvals_remaining": "Shareholders voted 2026-09-03 (8-K Item 5.07). Remaining: South Carolina PSC (ORS settlement announced 2026-12-09, still subject to PSC approval) and 'certain other regulatory approvals' (release lists HSR, FERC s.203, NRC, Virginia SCC, North Carolina UC; individual status not checked).",
+   "go_shop_or_competing_bid": null,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/715957/000119312526227930/d158175dex991.htm",
+    "https://www.sec.gov/Archives/edgar/data/715957/000119312526491306/d188810d8k.htm",
+    "https://www.bloomberg.com/news/articles/2026-05-16/nextera-energy-is-said-to-be-in-talks-to-acquire-dominion-energy"
+   ],
+   "confidence": "medium",
+   "notes": "All-stock 0.8138 NEE per D share plus a one-time $360 million aggregate cash payment divided equally across Dominion shares at closing. The per-share cash amount is not stated in the release, so cash is null; compute it from the closing share count. Announced before the open on 2026-05-18 (425 accepted 11:36 UTC). D keeps paying its quarterly dividend. No completion filing through 2026-12-11.",
+   "model_note": "The one-time $360 million cash payment (spread across all Dominion shares, about 40 cents a share) has no stated per-share amount, so only the 0.8138 NEE shares are priced."
+  },
+  {
+   "ticker": "SMTI",
+   "target": "Sanara MedTech Inc.",
+   "acquirer": "MiMedx Group, Inc.",
+   "announced": "2026-07-29",
+   "unaffected_date": "2026-07-29",
+   "leak": null,
+   "cash": 33.0,
+   "stock_ratio": 0.4735,
+   "acquirer_ticker": "MDXG",
+   "election_or_collar": null,
+   "cvr": null,
+   "special_dividend": null,
+   "revisions": [],
+   "expected_close": "by the end of 2026 (release 2026-07-29); no updated timing after the FTC Second Request",
+   "key_approvals_remaining": "HSR: FTC Second Request issued 2026-10-15; waiting period runs until 30 days after substantial compliance. Sanara stockholder vote appears to have been held 2026-09-30 (8-K Items 5.07/8.01).",
+   "go_shop_or_competing_bid": null,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/714256/000149315226035196/ex99-1.htm",
+    "https://www.sec.gov/Archives/edgar/data/714256/000121390026110053/ea0308837-8k425_sanara.htm"
+   ],
+   "confidence": "medium",
+   "notes": "Announced after the close on 2026-07-29 (425 accepted 20:07 UTC, 8-K 20:21 UTC), so unaffected is the 29 Jul close. The release cites a 46% premium to the 30-day VWAP as of 28 Jul. I did not read the 2026-09-30 vote 8-K text; EDGAR search shows it mentions the Merger. EV about $350M, so a small cap. No completion filing through 2026-12-11."
+  },
+  {
+   "ticker": "TCBK",
+   "target": "TriCo Bancshares",
+   "acquirer": "First Hawaiian, Inc.",
+   "announced": "2026-07-13",
+   "unaffected_date": "2026-07-10",
+   "leak": null,
+   "cash": 0,
+   "stock_ratio": 2.095,
+   "acquirer_ticker": "FHB",
+   "election_or_collar": null,
+   "cvr": null,
+   "special_dividend": null,
+   "revisions": [],
+   "expected_close": "later in 2026 (joint release 2026-10-29/30)",
+   "key_approvals_remaining": "Both shareholder votes approved (joint release with 8-K 2026-10-30). Bank regulatory approvals not reported as received (status unconfirmed).",
+   "go_shop_or_competing_bid": null,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/356171/000110465926082851/tm2620289d1_ex99-1.htm",
+    "https://www.sec.gov/Archives/edgar/data/356171/000035617126000119/tcbkmergervoteexhibit.htm"
+   ],
+   "confidence": "medium",
+   "notes": "Announced before the open on Monday 2026-07-13 (425 accepted 11:13 UTC). All-stock; implied $63.12 on FHB's 10 Jul close. The year-end 2026 target is close; check for regulatory approvals and a closing notice. No completion filing through 2026-12-11."
+  },
+  {
+   "ticker": "VECO",
+   "target": "Veeco Instruments Inc.",
+   "acquirer": "Axcelis Technologies, Inc.",
+   "announced": "2025-10-01",
+   "unaffected_date": "2025-09-30",
+   "leak": null,
+   "cash": 0,
+   "stock_ratio": 0.3575,
+   "acquirer_ticker": "ACLS",
+   "election_or_collar": null,
+   "cvr": null,
+   "special_dividend": null,
+   "revisions": [],
+   "expected_close": "by the end of Q1 2027 (8-K 2026-11-02; originally second half of 2026)",
+   "key_approvals_remaining": "China SAMR clearance pending. A new HSR filing is needed because the existing clearance is expiring. Shareholder votes held 2026-02-06.",
+   "go_shop_or_competing_bid": null,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/103145/000110465925095312/tm2527554d1_ex99-1.htm",
+    "https://www.sec.gov/Archives/edgar/data/103145/000110465926120936/tm2628709d1_8k.htm"
+   ],
+   "confidence": "high",
+   "notes": "All-stock 'merger' announced before the open on 2025-10-01 (8-K accepted 11:15 UTC). No premium stated. No completion filing through 2026-12-11."
+  },
+  {
+   "ticker": "WTRG",
+   "target": "Essential Utilities, Inc.",
+   "acquirer": "American Water Works Company, Inc.",
+   "announced": "2025-10-27",
+   "unaffected_date": "2025-10-24",
+   "leak": null,
+   "cash": 0,
+   "stock_ratio": 0.305,
+   "acquirer_ticker": "AWK",
+   "election_or_collar": null,
+   "cvr": null,
+   "special_dividend": null,
+   "revisions": [],
+   "expected_close": "by the end of the first quarter of 2027 (release 2025-10-27)",
+   "key_approvals_remaining": "State public utility commission approvals, including the New Jersey BPU (stipulation of settlement filed 2026-11-02, pending NJBPU approval). Other states not itemised in the documents read. Shareholder votes held 2026-02-10.",
+   "go_shop_or_competing_bid": null,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/78128/000155278125000341/e25376_ex99-1.htm",
+    "https://www.sec.gov/Archives/edgar/data/78128/000155278126000542/e26433_wtrg-8k.htm"
+   ],
+   "confidence": "medium",
+   "notes": "All-stock merger announced before the open on Mon 2025-10-27 (425 accepted 10:30 UTC). Premium about 10% on 60-day VWAPs to 24 Oct 2025. Existing dividend policies continue. No completion filing through 2026-12-11."
+  },
+  {
+   "ticker": "AXTA",
+   "target": "Axalta Coating Systems Ltd.",
+   "acquirer": "Akzo Nobel N.V.",
+   "announced": "2025-11-18",
+   "unaffected_date": "2025-11-17",
+   "leak": null,
+   "cash": 0,
+   "stock_ratio": 0.6539,
+   "acquirer_ticker": "AKZA (Euronext Amsterdam; to be NYSE-listed at closing)",
+   "election_or_collar": null,
+   "cvr": null,
+   "special_dividend": null,
+   "revisions": [],
+   "expected_close": null,
+   "key_approvals_remaining": "Shareholder votes approved 2026-08-05. Remaining: required regulatory clearances (HSR and foreign antitrust; status not stated), NYSE listing of AkzoNobel shares, and AkzoNobel's pre-completion distribution to its own holders. Outside date 2027-05-18, extendable to 2027-11-18.",
+   "go_shop_or_competing_bid": null,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1616862/000119312525285356/d45746d425.htm",
+    "https://www.sec.gov/Archives/edgar/data/1616862/000119312526464841/d109017d8k.htm",
+    "https://www.sec.gov/Archives/edgar/data/1616862/000119312526313418/d135458d8k.htm"
+   ],
+   "confidence": "medium",
+   "notes": "All-stock 'merger of equals' announced before the open on 2025-11-18 (8-K accepted 13:00 UTC). AkzoNobel holders receive a pre-completion special cash distribution (EUR 2.5B less 2026 regular dividends); Axalta holders do not. Amendments of 2026-05-27 and 2026-07-23 changed governance only (exchange ratio unchanged per the excerpts read). No closing date given in recent filings. No completion filing through 2026-12-11.",
+   "skip_reason": "AkzoNobel's shares trade in Amsterdam, not on a US exchange, so the free data has no price for the stock leg."
+  },
+  {
+   "ticker": "RRC",
+   "target": "Range Resources Corporation",
+   "acquirer": "EQT Corporation",
+   "announced": "2026-10-26",
+   "unaffected_date": "2026-10-23",
+   "leak": null,
+   "cash": 0,
+   "stock_ratio": 0.987,
+   "acquirer_ticker": "EQT",
+   "election_or_collar": null,
+   "cvr": null,
+   "special_dividend": null,
+   "revisions": [],
+   "expected_close": "during the first quarter of 2027 (release 2026-10-26)",
+   "key_approvals_remaining": "EQT and Range shareholder votes (S-4/proxy not yet filed as of check); required regulatory approvals and clearances (HSR).",
+   "go_shop_or_competing_bid": null,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/315852/000119312526431025/d161989dex991.htm",
+    "https://www.sec.gov/Archives/edgar/data/315852/000119312526431025/d161989d8k.htm"
+   ],
+   "confidence": "high",
+   "notes": "All-stock. Announced before the open on Monday 2026-10-26 (8-K accepted 11:07 UTC; call at 8:00 a.m. ET). No premium stated. A brief search found no pre-announcement leak. No completion filing through 2026-12-11."
+  },
+  {
+   "ticker": "HUN",
+   "target": "Huntsman Corporation",
+   "acquirer": "Olin Corporation (merger of equals; to be renamed OlinHuntsman)",
+   "announced": "2026-06-16",
+   "unaffected_date": "2026-06-15",
+   "leak": null,
+   "cash": 0,
+   "stock_ratio": 0.5476,
+   "acquirer_ticker": "OLN",
+   "election_or_collar": null,
+   "cvr": null,
+   "special_dividend": null,
+   "revisions": [],
+   "expected_close": "in the first half of 2027 (release 2026-06-16)",
+   "key_approvals_remaining": "Shareholder votes held 2026-08-25 (HUN 8-K Item 5.07; result text not read). Required regulatory approvals remain (not itemised; status not checked).",
+   "go_shop_or_competing_bid": null,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/74303/000110465926074267/tm2618028d3_ex99-1.htm",
+    "https://www.sec.gov/Archives/edgar/data/1307954/000110465926074683/tm2618028d1_8k.htm"
+   ],
+   "confidence": "medium",
+   "notes": "All-stock merger of equals announced before the open on 2026-06-16 (425 accepted 10:28 UTC; call at 8:00 a.m. ET). The ratio was set on 30-day VWAPs to 12 Jun 2026; no premium is stated. A brief search found no leak. Regulatory status after the vote was not verified, so confidence is medium. No completion filing through 2026-12-11."
+  },
+  {
+   "ticker": "LCII",
+   "target": "LCI Industries",
+   "acquirer": "Patrick Industries, Inc.",
+   "announced": "2026-06-30",
+   "unaffected_date": "2026-06-29",
+   "leak": null,
+   "cash": 0,
+   "stock_ratio": 1.244,
+   "acquirer_ticker": "PATK",
+   "election_or_collar": null,
+   "cvr": null,
+   "special_dividend": null,
+   "revisions": [],
+   "expected_close": "first half of 2027 (LCII 8-K 2026-11-18)",
+   "key_approvals_remaining": "LCII stockholders approved 2026-11-18 (20,049,918 for). 'Receipt of required regulatory approvals' remains (HSR status not stated).",
+   "go_shop_or_competing_bid": null,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/763744/000076374426000040/lciiex991pressrelease20260.htm",
+    "https://www.sec.gov/Archives/edgar/data/763744/000076374426000131/lcii-20261118.htm"
+   ],
+   "confidence": "high",
+   "notes": "All-stock; Patrick holders will own about 52%. Announced before the open on 2026-06-30 (8-K accepted 12:11 UTC; call at 8:30 a.m. ET). No premium stated; leak not checked. No completion filing through 2026-12-11."
+  },
+  {
+   "ticker": "CRBG",
+   "target": "Corebridge Financial, Inc.",
+   "acquirer": "Equitable Holdings, Inc. (all-stock combination under a new HoldCo that will use the Equitable name and EQH ticker)",
+   "announced": "2026-03-26",
+   "unaffected_date": "2026-03-25",
+   "leak": {
+    "date": "2026-03-25",
+    "source": "Financial Times reported that Equitable and Corebridge planned an all-stock merger (cited by Bloomberg). It appears to have run on the evening of 25 Mar, before the pre-open announcement on 26 Mar; exact timing not confirmed. The companies' valuation uses 25 Mar closes."
+   },
+   "cash": 0,
+   "stock_ratio": 0.64302,
+   "acquirer_ticker": "EQH",
+   "election_or_collar": "Each CRBG share becomes 1.000 HoldCo share and each EQH share becomes 1.55516 HoldCo shares. Relative to current EQH, one CRBG share equals 1/1.55516 = 0.64302 EQH-equivalents (my arithmetic). No cash, election or collar.",
+   "cvr": null,
+   "special_dividend": null,
+   "revisions": [],
+   "expected_close": "by year-end 2026 (release 2026-03-26); outside date 2026-12-26 with two automatic three-month extensions if only regulatory conditions remain",
+   "key_approvals_remaining": "Shareholder votes held 2026-07-30 (both companies' 8-K Item 5.07). Insurance regulators in Arizona, Colorado, Missouri, New York and Texas; HSR; certain other domestic and foreign approvals (status not verified).",
+   "go_shop_or_competing_bid": null,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1889539/000114036126011260/ef20068723_ex99-1.htm",
+    "https://www.sec.gov/Archives/edgar/data/1333986/000095014226000871/eh260756088_8k.htm"
+   ],
+   "confidence": "medium",
+   "notes": "Merger of equals; Corebridge holders get about 51%. Included as a target; EQH is the other party and is not listed separately. Announced before the open on 2026-03-26 (8-K accepted 10:21 UTC). The CRBG 8-K Item 1.01 of 2026-11-09 is a share repurchase from Argon Holdco ($34.09/share), not a merger amendment. Year-end 2026 target is close; check for a closing notice. No completion filing through 2026-12-11.",
+   "model_note": "Each CRBG share becomes 1 share of the new holding company and each EQH share becomes 1.55516, so one CRBG share is priced as 1/1.55516 = 0.64302 EQH shares."
+  },
+  {
+   "ticker": "GDOT",
+   "target": "Green Dot Corporation",
+   "acquirer": "Smith Ventures (non-bank business) and CommerceOne Financial Corporation (Green Dot Bank; new public bank holding company)",
+   "announced": "2025-11-24",
+   "unaffected_date": "2025-11-21",
+   "leak": null,
+   "cash": 8.11,
+   "stock_ratio": 0.2215,
+   "acquirer_ticker": null,
+   "election_or_collar": "Stock leg is 0.2215 shares of the new publicly traded bank holding company combining CommerceOne and Green Dot Bank. It is not yet listed, so it has no ticker; the release gives an illustrative value of $14.23-$19.18 per GDOT share in total.",
+   "cvr": null,
+   "special_dividend": null,
+   "revisions": [],
+   "expected_close": "by the first quarter of 2027 (Q3 release 2026-11-09; originally second quarter of 2026)",
+   "key_approvals_remaining": "Federal Reserve Board approval; Alabama State Banking Department; Utah Department of Financial Institutions. Shareholders voted 2026-06-24 (8-K Item 5.07). A 2026 annual meeting is set for 2026-12-21 unless approvals arrive first.",
+   "go_shop_or_competing_bid": null,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1386278/000114036125043028/ef20059885_ex99-1.htm",
+    "https://www.sec.gov/Archives/edgar/data/1386278/000138627826000052/a09302026-exb9901earningsr.htm"
+   ],
+   "confidence": "medium",
+   "notes": "Announced 2025-11-24 (Monday); 425 accepted 12:50 UTC, so before the open, and unaffected is Fri 21 Nov 2025. Leak not checked. The stock leg is an unlisted new bank HoldCo, so it is hard to hedge. Delayed well past the original timeline. No completion filing through 2026-12-11.",
+   "skip_reason": "Part of the offer is shares of a new bank holding company that is not listed yet."
+  },
+  {
+   "ticker": "GSAT",
+   "target": "Globalstar, Inc.",
+   "acquirer": "Amazon.com, Inc.",
+   "announced": "2026-04-14",
+   "unaffected_date": "2026-03-31",
+   "leak": {
+    "date": "2026-04-01",
+    "source": "Financial Times reported that Amazon was in talks to buy Globalstar for about $9B (Bloomberg: 'Globalstar Rallies on Report', dated 1 Apr 2026). Bloomberg reported advanced talks on 14 Apr. Some outlets describe a premarket jump on Thu 2 Apr, so if the FT story ran after the close on 1 Apr, unaffected would be 1 Apr."
+   },
+   "cash": 36.0,
+   "stock_ratio": 0.1926,
+   "acquirer_ticker": "AMZN",
+   "election_or_collar": "Election of $90.00 cash or 0.3210 AMZN per share, with stock value capped at $90.00. Cash elections are capped at 40% of shares, with excess prorated into stock. Stored values are the blend under the cash cap: 0.40 x $90 = $36.00 cash plus 0.60 x 0.3210 = 0.1926 AMZN (my arithmetic). The stock leg is worth at most 0.60 x $90 = $54, so the total is capped at $90. Aggregate consideration may be reduced by up to $110M if Globalstar misses operational (HIBLEO-4 satellite) milestones.",
+   "cvr": null,
+   "special_dividend": null,
+   "revisions": [],
+   "expected_close": "2027 (Q3 release 2026-11-05)",
+   "key_approvals_remaining": "Stockholder approval given by written consent of about 58% of voting power (DEFM14C 2026-08-18). FCC Space Bureau approved the licence transfer in October 2026. Other regulatory approvals remain, plus Globalstar's HIBLEO-4 replacement-satellite milestones.",
+   "go_shop_or_competing_bid": null,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1366868/000114036126014528/ef20070409_ex99-1.htm",
+    "https://www.sec.gov/Archives/edgar/data/1366868/000136686826000045/gsat20260930-ex991.htm",
+    "https://bloomberg.com/news/articles/2026-04-01/globalstar-rallies-on-report-that-amazon-is-in-buyout-talks"
+   ],
+   "confidence": "medium",
+   "notes": "Announced before the open on 2026-04-14 (8-K accepted 12:49 UTC). Apple held a ~20% stake and was party to related arrangements. Check the merger agreement for the exact stock-cap and proration mechanics before pricing. No completion filing through 2026-12-11.",
+   "model_note": "The stock leg is capped so the blended offer never exceeds $90; the model prices the uncapped blend, which matters only if Amazon rises far above today's price."
+  },
+  {
+   "ticker": "MOD",
+   "target": "Modexus Solutions, Inc. (formerly Modine)",
+   "acquirer": "Samsung Electronics Co., Ltd.",
+   "announced": "2026-12-08",
+   "unaffected_date": "2026-12-04",
+   "leak": {
+    "date": "2026-12-04",
+    "source": "Bloomberg News, after the close on Fri 4 Dec 2026, reported Samsung was in advanced talks to buy Modexus for about $15B; shares rose about 37% on Mon 7 Dec. Coverage measures the 87% premium from the 4 Dec close ($142.59)."
+   },
+   "cash": 267.35,
+   "stock_ratio": null,
+   "acquirer_ticker": null,
+   "election_or_collar": null,
+   "cvr": null,
+   "special_dividend": null,
+   "revisions": [],
+   "expected_close": "mid-calendar year 2027 (release dated 2026-12-08)",
+   "key_approvals_remaining": "Shareholder approval by at least two-thirds of outstanding shares; HSR; CFIUS; other customary conditions.",
+   "go_shop_or_competing_bid": null,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/67347/000110465926135799/tm2631533d1_ex99-1.htm",
+    "https://www.sec.gov/Archives/edgar/data/67347/000110465926135799/tm2631533d1_8k.htm",
+    "https://www.morningstar.com/news/dow-jones/202612072795/modexus-shares-jump-on-report-of-nearing-15-billion-samsung-deal"
+   ],
+   "confidence": "high",
+   "notes": "Release dated 2026-12-08; the 8-K (Items 1.01/5.02/8.01) and DEFA14As were accepted on 2026-12-09 at 14:17 UTC. The release gives no premium. Samsung is listed in Korea only (005930.KS). Equity value about $14.5B."
+  },
+  {
+   "ticker": "INSM",
+   "target": "Insmed Incorporated",
+   "acquirer": "Sanofi",
+   "announced": "2026-11-24",
+   "unaffected_date": "2026-11-18",
+   "leak": {
+    "date": "2026-11-19",
+    "source": "Bloomberg reported on Thu 19 Nov 2026 (during trading) that Sanofi was weighing a takeover of Insmed; shares rose as much as 24%. The release calls the 18 Nov close unaffected, 'the day prior to media reports'."
+   },
+   "cash": 175.0,
+   "stock_ratio": null,
+   "acquirer_ticker": "SNY",
+   "election_or_collar": null,
+   "cvr": null,
+   "special_dividend": null,
+   "revisions": [],
+   "expected_close": "first half of 2027 (release 2026-11-24)",
+   "key_approvals_remaining": "Shareholder vote (more than two-thirds of votes entitled to be cast; proxy not yet filed); HSR; certain foreign antitrust and FDI clearances. No financing condition. Outside date 2027-08-23, extendable to 2027-11-23 and 2028-02-23.",
+   "go_shop_or_competing_bid": null,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1104506/000114036126045364/ef20086426_ex99-1.htm",
+    "https://www.sec.gov/Archives/edgar/data/1104506/000114036126045364/ef20086426_8-k.htm",
+    "https://news.bgov.com/private-equity/sanofi-is-said-to-weigh-takeover-of-us-drugmaker-insmed"
+   ],
+   "confidence": "high",
+   "notes": "Agreement dated 2026-11-23; announced before the open on 2026-11-24 (8-K accepted 11:04 UTC; call at 8:00 a.m. ET). Premium about 46% to the unaffected 18 Nov close. Company termination fee $1.125B. Equity value about $41.0B. No completion filing through 2026-12-11."
+  },
+  {
+   "ticker": "BILL",
+   "target": "BILL Holdings, Inc.",
+   "acquirer": "TPG (majority, via TPG Capital) with Corpay, Inc. (minority)",
+   "announced": "2026-11-19",
+   "unaffected_date": "2026-11-16",
+   "leak": {
+    "date": "2026-11-17",
+    "source": "Financial Times reported on 17 Nov 2026 that TPG was nearing a deal for BILL. The release cites 16 Nov as 'the last full trading day preceding media reports'."
+   },
+   "cash": 63.25,
+   "stock_ratio": null,
+   "acquirer_ticker": null,
+   "election_or_collar": null,
+   "cvr": null,
+   "special_dividend": null,
+   "revisions": [],
+   "expected_close": "first half of 2027 (release 2026-11-19)",
+   "key_approvals_remaining": "Stockholder vote (Starboard Value and CEO René Lacerte agreed to vote in favour; proxy not yet filed); required regulatory approvals. No financing condition.",
+   "go_shop_or_competing_bid": null,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1786352/000119312526469396/d176726dex991.htm",
+    "https://www.sec.gov/Archives/edgar/data/1786352/000119312526469396/d176726d8k.htm",
+    "https://paymentsdive.com/news/bill-sells-for-6b-to-tpg-corpay/875331"
+   ],
+   "confidence": "high",
+   "notes": "Release dated 2026-11-19; the 8-K was accepted 14:03 UTC on 2026-11-20. Premium 31% to the 60-day VWAP to 16 Nov. Corpay invests about $1.1B for about one-third and holds an option on the rest (per Corpay commentary). No completion filing through 2026-12-11."
+  },
+  {
+   "ticker": "ASH",
+   "target": "Ashland Inc.",
+   "acquirer": "Clariant AG (in partnership with Clayton, Dubilier & Rice per Clariant's statement)",
+   "announced": "2026-11-30",
+   "unaffected_date": "2026-11-20",
+   "leak": {
+    "date": "2026-11-22",
+    "source": "Bloomberg reported on Sun 22 Nov 2026 that Clariant was in talks to buy Ashland; Clariant confirmed talks with CD&R on 23 Nov. The company's release instead uses 8 Jun 2026 ($57.46) as 'unaffected', the last day before reports of an activist stake calling for a sale; that date is not a deal leak."
+   },
+   "cash": 74.0,
+   "stock_ratio": null,
+   "acquirer_ticker": null,
+   "election_or_collar": null,
+   "cvr": null,
+   "special_dividend": null,
+   "revisions": [],
+   "expected_close": "towards the end of 2027 (release 2026-11-30)",
+   "key_approvals_remaining": "Ashland and Clariant stockholder approvals; required regulatory approvals.",
+   "go_shop_or_competing_bid": null,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1674862/000119312526481015/d181196dex991.htm",
+    "https://www.sec.gov/Archives/edgar/data/1674862/000119312526481015/d181196d8k.htm",
+    "https://news.bloomberglaw.com/esg/clariant-confirms-talks-on-potential-acquisition-of-ashland"
+   ],
+   "confidence": "high",
+   "notes": "Announced before the open on Monday 2026-11-30 (8-K accepted 14:16 UTC). The release cites a 29% premium to the 8 Jun 2026 close. I set unaffected to 20 Nov 2026 (Friday before the Bloomberg talks report) under your leak rule; use 8 Jun if you prefer the company's activist-based reference. Clariant is SIX-listed only. Ashland filed a DEF 14A on 2026-12-10 (likely its annual meeting, not the merger proxy). No completion filing through 2026-12-11."
+  },
+  {
+   "ticker": "LIND",
+   "target": "Lindblad Expeditions Holdings, Inc.",
+   "acquirer": "Advance (private family-held business) via Latitude Parent, LLC",
+   "announced": "2026-11-30",
+   "unaffected_date": "2026-11-27",
+   "leak": null,
+   "cash": 41.0,
+   "stock_ratio": null,
+   "acquirer_ticker": null,
+   "election_or_collar": null,
+   "cvr": null,
+   "special_dividend": null,
+   "revisions": [],
+   "expected_close": "Spring 2027 (release 2026-11-30)",
+   "key_approvals_remaining": "Stockholder vote at a special meeting (Sven-Olof Lindblad and Mark Ein, about 19%, agreed to vote in favour); required regulatory approvals.",
+   "go_shop_or_competing_bid": null,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1512499/000110465926132610/tm2630824d1_ex99-1.htm",
+    "https://www.sec.gov/Archives/edgar/data/1512499/000110465926132610/tm2630824d1_8k.htm"
+   ],
+   "confidence": "high",
+   "notes": "Announced before the open on Monday 2026-11-30 (8-K accepted 12:23 UTC). Premium 26% to the 27 Nov close (half-day session). Leak not checked. No completion filing through 2026-12-11."
+  },
+  {
+   "ticker": "NUS",
+   "target": "Nu Skin Enterprises, Inc.",
+   "acquirer": "Sandlot Partners-led investor group including the founders (Sandlot Partners NS Parent LLC)",
+   "announced": "2026-12-09",
+   "unaffected_date": "2026-12-08",
+   "leak": null,
+   "cash": 5.3,
+   "stock_ratio": null,
+   "acquirer_ticker": null,
+   "election_or_collar": null,
+   "cvr": null,
+   "special_dividend": null,
+   "revisions": [],
+   "expected_close": "first half of 2027 (release EX-99.1, 2026-12-09)",
+   "key_approvals_remaining": "Adoption by holders of 66 2/3% of outstanding shares; HSR. Outside date 2027-09-10 (extendable).",
+   "go_shop_or_competing_bid": null,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1021561/000114036126047473/ef20087430_ex99-1.htm",
+    "https://www.sec.gov/Archives/edgar/data/1021561/000114036126047532/ef20087423_8k.htm"
+   ],
+   "confidence": "medium",
+   "notes": "Announced 2026-12-09. The 8-K Item 8.01 with the release was accepted 15:22 UTC, i.e. during market hours. The release's 46.8% premium is to the 8 Dec close, so unaffected is 8 Dec, but check whether the release went out before the open. Company termination fee $10.923M. Small cap: deal value about $320M, so equity value may be below the ~$300M guide. No completion filing through 2026-12-11."
+  },
+  {
+   "ticker": "KNTK",
+   "target": "Kinetik Holdings Inc.",
+   "acquirer": "Targa Resources Corp.",
+   "announced": "2026-11-30",
+   "unaffected_date": "2026-11-25",
+   "leak": {
+    "date": "2026-11-25",
+    "source": "Bloomberg News reported after the close on 25 Nov 2026 that Targa was in talks to buy Kinetik (KNTK +5-7.6% after hours). The CEO's 30 Nov email acknowledges 'press reports over the past several days'."
+   },
+   "cash": 26.25,
+   "stock_ratio": 0.1042,
+   "acquirer_ticker": "TRGP",
+   "election_or_collar": "Headline is $26.25 cash + 0.1042 TRGP per Kinetik share or unit (about $56.00 on TRGP's 25 Nov close of $285.53), subject to election and proration procedures in the merger agreement. The release does not describe the all-cash and all-stock alternatives. Ratio fixed; no collar.",
+   "cvr": null,
+   "special_dividend": null,
+   "revisions": [],
+   "expected_close": "the first quarter of 2027 (release 2026-11-30)",
+   "key_approvals_remaining": "Kinetik stockholder approval (holders of more than 50% of voting power signed voting and support agreements); HSR; Targa S-4 effectiveness; NYSE listing of the new TRGP shares.",
+   "go_shop_or_competing_bid": null,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1692787/000119312526481020/d33771dex991.htm",
+    "https://www.sec.gov/Archives/edgar/data/1692787/000119312526482116/d72386d425.htm",
+    "https://boereport.com/2026/11/25/targa-resources-in-talks-to-acquire-kinetik-bloomberg-news-reports/amp/"
+   ],
+   "confidence": "high",
+   "notes": "Announced before the open on Monday 2026-11-30 (425 accepted 14:21 UTC; call at 8:30 a.m. ET). Consideration applies to each Class A share and each common unit. An earlier FT report (Feb 2026) of a Western Midstream approach did not lead to a deal. No completion filing through 2026-12-11."
+  },
+  {
+   "ticker": "ZS",
+   "target": "Zscaler, Inc.",
+   "acquirer": "CrowdStrike Holdings, Inc.",
+   "announced": "2026-11-23",
+   "unaffected_date": "2026-11-20",
+   "leak": null,
+   "cash": 0,
+   "stock_ratio": 1.135,
+   "acquirer_ticker": "CRWD",
+   "election_or_collar": null,
+   "cvr": null,
+   "special_dividend": null,
+   "revisions": [],
+   "expected_close": "second half of CrowdStrike's fiscal year 2028 (about Aug 2027 to Jan 2028) (release 2026-11-23)",
+   "key_approvals_remaining": "Zscaler stockholder approval; required regulatory approvals.",
+   "go_shop_or_competing_bid": null,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1535527/000110465926130785/tm2630454d1_ex99-1.htm",
+    "https://www.sec.gov/Archives/edgar/data/1713683/000110465926130801/tm2630454d2_ex99-1.htm"
+   ],
+   "confidence": "high",
+   "notes": "All-stock; implied about $260.41 per share and a 34% premium on the 20 Nov closes. Announced before the open on Monday 2026-11-23 (ZS 425 accepted 11:22 UTC; call at 8:00 a.m. ET). Leak not checked. No completion filing through 2026-12-11."
+  },
+  {
+   "ticker": "TRMK",
+   "target": "Trustmark Corporation",
+   "acquirer": "Hancock Whitney Corporation",
+   "announced": "2026-11-12",
+   "unaffected_date": "2026-11-11",
+   "leak": null,
+   "cash": 0,
+   "stock_ratio": 0.7463,
+   "acquirer_ticker": "HWC",
+   "election_or_collar": null,
+   "cvr": null,
+   "special_dividend": null,
+   "revisions": [],
+   "expected_close": "late in the first quarter of 2027 (release 2026-11-12)",
+   "key_approvals_remaining": "Bank regulatory approvals; Hancock Whitney and Trustmark shareholder votes.",
+   "go_shop_or_competing_bid": null,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/36146/000119312526457072/d152581dex991.htm"
+   ],
+   "confidence": "high",
+   "notes": "All-stock bank merger, about $3.2B. Announced before the open on 2026-11-12 (TRMK 8-K accepted 13:15 UTC). No premium stated; leak not checked. No completion filing through 2026-12-11."
+  },
+  {
+   "ticker": "QGEN",
+   "target": "QIAGEN N.V.",
+   "acquirer": "Crown NL Bidco B.V. (controlled by EQT XI fund)",
+   "announced": "2026-10-21",
+   "unaffected_date": "2026-07-08",
+   "leak": {
+    "date": "2026-07-09",
+    "source": "Market reports of takeover interest published after the 8 July 2026 close; the EQT/QIAGEN 2026-10-21 press release uses the XETRA close of EUR 33.15 on 8 July 2026 as 'the last trading day prior to the publication of market reports regarding takeover interest'. News (Bloomberg) later reported binding bids and an EQT vs KKR contest."
+   },
+   "cash": null,
+   "stock_ratio": null,
+   "acquirer_ticker": null,
+   "election_or_collar": "Consideration is denominated in EUR: EUR 46.50 per share in cash (not USD). USD value of the NYSE line floats with EUR/USD.",
+   "cvr": null,
+   "special_dividend": null,
+   "revisions": [],
+   "expected_close": "mid 2027",
+   "key_approvals_remaining": "Offer not yet commenced as of 2026-12-11 (no Schedule TO-T filed; BaFin must approve the offer document); 50% + 1 share minimum acceptance; EGM resolutions during acceptance period (post-closing measures); merger control and foreign investment clearances",
+   "go_shop_or_competing_bid": "None in the agreement as read. News reported a pre-signing contest with KKR (corroboration only).",
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1015820/000110465926117921/tm2628053d1_ex99-2.htm",
+    "https://www.sec.gov/Archives/edgar/data/1015820/000110465926117921/tm2628053d1_ex99-1.htm",
+    "https://www.sec.gov/Archives/edgar/data/1015820/000095010326016060/dp255417_6k.htm",
+    "https://data.sec.gov/submissions/CIK0001015820.json"
+   ],
+   "confidence": "medium",
+   "notes": "Voluntary public takeover offer under German WpUG plus concurrent US offer. Price EUR 46.50 cash per share verified in the ad hoc announcement and press release; cash field left null because the schema field is USD and the price is in EUR (no USD figure is set by the parties). Unaffected EUR 33.15 (XETRA) on 2026-07-08 is from the press release; the leak date 2026-07-09 is inferred as the first day after that reference date. Latest EDGAR filings (to 2026-12-11) show no tender launch, completion or termination.",
+   "skip_reason": "The offer is EUR 46.50 a share, and the free data has no euro exchange rate to turn it into dollars."
+  },
+  {
+   "ticker": "PERI",
+   "target": "Perion Network Ltd.",
+   "acquirer": "Affle 3IL Ltd. (Affle group)",
+   "announced": "2026-11-01",
+   "unaffected_date": "2026-10-30",
+   "leak": null,
+   "cash": 11.7,
+   "stock_ratio": null,
+   "acquirer_ticker": null,
+   "election_or_collar": null,
+   "cvr": null,
+   "special_dividend": null,
+   "revisions": [],
+   "expected_close": "early 2027",
+   "key_approvals_remaining": "Shareholder vote at the general meeting on 2026-12-31 (record date 2026-11-30; majority of votes cast excluding Affle affiliates); HSR waiting period; Israeli Companies Law waiting periods (50 days after filing merger proposal, 30 days after shareholder approval); outside date 2027-04-30",
+   "go_shop_or_competing_bid": "40-day go-shop from signing, ending about 2026-12-11 (earlier of 40th day or shareholder approval); reduced US$10.5M break fee for a go-shop deal vs US$14.7M otherwise; no outcome found in filings to 2026-12-11.",
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1338940/000117891326004966/exhibit_99-1.htm",
+    "https://www.sec.gov/Archives/edgar/data/1338940/000117891326004939/zk2636299.htm",
+    "https://www.sec.gov/Archives/edgar/data/1338940/000117891326004939/exhibit_99-1.htm",
+    "https://www.sec.gov/Archives/edgar/data/1338940/000117891326005446/exhibit_99-1.htm"
+   ],
+   "confidence": "high",
+   "notes": "Israeli reverse triangular merger. US$11.70 cash per share, about US$420M; press release states a 34.5% premium to the 2026-10-30 close (last trading day before signing; agreement signed Sunday 2026-11-01, 6-K filed pre-open 2026-11-02). No pre-announcement leak found. Affle is listed in India, not the US. Small (about $420M) but above the ~$300M guide."
+  },
+  {
+   "ticker": "DDI",
+   "target": "DoubleDown Interactive Co., Ltd. (ADSs)",
+   "acquirer": "DoubleU Games Co., Ltd. (owns about 67% before the offer)",
+   "announced": "2026-11-09",
+   "unaffected_date": "2026-04-27",
+   "leak": {
+    "date": "2026-04-28",
+    "source": "DoubleU Games' non-binding US$11.25/ADS proposal was delivered 2026-04-27 (US time) and publicly disclosed 2026-04-28 via Korea Exchange disclosure and Schedule 13D/A (per SC 14D9). Treated as the first public report."
+   },
+   "cash": 16.25,
+   "stock_ratio": null,
+   "acquirer_ticker": null,
+   "election_or_collar": null,
+   "cvr": null,
+   "special_dividend": null,
+   "revisions": [],
+   "expected_close": "Tender offer expires 5:00 p.m. New York City time 2026-12-18 (extended from 2026-12-10); second-step Korean squeeze-out/share exchange 'as promptly as practicable'; agreement end date 2027-03-10",
+   "key_approvals_remaining": "Minimum condition: DUG owning at least 95% of common shares (reducible to no less than 90% with DDI consent); non-waivable majority-of-the-minority tender condition; as of 2026-12-10, 13,345,535 ADSs (about 81.7% of ADSs) tendered, giving about 94.0% including DUG's shares; then Korean Commercial Act second step",
+   "go_shop_or_competing_bid": null,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1799567/000119312526453838/d112557dex991.htm",
+    "https://www.sec.gov/Archives/edgar/data/1799567/000119312526493841/d204367dsctota.htm",
+    "https://www.sec.gov/Archives/edgar/data/1799567/000119312526455755/d153031dsc14d9.htm"
+   ],
+   "confidence": "high",
+   "notes": "Controlling-shareholder tender offer (going-private, Schedule 13E-3). US$16.25 cash per ADS (each ADS = 1/20 common share; US$325.00 per common share). Unaffiliated stake is roughly a third of the company, about US$0.26B at the offer price, so it exceeds the US$100M squeeze-out floor. Initial non-binding proposal was US$11.25/ADS (2026-04-27); the agreed price US$16.25 has not changed since signing. Exact time of the 2026-04-28 Korea Exchange disclosure not found; KRX business hours fall before the US open, so 2026-04-27 is used as unaffected."
+  },
+  {
+   "ticker": "RNW",
+   "target": "ReNew Energy Global plc",
+   "acquirer": "Consortium of CPP Investments and Sumant Sinha (founder/CEO)",
+   "announced": "2026-08-11",
+   "unaffected_date": "2026-05-28",
+   "leak": null,
+   "cash": 7.02,
+   "stock_ratio": null,
+   "acquirer_ticker": null,
+   "election_or_collar": "Eligible non-India-resident scheme shareholders may elect to roll over all (but not some) shares instead of cash; cutbacks if >200 holders, and US rollover capped at 9.0% of shares (pro rata); default is cash",
+   "cvr": null,
+   "special_dividend": null,
+   "revisions": [],
+   "expected_close": "Scheme expected to become effective in Q1 2027; long stop date is the later of 2027-03-31 and 95 days after publication of the scheme document",
+   "key_approvals_remaining": "Court Meeting and General Meeting on 2026-12-17 (London); UK High Court sanction; Indian competition approval; Belgian and French FDI approvals. Holders of about 51.1% of scheme-share voting power (JERA Nex, Platinum Cactus) gave irrevocable undertakings",
+   "go_shop_or_competing_bid": null,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1848763/000119312526343552/d104914dex992.htm",
+    "https://www.sec.gov/Archives/edgar/data/1848763/000119312526343552/d104914dex991.htm",
+    "https://www.sec.gov/Archives/edgar/data/1848763/000119312526468884/d166691d6k.htm"
+   ],
+   "confidence": "high",
+   "notes": "UK scheme of arrangement, going-private (Schedule 13E-3). Announcement states a 12.5% premium to the US$6.24 close on 2026-05-28, 'the last day of trading prior to the public announcement of the first offer' (non-binding US$6.75 proposal announced 2026-05-29); best-and-final non-binding US$7.02 proposal 2026-07-27, then the definitive agreement 2026-08-11. Those proposals are pre-agreement, so revisions is empty. An earlier consortium (with Masdar) abandoned its bid on 2025-12-15. The Form 25-NSE on 2026-08-21 relates to the expiring warrants, not the ordinary shares."
+  },
+  {
+   "ticker": "TECK",
+   "target": "Teck Resources Limited (Class B, NYSE: TECK)",
+   "acquirer": "Anglo American plc (to be renamed Anglo Teck plc)",
+   "announced": "2025-09-09",
+   "unaffected_date": "2025-09-08",
+   "leak": null,
+   "cash": 0,
+   "stock_ratio": 1.3301,
+   "acquirer_ticker": "AAL (London Stock Exchange; not US-listed)",
+   "election_or_collar": "Eligible Canadian holders may elect exchangeable shares instead of Anglo ordinary shares",
+   "cvr": null,
+   "special_dividend": null,
+   "revisions": [],
+   "expected_close": "within 12-18 months of the 2025-09-09 announcement; Q3 2026 release (2026-10-29) says it 'remains on track' and closes about 11 trading days after the last condition is satisfied",
+   "key_approvals_remaining": "Shareholder votes done 2025-12-09 (Teck A 99.7%, B 89.7%; Anglo approved). Remaining as of the last update: Investment Canada Act approval, competition/regulatory approvals in various jurisdictions, final BC Supreme Court approval (filings to 2026-12-11 do not say which have been received)",
+   "go_shop_or_competing_bid": null,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/886986/000095014225002410/eh250676348_ex9901.htm",
+    "https://www.sec.gov/Archives/edgar/data/886986/000095014225003147/eh250715128_ex9901.htm",
+    "https://www.sec.gov/Archives/edgar/data/886986/000095014226002897/eh260849343_ex9901.htm"
+   ],
+   "confidence": "medium",
+   "notes": "All-stock 'merger of equals' by plan of arrangement: each Teck Class A and Class B share receives 1.3301 Anglo American ordinary shares. Anglo American is to pay a US$4.5bn special dividend (about US$4.19 per Anglo share) to its own shareholders before completion; Teck holders do not receive it, but it lowers the value of the Anglo shares they get. Acquirer is not US-listed, so hedging uses London shares/ADR. No completion/termination filing through 2026-12-11. Announcement was pre-US-open on 2025-09-09; no pre-announcement leak was identified (not exhaustively checked).",
+   "skip_reason": "Anglo American's shares trade in London, not on a US exchange, so the free data has no price for the stock leg."
+  },
+  {
+   "ticker": "ZIM",
+   "target": "ZIM Integrated Shipping Services Ltd.",
+   "acquirer": "Hapag-Lloyd AG (with FIMI forming 'New ZIM' carve-out)",
+   "announced": "2026-02-16",
+   "unaffected_date": "2025-08-08",
+   "leak": {
+    "date": "2025-08-11",
+    "source": "Reports that CEO Eli Glickman sought a management buyout (stock up ~20% premarket Monday 2025-08-11, per Investing.com/Globes); ZIM's own release cites the 'unaffected price of $15.50 on August 8, 2025, before market speculation'. Hapag-Lloyd's bid first reported by Globes on 2025-12-04."
+   },
+   "cash": 35.0,
+   "stock_ratio": null,
+   "acquirer_ticker": null,
+   "election_or_collar": null,
+   "cvr": null,
+   "special_dividend": null,
+   "revisions": [],
+   "expected_close": "first quarter of 2027 (per ZIM release 2026-11-18; originally 'late 2026')",
+   "key_approvals_remaining": "Shareholders approved 2026-04-30. State of Israel approval under the Special State Share still needed (original application terminated; Hapag-Lloyd to submit a new one); other regulatory approvals",
+   "go_shop_or_competing_bid": "Pre-signing competing management-buyout bids from CEO Glickman and Rami Ungar were rejected by the board (news).",
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1654126/000117891326000483/exhibit_99-2.htm",
+    "https://www.sec.gov/Archives/edgar/data/1654126/000117891326005268/exhibit_99-1.htm",
+    "https://www.sec.gov/Archives/edgar/data/1654126/000117891326005422/exhibit_99-1.htm"
+   ],
+   "confidence": "medium",
+   "notes": "US$35.00 cash per share (equity value ~US$4.2bn); premiums stated vs the 2026-02-13 close and vs the unaffected US$15.50 on 2025-08-08. Hapag-Lloyd is listed in Germany, not the US. A regular dividend of US$2.01/share was paid 2026-12-08 (record 2026-11-30), already ex before 2026-12-11; special dividends are restricted by the merger agreement. Leak date 2025-08-11 is inferred from the Monday-after-reference-date premarket jump report; medium confidence due to the Israeli state approval restart."
+  },
+  {
+   "ticker": "IHS",
+   "target": "IHS Holding Limited",
+   "acquirer": "MTN Group Limited",
+   "announced": "2026-02-17",
+   "unaffected_date": "2026-02-04",
+   "leak": {
+    "date": "2026-02-04",
+    "source": "Per the IHS/MTN press release: 'On February 4, 2026, public reports indicated that negotiations with MTN were ongoing'; the release uses the US$8.23 close on 2026-02-04 as unaffected."
+   },
+   "cash": 8.5,
+   "stock_ratio": null,
+   "acquirer_ticker": null,
+   "election_or_collar": null,
+   "cvr": null,
+   "special_dividend": null,
+   "revisions": [],
+   "expected_close": "'expected to close in 2026' (announcement); end date extended on 2026-11-14 from 2026-11-17 to 2026-12-17",
+   "key_approvals_remaining": "Shareholders approved at EGM 2026-08-04; remaining regulatory/closing conditions not itemised in the latest 6-K (2026-11-16)",
+   "go_shop_or_competing_bid": null,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1876183/000110465926015975/tm266278d1_ex99-1.htm",
+    "https://www.sec.gov/Archives/edgar/data/1876183/000110465926127552/tm2629304d2_6k.htm",
+    "https://data.sec.gov/submissions/CIK0001876183.json"
+   ],
+   "confidence": "medium",
+   "notes": "All-cash US$8.50 per share (EV ~US$6.2bn); MTN is an existing large shareholder (Schedule 13E-3 filed). MTN is listed in Johannesburg, not the US. No completion or termination filing through 2026-12-11, but the end date is 2026-12-17, so closing (or a further extension) is imminent. Leak timing relative to the 2026-02-04 session not established; company uses the 2026-02-04 close."
+  }
+ ],
+ "recently_resolved": [
+  {
+   "ticker": "BHF",
+   "target": "Brighthouse Financial, Inc.",
+   "acquirer": "Aquarian Holdings (Aquarian Holdings VI L.P.)",
+   "announced": "2025-11-06",
+   "unaffected_date": null,
+   "leak": null,
+   "resolved_date": "2026-12-07",
+   "outcome": "terminated",
+   "terms": {
+    "cash": 70.0,
+    "stock_ratio": null,
+    "acquirer_ticker": null
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1685040/000162828026077530/bhf-20261207.htm",
+    "https://www.sec.gov/Archives/edgar/data/1685040/000168504025000065/ex992jointnewsreleaseofbri.htm"
+   ],
+   "notes": "Seed deal. Brighthouse sent a termination notice on 2026-12-07 (8-K Item 1.02) under Section 8.1(b)(ii). The merger had not closed by the outside date of 2026-12-06 (auto-extended from 2026-09-06) because Delaware, New York and Massachusetts insurance approvals had not been obtained. The 8-K does not mention a termination fee. The $70.00 cash term appears in the 2025-11-06 8-K and joint release. unaffected_date and leak were not researched for this entry (null means unknown, not 'no leak')."
+  },
+  {
+   "ticker": "OGN",
+   "target": "Organon & Co.",
+   "acquirer": "Sun Pharmaceutical Industries Ltd.",
+   "announced": "2026-04-27",
+   "unaffected_date": "2026-01-16",
+   "leak": {
+    "date": "2026-01-19",
+    "source": "Economic Times report that Sun Pharma was weighing a ~$10bn Organon acquisition (Sun called it speculative). 2026-01-19 was the MLK Day market holiday, so OGN first reacted on 2026-01-20. Date comes from secondary coverage."
+   },
+   "resolved_date": "2026-12-11",
+   "outcome": "closed",
+   "terms": {
+    "cash": 14.0,
+    "stock_ratio": null,
+    "acquirer_ticker": null
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1821825/000119312526178718/d38652dex991.htm",
+    "https://www.sec.gov/Archives/edgar/data/1821825/000119312526493929/d269449d8k.htm",
+    "https://www.sec.gov/Archives/edgar/data/1821825/000087666126001001/xslF25X02/primary_doc.xml"
+   ],
+   "notes": "Seed deal. Closing 8-K (Items 2.01/3.01) and Form 25-NSE filed 2026-12-11; '$14.00' and 'Sun Pharmaceutical' appear in the closing 8-K and EX-99.1. OGN was no longer pending at the 11 Dec close. ANNOUNCEMENT: Announced before the open on Monday 2026-04-27: release datelined Jersey City 2026-04-26 / Mumbai 2026-04-27, 8-K accepted 06:06 ET. The release names no unaffected date or premium. unaffected_date is the last close before the January 2026 media report (OGN closed $8.76 on Fri 2026-01-16, per news). A further pre-announcement run-up (OGN +31% in the 2026-04-24 session, per news) suggests a second leak, not identified. Leak and unaffected dates are medium confidence."
+  },
+  {
+   "ticker": "ITGR",
+   "target": "Integer Holdings Corporation",
+   "acquirer": "KKR (affiliated funds)",
+   "announced": "2026-08-03",
+   "unaffected_date": "2026-08-03",
+   "leak": null,
+   "resolved_date": "2026-11-17",
+   "outcome": "closed",
+   "terms": {
+    "cash": 127.0,
+    "stock_ratio": null,
+    "acquirer_ticker": null
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1114483/000095010326011709/dp251126_defa14a.htm",
+    "https://www.sec.gov/Archives/edgar/data/1114483/000095010326017597/dp256691_8k.htm"
+   ],
+   "notes": "Seed deal. Closing 8-K (Item 2.01) and Form 25-NSE filed 2026-11-17; '$127.00' appears in the closing 8-K. Form 15 filed 2026-11-27. ANNOUNCEMENT: Announced after the close on 2026-08-03 (8-K Item 7.01 accepted 16:44 ET; Q2 earnings were released pre-open the same day). The release names no unaffected date or premium. unaffected_date is the last trading day before the announcement. Leak not checked beyond the filings."
+  },
+  {
+   "ticker": "PCRX",
+   "target": "Pacira BioSciences, Inc.",
+   "acquirer": "Viatris Inc. (cash tender offer then merger)",
+   "announced": "2026-10-08",
+   "unaffected_date": "2026-10-07",
+   "leak": null,
+   "resolved_date": "2026-11-17",
+   "outcome": "closed",
+   "terms": {
+    "cash": 36.5,
+    "stock_ratio": null,
+    "acquirer_ticker": "VTRS"
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1396814/000110465926114571/tm2627240d2_ex99-1.htm",
+    "https://www.sec.gov/Archives/edgar/data/1396814/000114036126044354/ef20085678_8k.htm",
+    "https://www.sec.gov/Archives/edgar/data/1396814/000114036126044347/ny20085362x2_sctota.htm"
+   ],
+   "notes": "Seed deal. Tender offer completed, followed by the merger. Final SC TO-T/A, Form 25 and closing 8-K (Item 2.01) all on 2026-11-17; '$36.50' appears in the closing 8-K. ANNOUNCEMENT: Announced before the open on 2026-10-08 (SC TO-C accepted 08:45 ET, 8-K 09:24 ET). The release names no premium or unaffected date. unaffected_date is the last trading day before the announcement. The SC 14D9 uses the word 'undisturbed' (not read), so check it for a different reference date."
+  },
+  {
+   "ticker": "DV",
+   "target": "DoubleVerify Holdings, Inc.",
+   "acquirer": "Nielsen",
+   "announced": "2026-08-06",
+   "unaffected_date": "2026-08-06",
+   "leak": null,
+   "resolved_date": "2026-11-30",
+   "outcome": "closed",
+   "terms": {
+    "cash": 13.6,
+    "stock_ratio": null,
+    "acquirer_ticker": null
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1819928/000110465926092121/tm2621904d1_ex99-1.htm",
+    "https://www.sec.gov/Archives/edgar/data/1819928/000110465926132642/tm2630612d1_8k.htm"
+   ],
+   "notes": "Seed deal. Closing 8-K (Item 2.01) and Form 25-NSE filed 2026-11-30; '$13.60' appears in the 8-K. ANNOUNCEMENT: Announced after the close on 2026-08-06 (8-K Item 8.01 accepted 17:11 ET, alongside Q2 results). The release names no unaffected date; the employee FAQ cites a 30% premium to the 60-day average price. unaffected_date is the last trading day before the announcement. Leak not checked."
+  },
+  {
+   "ticker": "HZO",
+   "target": "MarineMax, Inc.",
+   "acquirer": "Safe Harbor Marinas",
+   "announced": "2026-08-10",
+   "unaffected_date": "2026-01-30",
+   "leak": null,
+   "resolved_date": "2026-12-01",
+   "outcome": "closed",
+   "terms": {
+    "cash": 53.0,
+    "stock_ratio": null,
+    "acquirer_ticker": null
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1057060/000119312526341302/d135056dex991.htm",
+    "https://www.sec.gov/Archives/edgar/data/1057060/000119312526483675/d194454d8k.htm"
+   ],
+   "notes": "Seed deal. Form 25-NSE filed the morning of 2026-12-01 and closing 8-K (Item 2.01) that evening; '$53.00' appears in the 8-K. ANNOUNCEMENT: Announced before the open on 2026-08-10 (8-K accepted 08:00 ET). The release names 2026-01-30 ($27.03 close) as 'the last trading day prior to public disclosure of an unsolicited non-binding proposal'. That disclosure was by the parties, not a press leak, so leak is null."
+  },
+  {
+   "ticker": "IMXI",
+   "target": "International Money Express, Inc.",
+   "acquirer": "The Western Union Company",
+   "announced": "2025-08-11",
+   "unaffected_date": null,
+   "leak": null,
+   "resolved_date": "2026-11-10",
+   "outcome": "terminated (by acquirer; disputed by target)",
+   "terms": {
+    "cash": 16.0,
+    "stock_ratio": null,
+    "acquirer_ticker": "WU"
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1683695/000114036126043232/ef20085433_8k.htm",
+    "https://www.sec.gov/Archives/edgar/data/1683695/000114036125029957/ef20053638_ex99-1.htm"
+   ],
+   "notes": "Western Union sent a notice on 2026-11-10 purporting to terminate the 2025-08-10 merger agreement under its outside-date right (outside date 2026-11-10). It did so just after California DFPI notified its approval that evening. IMXI disputes the termination, says WU breached its reasonable-best-efforts obligations, and reserves all remedies, including specific performance (8-K Item 1.02, 2026-11-12). No later 8-K on litigation was found through 2026-12-11. Treat as terminated unless litigation revives it. Terms were $16.00 cash (2025-08-11 8-K and release). unaffected_date and leak were not researched for this entry (null means unknown, not 'no leak')."
+  },
+  {
+   "ticker": "ATKR",
+   "target": "Atkore Inc.",
+   "acquirer": "Prysmian S.p.A.",
+   "announced": "2026-08-03",
+   "unaffected_date": "2026-07-31",
+   "leak": null,
+   "resolved_date": "2026-10-19",
+   "outcome": "closed",
+   "terms": {
+    "cash": 95.0,
+    "stock_ratio": null,
+    "acquirer_ticker": null
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1666138/000166613826000016/atkr_991xpressrelease.htm",
+    "https://www.sec.gov/Archives/edgar/data/1666138/000166613826000041/atkr-20261019.htm"
+   ],
+   "notes": "Closing 8-K (Item 2.01) and Form 25-NSE filed 2026-10-19; '$95.00' and 'Prysmian' appear in the 8-K. ANNOUNCEMENT: Announced before the open on 2026-08-03 (8-K Item 1.01 accepted 06:04 ET). The release does not use the word 'unaffected'. It cites a ~30% premium to the $72.96 close on 2026-07-31 and a ~57% premium to $60.69 on 2025-09-29, the last trading day before Atkore announced its strategic review. unaffected_date uses the 2026-07-31 deal reference; use 2025-09-29 if the strategic-review run-up should be excluded. Acquirer Prysmian (BIT: PRY) is not US-listed."
+  },
+  {
+   "ticker": "LXFR",
+   "target": "Luxfer Holdings PLC",
+   "acquirer": "(scheme of arrangement acquirer; see 8-K)",
+   "announced": "2026-07-27",
+   "unaffected_date": "2026-07-24",
+   "leak": null,
+   "resolved_date": "2026-11-19",
+   "outcome": "closed",
+   "terms": {
+    "cash": 17.37,
+    "stock_ratio": null,
+    "acquirer_ticker": null
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1096056/000207709626000223/ea029929601ex99-1.htm",
+    "https://www.sec.gov/Archives/edgar/data/1096056/000207709626000316/ea0312801-8k_luxfer.htm"
+   ],
+   "notes": "Closing 8-K (Item 2.01) and Form 25-NSE filed 2026-11-19; '$17.37' appears in the 8-K and EX-99.1. I did not check the acquirer's name in a primary source. ANNOUNCEMENT: Announced before the open on 2026-07-27 (8-K accepted 08:31 ET). Acquirer: affiliates of Wynnchurch Capital, L.P. (private). The release names no 'unaffected' date. It cites a ~30.7% premium to the $13.29 close on 2026-04-28, the last trading day before Luxfer's Q1 release that announced its strategic review. unaffected_date is the last trading day before the deal announcement."
+  },
+  {
+   "ticker": "UTZ",
+   "target": "Utz Brands, Inc.",
+   "acquirer": "Intersnack Group",
+   "announced": "2026-07-22",
+   "unaffected_date": "2026-07-20",
+   "leak": null,
+   "resolved_date": "2026-11-20",
+   "outcome": "closed",
+   "terms": {
+    "cash": 14.25,
+    "stock_ratio": null,
+    "acquirer_ticker": null
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1739566/000119312526470261/d165801dex991.htm",
+    "https://www.sec.gov/Archives/edgar/data/1739566/000119312526470261/d165801d8k.htm"
+   ],
+   "notes": "Form 25-NSE filed 2026-11-20 and closing 8-K (Item 2.01) the same evening; '$14.25' and 'Intersnack' appear in the 8-K. ANNOUNCEMENT: Announced before the open on 2026-07-22 (8-K accepted 08:32 ET; agreement dated 2026-07-20). The closing release (2026-11-20) cites a ~91% premium to 'the unaffected closing price on July 20, 2026'. That implies a market-moving event on 2026-07-21, which I did not identify, so leak is null."
+  },
+  {
+   "ticker": "NWE",
+   "target": "NorthWestern Energy Group, Inc.",
+   "acquirer": "Black Hills Corporation",
+   "announced": "2025-08-19",
+   "unaffected_date": "2025-08-18",
+   "leak": null,
+   "resolved_date": "2026-11-13",
+   "outcome": "closed",
+   "terms": {
+    "cash": 0,
+    "stock_ratio": 0.98,
+    "acquirer_ticker": "BKH"
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1993004/000110465925080317/tm2523729d16_425.htm",
+    "https://www.sec.gov/Archives/edgar/data/1993004/000199300426000072/nwe-20261113.htm"
+   ],
+   "notes": "All-stock deal. Closing 8-K (Item 2.01) has a 2026-11-13 report date and was filed 2026-11-16; Form 25-NSE filed 2026-11-13. '0.98' and 'Black Hills' appear in the 8-K. ANNOUNCEMENT: Announced before the open on 2025-08-19 (8-K Item 7.01 accepted 07:04 ET; Item 1.01 8-K followed at 16:05 ET). All-stock 0.98 BKH. The materials give no premium or unaffected date. unaffected_date is the last trading day before the announcement. Leak not checked."
+  },
+  {
+   "ticker": "BOW",
+   "target": "Bowhead Specialty Holdings Inc.",
+   "acquirer": "(acquirer per merger agreement; see 8-K)",
+   "announced": "2026-08-03",
+   "unaffected_date": "2026-07-31",
+   "leak": null,
+   "resolved_date": "2026-11-30",
+   "outcome": "closed",
+   "terms": {
+    "cash": 34.0,
+    "stock_ratio": null,
+    "acquirer_ticker": null
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/2002473/000162828026051540/bowheadpressrelease-fina.htm",
+    "https://www.sec.gov/Archives/edgar/data/2002473/000162828026076185/bow-20261130.htm"
+   ],
+   "notes": "Form 25-NSE and closing 8-K (Item 2.01) filed 2026-11-30; '$34.00' appears in the 8-K. ANNOUNCEMENT: Announced before the open on 2026-08-03 (8-K accepted 08:03 ET, with Q2 results). Acquirer: American Family Mutual Insurance Company, S.I. (not listed). The release cites an 11% premium to the 2026-07-31 close; the word 'unaffected' is not used. unaffected_date is that reference date, the last trading day before the announcement."
+  },
+  {
+   "ticker": "DSGR",
+   "target": "Distribution Solutions Group, Inc.",
+   "acquirer": "(controlling-holder buyout; see 8-K)",
+   "announced": "2026-07-16",
+   "unaffected_date": "2026-03-13",
+   "leak": null,
+   "resolved_date": "2026-12-01",
+   "outcome": "closed",
+   "terms": {
+    "cash": 35.0,
+    "stock_ratio": null,
+    "acquirer_ticker": null
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/703604/000119312526306263/d131211dex991.htm",
+    "https://www.sec.gov/Archives/edgar/data/703604/000119312526483088/d121289d8k.htm"
+   ],
+   "notes": "Form 25-NSE and closing 8-K (Item 2.01) filed 2026-12-01; '$35.00' appears in the 8-K and EX-99.1. ANNOUNCEMENT: Announced after the close on 2026-07-16 (8-K accepted 17:27 ET). Acquirer: entities controlled by LKCM Headwater Investments (affiliate going-private). The release names 2026-03-13 ($19.31) as the last trading day before public disclosure of the initial non-binding $29.50 proposal (submitted 2026-03-14). The parties disclosed the proposal themselves, so leak is null."
+  },
+  {
+   "ticker": "PSNL",
+   "target": "Personalis, Inc.",
+   "acquirer": "Tempus AI, Inc.",
+   "announced": "2026-07-20",
+   "unaffected_date": null,
+   "leak": null,
+   "resolved_date": "2026-12-01",
+   "outcome": "closed",
+   "terms": {
+    "cash": 6.2692,
+    "stock_ratio": 0.15017,
+    "acquirer_ticker": "TEM"
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1527753/000119312526308500/d68794d425.htm",
+    "https://www.sec.gov/Archives/edgar/data/1527753/000119312526483844/d168910d8k.htm"
+   ],
+   "notes": "Closed 2026-12-01 per the 8-K. Tempus elected to pay cash for 36,923,077 shares at $16.25 (about $600M; cash fraction about 0.3858); the remaining shares converted at an exchange ratio of 0.2445 TEM Class A. The cash and stock_ratio fields show the per-share legs, not a blended amount. ANNOUNCEMENT: Announced before the open on 2026-07-20 (425 and 8-K accepted 09:18-09:19 ET). The release cites a 6% premium to 'Friday's closing price' (2026-07-17) and a 28% premium to the 'unaffected 30-day VWAP', but names no unaffected date, so unaffected_date is null. The gap suggests a pre-announcement run-up, but no leak was identified. The last trading day before the announcement was 2026-07-17. Headline terms were $16.25 via a floating ratio (max 0.3356 TEM), with a Tempus cash option capped at 50%. Final terms per the closing 8-K are unchanged in this entry.",
+   "model_note": "Holders received $16.25 cash or 0.2445 TEM shares, with cash paid for about 38.6% of shares; priced at the blend."
+  },
+  {
+   "ticker": "VAL",
+   "target": "Valaris Limited",
+   "acquirer": "Transocean Ltd.",
+   "announced": "2026-02-09",
+   "unaffected_date": "2026-02-06",
+   "leak": null,
+   "resolved_date": "2026-12-01",
+   "outcome": "closed",
+   "terms": {
+    "cash": 0,
+    "stock_ratio": 15.235,
+    "acquirer_ticker": "RIG"
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/314808/000114036126004310/ef20065172_ex99-1.htm",
+    "https://www.sec.gov/Archives/edgar/data/314808/000114036126046401/ef20086777_8k.htm"
+   ],
+   "notes": "All-stock deal. Form 25-NSE filed the morning of 2026-12-01 and closing 8-K that evening; '15.235' appears in the 8-K. ANNOUNCEMENT: Announced before the open on 2026-02-09 (8-K Item 8.01 with the joint release, containing the 15.235 ratio, accepted 09:00 ET; Item 1.01 8-K filed 2026-02-10). The proxy uses the word 'undisturbed' (not read). unaffected_date is the last trading day before the announcement. Leak not checked."
+  },
+  {
+   "ticker": "TECH",
+   "target": "Bio-Techne Corporation",
+   "acquirer": "Merck KGaA, Darmstadt, Germany",
+   "announced": "2026-06-25",
+   "unaffected_date": "2026-06-24",
+   "leak": null,
+   "resolved_date": "2026-12-02",
+   "outcome": "closed",
+   "terms": {
+    "cash": 73.0,
+    "stock_ratio": null,
+    "acquirer_ticker": null
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/842023/000199937126013429/ex99-1.htm",
+    "https://www.sec.gov/Archives/edgar/data/842023/000114036126046493/ef20086889_8k.htm"
+   ],
+   "notes": "Closing 8-K (Item 2.01) and Form 25-NSE filed 2026-12-02; '$73.00' appears in the 8-K. ANNOUNCEMENT: Announced before the open on 2026-06-25 (joint release 8-K Item 7.01 accepted 08:21 ET; Item 1.01 8-K after the close). The release cites a 36% premium to the one-month VWAP and names no unaffected date. The proxy uses the word 'undisturbed' (not read). unaffected_date is the last trading day before the announcement. Leak not checked. Acquirer Merck KGaA is not US-listed."
+  },
+  {
+   "ticker": "AES",
+   "target": "The AES Corporation",
+   "acquirer": "Consortium led by Global Infrastructure Partners and EQT Infrastructure",
+   "announced": "2026-03-02",
+   "unaffected_date": "2025-07-08",
+   "leak": {
+    "date": null,
+    "source": "Per the AES release, 2025-07-08 was 'the last full day of trading prior to the first media report of a potential acquisition'. The report itself (outlet and exact date/time) was not identified."
+   },
+   "resolved_date": "2026-12-02",
+   "outcome": "closed",
+   "terms": {
+    "cash": 15.0,
+    "stock_ratio": null,
+    "acquirer_ticker": null
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/874761/000119312526084157/d100078dex991.htm",
+    "https://www.sec.gov/Archives/edgar/data/874761/000114036126046489/ef20086798_8k.htm"
+   ],
+   "notes": "Form 25-NSE and closing 8-K (Item 2.01) filed 2026-12-02; '$15.00' appears in the 8-K and EX-99.1. ANNOUNCEMENT: Announced before the open on 2026-03-02 (8-K accepted 07:07 ET). Acquirer: consortium of GIP, EQT Infrastructure VI, CalPERS and QIA (Horizon Parent). The release cites a 40.3% premium to the 30-day VWAP prior to 2025-07-08. Leak date null because the first report's date is not stated."
+  },
+  {
+   "ticker": "ACA",
+   "target": "Arcosa, Inc.",
+   "acquirer": "CRH plc",
+   "announced": "2026-06-22",
+   "unaffected_date": "2026-06-18",
+   "leak": null,
+   "resolved_date": "2026-10-23",
+   "outcome": "closed",
+   "terms": {
+    "cash": 150.0,
+    "stock_ratio": null,
+    "acquirer_ticker": "CRH"
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1739445/000173944526000112/exh991-crhtoacquirearcos.htm",
+    "https://www.sec.gov/Archives/edgar/data/1739445/000114036126040596/ef20084131_8k.htm"
+   ],
+   "notes": "Closing 8-K (Item 2.01) and Form 25-NSE filed 2026-10-23; '$150.00' and 'CRH' appear in the 8-K. ANNOUNCEMENT: Announced before the open on 2026-06-22 (8-K accepted 07:21 ET). The release cites a 25% premium to the 60-day VWAP as of 2026-06-18. 2026-06-19 was the Juneteenth market holiday, so 2026-06-18 was the last trading day before the announcement. The proxy uses 'unaffected/undisturbed' language (not read), so check it for an earlier leak date."
+  },
+  {
+   "ticker": "RAMP",
+   "target": "LiveRamp Holdings, Inc.",
+   "acquirer": "Publicis Groupe S.A.",
+   "announced": "2026-05-17",
+   "unaffected_date": "2026-05-15",
+   "leak": null,
+   "resolved_date": "2026-11-02",
+   "outcome": "closed",
+   "terms": {
+    "cash": 38.5,
+    "stock_ratio": null,
+    "acquirer_ticker": null
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/733269/000110465926062908/tm2614904d1_ex99-1.htm",
+    "https://www.sec.gov/Archives/edgar/data/733269/000110465926121353/tm2628592d27_8k.htm"
+   ],
+   "notes": "Form 25-NSE and closing 8-K (Item 2.01) filed 2026-11-02; '$38.50' and 'Publicis' appear in the 8-K. ANNOUNCEMENT: Release datelined Sunday 2026-05-17; 8-K accepted 06:04 ET Monday 2026-05-18, so first trading after the announcement was 2026-05-18. The release cites a 30% premium to the 2026-05-15 close, 'the last full trading day prior to the transaction announcement'. Acquirer Publicis Groupe (Euronext Paris) is not US-listed."
+  },
+  {
+   "ticker": "WBD",
+   "target": "Warner Bros. Discovery, Inc.",
+   "acquirer": "Paramount Skydance Corporation (renamed Skydance Corporation)",
+   "announced": "2026-02-27",
+   "unaffected_date": "2025-09-10",
+   "leak": {
+    "date": "2025-09-11",
+    "source": "Wall Street Journal report that Paramount Skydance was preparing a bid for WBD; WBD rose ~29% that session (news: Axios, Euronews, Finviz). 'September 10, 2025' appears in WBD's and Paramount's later SEC filings (not read in full)."
+   },
+   "resolved_date": "2026-10-06",
+   "outcome": "closed",
+   "terms": {
+    "cash": 31.01666668,
+    "stock_ratio": null,
+    "acquirer_ticker": "PSKY"
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1437107/000143710726000018/exhibit991.htm",
+    "https://www.sec.gov/Archives/edgar/data/1437107/000119312526415055/d200872d8k.htm"
+   ],
+   "notes": "Closed 2026-10-06. Cash of $31.01666668 per share, being $31.00 plus ticking consideration of $0.00277778 per day after 2026-09-30 (closing 8-K Item 2.01). ANNOUNCEMENT: Paramount Skydance agreement: release dated 2026-02-27, and the 8-K (Items 1.01/1.02) was accepted 17:06 ET that day, so treat it as after the close (release time not confirmed). It replaced the 2025-12-05 Netflix agreement, terminated 2026-02-27. Terms per release: $31.00 cash plus a $0.25/quarter ticking fee (measured daily) after 2026-09-30; final paid $31.01666668. Filled acquirer_ticker PSKY (Paramount Skydance Corporation, Nasdaq), which was null before; cash unchanged."
+  }
+ ],
+ "notes": "COUNTS: 63 pending, 20 recently_resolved (closed or terminated after 2026-10-01). METHOD: Candidates came from EDGAR full-text search (8-K Item 1.01, 425, DEFM14A/PREM14A, SC TO-T/SC TO-C, SC 13E3, SC14D9C, 6-K) and EDGAR submissions, queried with the generic user agent 'merger-option-research', plus web news for leaks and corroboration. Terms come from each deal's press release, merger agreement or tender/proxy filing (first URL in sources). Status was checked against each target's EDGAR filing list through 2026-12-11 (8-K 2.01/1.02/5.07, Form 25, Form 15, tender amendments). Final check: every non-null cash amount and exchange ratio (for election deals, the election terms) was found by exact-phrase full-text search in the target's own EDGAR filings; the 1-for-1 ratios for NSC and CRBG were not phrase-checked. Caveat: sec.gov document pages were read with a web-fetch tool whose own user-agent string could not be set to 'merger-option-research'; no personal data was sent. CONVENTIONS: cash is USD per target share (per ADS for DDI), and stock_ratio is acquirer shares per target share. For election deals with proration that fixes the mix (PEN, GSAT) the stored values are the blended per-share consideration; for CART and RXO they are the standard mixed option. Details are in election_or_collar. cash or stock_ratio is null where the term floats or is not stated per share: IRDM (collar), MFIC (NAV-based ratio), D ($360M aggregate cash not stated per share), QGEN (price is EUR 46.50, not USD). revisions lists only changes to agreed terms; non-binding pre-signing proposals are in notes. SEED CORRECTIONS: SYNA is now $123.00 cash (amended 2026-10-01; was 1.35 ON). SGRY was raised from $23.50 to $25.00 plus a ticking fee (2026-11-08). BHF was terminated 2026-12-07 (insurance approvals not obtained by the outside date). OGN (2026-12-11), ITGR, PCRX, DV and HZO closed; see recently_resolved. PEN is an election ($374.00 cash or 3.8721 BSX) prorated to a blended $273.99 + 1.0354 BSX. IMXI (not in seed) was terminated by Western Union on 2026-11-10 and IMXI disputes this. LOWER CONFIDENCE (medium): MG, ULBI (announcement timing); MFIC (NAV formula); CSR, TCBK, WTRG, SMTI, AXTA, HUN, CRBG (mergers of equals or stock deals with fewer verified details); D (per-share cash not stated); GDOT (stock leg is a new unlisted holding company); GSAT (blend is my arithmetic); NUS; QGEN (EUR price, offer not launched); TECK (all-stock into an LSE-listed acquirer, approvals status not itemised); ZIM (Israeli state approval restarted; leak date inferred); IHS (end date 2026-12-17, so closing or extension is imminent). Small (near or below ~$300M market cap): LFCR, NUS, SMTI, ULBI; DDI's minority float is about $0.26B. Foreign acquirers not US-listed: PTC, SLN, MOD, ASH, QGEN, PERI, DDI, ZIM, IHS, TECK (AAL in London), AXTA (AKZA in Amsterdam). SKIPPED: DAN (Reverse Morris Trust with Eaton unit, ratio not fixed); GPRO (small; $1.14 cash plus an unlisted survivor share); GTE (NYSE American, small); HHS, VNDA, EVGO, TSQ, LUCK, AYTU (tiny, non-binding or not a target sale); ALTG, CRTO, WAFD, VCTR, AMRX (the company was a buyer, redomiciling or not a target); EQH (counterparty in the CRBG combination, not a target); GNK (hostile and unsolicited, no agreement). NOT VERIFIED (possible gaps): Found but not verified for lack of time: foreign or other candidates CPAC, GFR, ACB/OGI, OTLY, BSBR; possible bank or industrial deals ABCB, TCBX, RNST, UMBF, CBNK, SHLS/ARRY, RGR. Deals that may have closed or terminated after 2026-10-01 but are not in recently_resolved because they were not verified: QRVO, KVUE, ROKU, BLFS, ACVA, SUPN, WFRD, CBZ, LXP, ARI, BZH, WEAV, CCO, SLP, DDS, NATH, BWMN, SSTI, CECO, NG. Options listing was not checked (per instructions).",
+ "board_notes": "Fields added for the board: skip_reason (the deal is listed but not priced, with the reason), collar (a fixed-value stock leg between two acquirer prices), model_note (shown as a caution), and cleaned acquirer tickers for CRBG and INSM. Everything else is as researched."
+}

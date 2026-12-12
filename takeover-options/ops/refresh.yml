@@ -1,0 +1,33 @@
+# Rebuilds the takeover-options board every weekday evening and commits it.
+# Off by default: copy this file to .github/workflows/ at the repository root to turn it on.
+name: Refresh takeover-options board
+on:
+  schedule:
+    - cron: "17 23 * * 1-5"      # 23:17 UTC, after DoltHub's end-of-day load
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  board:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Test
+        working-directory: takeover-options
+        run: python3 -m unittest discover -s tests
+      - name: Build the board
+        working-directory: takeover-options
+        run: python3 -m threestate board
+      - name: Copy to the docs site
+        run: cp takeover-options/web/board.json docs/takeover-options/board.json
+      - name: Commit
+        run: |
+          git config user.name "takeover-options refresh"
+          git config user.email "actions@users.noreply.github.com"
+          git add takeover-options/web/board.json docs/takeover-options/board.json
+          git diff --cached --quiet || git commit -m "Refresh the takeover-options board"
+          git push
