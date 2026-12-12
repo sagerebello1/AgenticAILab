@@ -54,6 +54,14 @@ td{padding:7px 6px;border-bottom:1px solid var(--rule);text-align:right;white-sp
 .nm{display:block;font-size:12.5px;color:var(--soft);max-width:19ch;overflow:hidden;text-overflow:ellipsis}
 .tag{display:inline-block;font-size:11px;color:var(--soft);border:1px solid var(--rule);border-radius:3px;padding:0 4px;margin-left:5px;vertical-align:1px;font-weight:500}
 th.sorted{color:var(--ink)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:1px;flex:none}
+.t-high{background:var(--good)}.t-mid{background:var(--pending)}.t-low{background:var(--broken)}
+.tiers{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 6px}
+.tiers button{font:inherit;font-size:12.5px;color:var(--soft);background:none;border:1px solid var(--rule);border-radius:999px;padding:2px 10px;cursor:pointer}
+.tiers button:hover{background:var(--panel)}
+.tiers button.on{color:var(--ink);border-color:var(--ink);background:var(--hi)}
+.tierline{font-size:13.5px;color:var(--soft);margin-top:8px;max-width:70ch}
+.tierline b{color:var(--ink);font-weight:600}
 .dealhead{border-top:2px solid var(--ink);padding-top:10px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start}
 .terms{color:var(--soft);font-size:14px;margin-top:6px;max-width:70ch}
 .figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:16px 0 4px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
@@ -138,6 +146,7 @@ details summary{cursor:pointer;color:var(--soft);font-size:13px;margin:8px 0}
       <h3 id="boardtitle">Pending deals</h3>
       <input id="filter" type="text" placeholder="Filter by name or ticker" aria-label="Filter deals">
     </div>
+    <div class="tiers" id="tiers" role="group" aria-label="Show deals by how well the model can read them"></div>
     <div class="scroll"><table id="boardtable">
       <thead><tr>
         <th data-k="ticker">Deal</th>
@@ -149,6 +158,7 @@ details summary{cursor:pointer;color:var(--soft);font-size:13px;margin:8px 0}
       </tr></thead>
       <tbody></tbody>
     </table></div>
+    <p class="note" style="margin-top:8px"><i class="dot t-high"></i>Best to analyze: at least half the offer is cash, its option quotes agree with the fit, nothing undermines the reading and the terms were researched with high confidence. <i class="dot t-mid"></i>Usable with care: nothing undermines the reading, but it leans on the trained priors for want of option quotes, is mostly paid in shares, or rests on terms researched with medium confidence. <i class="dot t-low"></i>Weak reading: the fallback sits near today's price, the stock trades at the offer's value, the quotes allow a second reading, part of the offer is not priced, or a mostly-stock offer has too few quotes to check. Hover a dot for the reasons.</p>
     <p class="note" style="margin-top:8px">Spread: offer over stock price. Closes: the model's chance the deal completes. Wait: expected days until it is decided. If it breaks: the model's fallback price, as a fall from today's price. <span class="tag">few quotes</span> fewer than three usable option quotes, so the fit leans on the stock price and the trained priors. <span class="tag" style="border-color:var(--broken);color:var(--broken)">check</span> the fallback sits near today's price, so the closing chance is unreliable. <span class="tag">stock</span> more than half the offer is paid in shares, outside what the model was trained and tested on.</p>
     <details id="skipped"></details>
   </div>
@@ -308,7 +318,7 @@ const addDays = (s, n) => new Date(utc(s) + n * 864e5).toISOString().slice(0, 10
 const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 const REASONS = { expiry: "expiry under 5 days", in_the_money: "in the money", one_sided: "no bid", too_cheap: "mid under 5¢", too_wide: "spread wider than mid", bound: "above no-arbitrage bound", parity: "breaks put-call parity" };
 
-let BOARD = null, SETS = {}, ALL = [], cur = null, horizon = 90, expSel = null, sortKey = "spread", sortDir = -1;
+let BOARD = null, SETS = {}, ALL = [], cur = null, horizon = 90, expSel = null, sortKey = "spread", sortDir = -1, tierOnly = null;
 
 /* ---------- a deal, ready to price ---------- */
 function curveFn(c, r0) {
@@ -338,17 +348,61 @@ function prep(row, st) {
   return { row, st, deal, vals: row.fit.params, rate, asof, quotes, raw, exps, fit: row.fit };
 }
 
+/* ---------- which deals are best to analyze ----------
+   Green: the model's reading stands on ground it was trained and tested on. Amber: nothing undermines it,
+   but one caveat applies. Red: the board's own warnings say the output carries little information. */
+const TIERS = {
+  high: { rank: 0, label: "Best to analyze" },
+  mid: { rank: 1, label: "Usable with care" },
+  low: { rank: 2, label: "Weak reading" },
+};
+
+function tierOf(row) {
+  const i = row.inputs, f = row.fit, w = new Set((row.warnings || []).map((x) => x.key));
+  const stock = (i.stock_frac || 0) > 0.5, fitted = f.basis === "quotes", err = f.mean_abs_error_half_spreads;
+  const agrees = (f.quotes || 0) >= 1 && err != null && err <= 1;
+  const weak = [];
+  if (w.has("anchor")) weak.push("the fallback sits near today's price, so the closing chance is unreliable");
+  if (w.has("above_pv")) weak.push("the stock trades at or above the offer's present value, so the model reads the deal as certain");
+  if (w.has("second_basin")) weak.push("a wider search reads the quotes quite differently");
+  if (w.has("cvr") || w.has("special_dividend") || w.has("note")) weak.push("part of the offer is not priced");
+  if (stock && !fitted) weak.push("more than half is paid in shares, with too few option quotes to check the fit");
+  if (weak.length) return { tier: "low", why: weak };
+  const care = [];
+  if (stock) care.push(`more than half is paid in shares, outside the training sample, though it is fitted to ${f.quotes} option quotes`);
+  if (!f.quotes) care.push("no usable option quotes, so the fit leans on the stock price and the trained priors");
+  else if (!agrees) care.push(`the fit misses its option quotes by ${num(err, 1)} half-spreads on average`);
+  if (row.confidence !== "high") care.push("the deal terms were researched with medium confidence");
+  if (care.length) return { tier: "mid", why: care };
+  return { tier: "high", why: [
+    fitted ? `at least half the offer is cash and the fit matches ${f.quotes} option quotes`
+      : `at least half the offer is cash and ${f.quotes === 1 ? "its option quote sits" : `its ${f.quotes} option quotes sit`} within a half-spread of the fit`,
+    "the deal terms were researched with high confidence"] };
+}
+
 function summaryOf(row) {
-  const i = row.inputs, f = row.fit;
+  const i = row.inputs, f = row.fit, t = tierOf(row);
   return { ticker: row.ticker, name: row.target || row.ticker, offer: i.offer, spot: i.spot, spread: i.offer / i.spot - 1,
     p: f.p_close, wait: 365 * f.expected_wait_years, down: f.fallback / i.spot - 1, few: f.basis !== "quotes",
-    check: (row.warnings || []).some((w) => w.key === "anchor"), stock: (i.stock_frac || 0) > 0.5 };
+    check: (row.warnings || []).some((w) => w.key === "anchor"), stock: (i.stock_frac || 0) > 0.5,
+    tier: t.tier, why: t.why };
+}
+
+function tierText(s) {
+  const why = s.why.join("; ");
+  return TIERS[s.tier].label + ": " + why.charAt(0).toLowerCase() + why.slice(1) + ".";
 }
 
 /* ---------- board table ---------- */
 function renderBoard() {
   const q = $("#filter").value.trim().toLowerCase();
-  const rows = ALL.filter((d) => !d.row.error).map((d) => ({ d, s: summaryOf(d.row) }))
+  const priced = ALL.filter((d) => !d.row.error).map((d) => ({ d, s: summaryOf(d.row) }));
+  const count = (t) => priced.filter(({ s }) => s.tier === t).length;
+  $("#tiers").innerHTML = `<button data-tier="" class="${tierOnly ? "" : "on"}" aria-pressed="${!tierOnly}">All ${priced.length}</button>` +
+    Object.keys(TIERS).map((t) => `<button data-tier="${t}" class="${tierOnly === t ? "on" : ""}" aria-pressed="${tierOnly === t}"><i class="dot t-${t}"></i>${TIERS[t].label} ${count(t)}</button>`).join("");
+  $$("#tiers button").forEach((b) => b.onclick = () => { tierOnly = b.dataset.tier || null; renderBoard(); });
+  const rows = priced
+    .filter(({ s }) => !tierOnly || s.tier === tierOnly)
     .filter(({ s, d }) => !q || (s.ticker + " " + s.name + " " + (d.row.acquirer || "")).toLowerCase().includes(q));
   rows.sort((a, b) => {
     const x = a.s[sortKey], y = b.s[sortKey];
@@ -356,7 +410,7 @@ function renderBoard() {
   });
   $$("#boardtable th").forEach((th) => th.classList.toggle("sorted", th.dataset.k === sortKey));
   $("#boardtable tbody").innerHTML = rows.map(({ d, s }) => `<tr data-t="${esc(s.ticker)}" class="${cur && cur.row === d.row ? "on" : ""}">
-    <td><span class="tk">${esc(s.ticker)}</span>${s.check ? '<span class="tag" style="border-color:var(--broken);color:var(--broken)">check</span>' : ""}${s.stock ? '<span class="tag" title="More than half paid in shares: outside the training sample">stock</span>' : ""}${!s.check && s.few ? '<span class="tag">few quotes</span>' : ""}<span class="nm">${esc(s.name)}</span></td>
+    <td><i class="dot t-${s.tier}" title="${esc(tierText(s))}" role="img" aria-label="${esc(TIERS[s.tier].label)}"></i><span class="tk">${esc(s.ticker)}</span>${s.check ? '<span class="tag" style="border-color:var(--broken);color:var(--broken)">check</span>' : ""}${s.stock ? '<span class="tag" title="More than half paid in shares: outside the training sample">stock</span>' : ""}${!s.check && s.few ? '<span class="tag">few quotes</span>' : ""}<span class="nm">${esc(s.name)}</span></td>
     <td class="hide-s">${money(s.offer)}</td><td>${pct(s.spread, 1)}</td><td>${pct(s.p)}</td>
     <td class="hide-s">${Math.round(s.wait)}d</td><td>${pct(s.down)}</td></tr>`).join("") ||
     `<tr><td colspan="6" class="note">No deal matches.</td></tr>`;
@@ -396,11 +450,13 @@ function renderDeal() {
   if (r.expected_close) meta.push("expected close: " + esc(String(r.expected_close).split(/[(;]/)[0].trim()));
   meta.push(`stock ${money(i.spot)} and offer worth ${money(i.offer)} on ${fdate(i.date)}`);
   const warns = (r.warnings || []).filter((w) => w.key !== "few_quotes");
+  const sum = summaryOf(r);
   const fitTxt = f.basis === "quotes" ? num(f.mean_abs_error_half_spreads, 2) : f.quotes + (f.quotes === 1 ? " quote" : " quotes");
   const fitSub = f.basis === "quotes" ? `half-spreads, ${f.quotes} quotes` : "fit to stock price and priors";
   $("#deal").innerHTML = `
     <div class="dealhead"><div><h2>${esc(r.target || r.ticker)} <span class="tag" style="font:500 13px Inter,sans-serif">${esc(r.ticker)}</span></h2>
-      <div class="terms">${meta.join(" · ")}</div></div></div>
+      <div class="terms">${meta.join(" · ")}</div>
+      <div class="tierline"><i class="dot t-${sum.tier}"></i>${esc(tierText(sum)).replace(/^([^:]+):/, "<b>$1</b>:")}</div></div></div>
     <div class="figs">
       <div class="fig1"><div class="l">Chance it closes</div><div class="v">${pct(f.p_close)}</div><div class="s">solved from the stock price</div></div>
       <div class="fig1"><div class="l">If it breaks</div><div class="v">${money(f.fallback, f.fallback < 100 ? 2 : 0)}</div><div class="s">${pct(f.fallback / i.spot - 1)} from today</div></div>
