@@ -3,108 +3,188 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Takeover options</title>
+<title>Deal Radar</title>
 <meta name="claude:search" content="A live board of pending US takeovers whose option prices are read through a three-state model: each deal's chance of closing, its fallback price if it breaks, and the expected wait. Pick a deal to see the stock's three possible fates drawn as a price distribution, its volatility smile against the model, and every quote priced; or paste a chain to price a deal of your own. Like a merger-arbitrage desk sheet or an options analytics terminal.">
 <meta name="claude:viewport-fit-sides" content="cover">
+<script>
+try { document.documentElement.dataset.theme = localStorage.getItem("takeover-theme") === "light" ? "light" : "dark"; }
+catch (e) { document.documentElement.dataset.theme = "dark"; }
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.dataset.scroll = "on";
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
-/* VOICE work: a merger-arbitrage desk's morning sheet, newspaper-graphics restraint
-   IDEA every takeover target's stock ends in one of three fates; the page draws them
-   PICTURE the selected deal's price distribution at an expiry: a spike at the offer (closes), a hump at the fallback (breaks), a narrow hump near today's price (still pending)
-   COLOUR white ground, ink #121212, closed slate-blue, pending amber, broken red; pale blue-grey panels
-   TYPE Source Serif 4 600 for titles and big figures + Inter for everything else
-   LAYOUT laptop: title band, then board table left and the deal's figures and distribution right; phone: title, deal picture, then the board */
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0f171c);--ink:light-dark(#121212,#e9eef1);--soft:light-dark(#4d5459,#a9b4bb);--faint:light-dark(#8a9196,#6c777e);
---rule:light-dark(#d9dee1,#26343c);--panel:light-dark(#eef3f6,#16222a);--hi:light-dark(#e3ecf0,#1c2b34);
---closed:light-dark(#1f5f86,#6cb4dc);--pending:light-dark(#d39b1a,#e8b543);--broken:light-dark(#d7261e,#ff6a5c);
---model:light-dark(#121212,#e9eef1);--good:light-dark(#1d7a46,#5cc28a)}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
+/* Text uses Robinhood's Capsule Sans when it is installed, then Geist.
+   Colors are Perpay's: navy #113355, button blue #2E71EA, ice #93E0FF, page #F8F8FA.
+   Charts are a grid of circles, larger where the reading is stronger, and they step into place. */
+:root{color-scheme:dark;
+--bg:#0E1C30;--ink:#F4F7FB;--soft:#A8BDD4;--faint:#7C93AD;
+--rule:#1C3554;--panel:#16304C;--hi:#1A3E68;
+--closed:#2E71EA;--pending:#D8F6FF;--pending-ink:#D8F6FF;--broken:#1E4B8A;
+--mark:#F4F7FB;--mark-edge:#071422;
+--model:#F4F7FB;--good:#4C8DFF;--lime:#4C8DFF;--card:#10243C;
+--stage:#071422;--line:#24507A;--field:#0C1E34;
+--glow:rgba(46,113,234,.22);--fig:#0C1E34;--hero:#0E2A52;--hero-sub:#B7D4FF}
+:root[data-theme="light"]{color-scheme:light;
+--bg:#ffffff;--ink:#113355;--soft:#475467;--faint:#98A2B3;
+--rule:#EAECF0;--panel:#EDF3FD;--hi:#E3EEFC;
+--closed:#2E71EA;--pending:#7ED4F5;--pending-ink:#0E7490;--broken:#0A1F3D;
+--mark:#0A1F3D;--mark-edge:#FFFFFF;
+--model:#113355;--good:#2E71EA;--lime:#2E71EA;--card:#ffffff;
+--stage:#F8F8FA;--line:#D5E3F5;--field:#F4F7FB;
+--glow:rgba(46,113,234,.14);--fig:#F7FAFE;--hero:#EDF3FD;--hero-sub:#2E71EA}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
-.band{padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+body{margin:0;background:var(--stage);color:var(--ink);font:16px/1.4 "Capsule Sans Text",Geist,"Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:clip;font-feature-settings:"ss01","tnum"}
+.stage{min-height:100vh;padding:20px 12px 48px;background:
+  radial-gradient(880px 520px at 100% -8%, rgba(46,113,234,.34), transparent 62%),
+  radial-gradient(640px 420px at -8% 18%, rgba(147,224,255,.16), transparent 58%),
+  var(--stage)}
+:root[data-theme="light"] .stage{background:
+  radial-gradient(880px 520px at 100% -8%, rgba(46,113,234,.16), transparent 62%),
+  radial-gradient(640px 420px at -8% 18%, rgba(126,212,245,.35), transparent 58%),
+  var(--stage)}
+@keyframes blink{50%{opacity:0}}
+.app{max-width:none;margin:0 auto}
+.canvas{min-width:0}
+.band{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
 .wrap{max-width:1320px;margin:0 auto}
-h1,h2,h3,.serif{font-family:"Source Serif 4",Georgia,serif;font-weight:600;letter-spacing:-.015em;line-height:1.08;margin:0}
-h1{font-size:clamp(34px,4.4vw,52px)}
-h2{font-size:clamp(24px,2.6vw,32px)}
-h3{font-size:19px;letter-spacing:-.01em}
+h1,h2,h3,.serif{font-family:"Capsule Sans Text",Geist,"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:600;letter-spacing:-.035em;line-height:1.15;margin:0}
+h1{font-size:clamp(28px,2.4vw,36px);font-weight:500}
+h1::after{content:"";display:inline-block;width:2px;height:.85em;margin-left:3px;background:var(--lime);vertical-align:-2px;animation:blink 1.05s steps(1) infinite}
+html[data-type="on"] h1:not(.typed-go),html[data-type="on"] h2:not(.typed-go),html[data-type="on"] h3:not(.typed-go),
+html[data-type="on"] h1:not(.typed-go) *,html[data-type="on"] h2:not(.typed-go) *,html[data-type="on"] h3:not(.typed-go) *{color:transparent !important}
+h2.typing::after,h3.typing::after{content:"";display:inline-block;width:2px;height:.85em;margin-left:3px;background:var(--lime);vertical-align:-2px;animation:blink 1.05s steps(1) infinite}
+h2{font-size:clamp(26px,2.6vw,34px);font-weight:500}
+h3{font-size:18px;font-weight:500;letter-spacing:-.02em}
 p{margin:.4em 0}
 a{color:inherit;text-underline-offset:2px}
-.mast{border-top:6px solid var(--ink);padding-block:22px 18px;border-bottom:1px solid var(--rule)}
-.mast .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 40px;align-items:end}
-.dek{font-size:17px;color:var(--soft);max-width:62ch;margin-top:10px}
-.meta{display:grid;grid-template-columns:repeat(3,auto);gap:4px 26px;font-size:13px;color:var(--soft);text-align:left}
-.meta b{display:block;font:600 22px/1.1 "Source Serif 4",Georgia,serif;color:var(--ink);font-variant-numeric:tabular-nums}
-.desk{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0 36px;padding-block:22px 10px}
-.board{border-top:2px solid var(--ink)}
-.boardhead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0 6px;flex-wrap:wrap}
-.boardhead input{font:inherit;font-size:16px;padding:6px 10px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink);width:min(220px,100%)}
+.mast{background:none;border:0;padding:2px 0 18px;box-shadow:none;margin:0}
+.mast .wrap{max-width:none;display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.mast-side{display:flex;flex-direction:column;align-items:flex-end;gap:0;margin-right:52px}
+.theme-toggle{position:fixed;top:14px;right:14px;z-index:60;width:36px;height:36px;padding:0;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);cursor:pointer}
+:root:not([data-theme="light"]) .theme-toggle{background:var(--field)}
+.theme-toggle .ico{display:inline-flex}
+.theme-toggle .ico svg{width:16px;height:16px}
+.theme-toggle .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.meta{display:grid;grid-template-columns:repeat(3,auto);gap:2px 22px;font-size:12px;font-weight:500;color:var(--faint);text-align:left}
+.meta b{display:block;font:500 18px/1 "Capsule Sans Text",Geist,"Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.03em;background:none;-webkit-text-fill-color:currentColor}
+.shell{max-width:none;display:grid;grid-template-columns:320px minmax(0,1fr);gap:8px 28px;align-items:start}
+.maincol{min-width:0;padding:8px 40px 0 20px}
+.maincol .wrap{max-width:none;margin:0}
+.board{position:sticky;top:12px;background:none;border:0;border-right:1px solid var(--rule);border-radius:0;padding:0 22px 8px 2px;box-shadow:none}
+.deal{background:none;border:0;border-radius:0;padding:4px 0 8px;box-shadow:none}
+.boardhead{display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:0 0 8px}
+.boardhead h3{font-size:12px;font-weight:500;color:var(--soft);letter-spacing:.01em}
+.search{display:flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:#fff}
+:root:not([data-theme="light"]) .search{background:var(--field)}
+.search svg{width:14px;height:14px;stroke:var(--soft);fill:none;stroke-width:2;stroke-linecap:round;flex:none}
+.search input{font:inherit;font-size:14px;font-weight:500;padding:0;border:0;border-radius:0;background:transparent;color:var(--ink);width:100%;outline:none;-webkit-appearance:none;appearance:none}
+.search input::placeholder{color:var(--faint)}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
-th{font-weight:500;color:var(--soft);font-size:12.5px;text-align:right;padding:6px 6px;border-bottom:1px solid var(--rule);white-space:nowrap;cursor:pointer;user-select:none}
+th{font-weight:500;color:var(--soft);font-size:14px;text-align:right;padding:10px 8px;border-bottom:1px solid var(--rule);white-space:nowrap;cursor:pointer;user-select:none}
 th:first-child,td:first-child{text-align:left}
-td{padding:7px 6px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
+td{padding:11px 8px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap;font-size:15px}
 #boardtable tbody tr{cursor:pointer}
-#boardtable tbody tr:hover{background:var(--panel)}
-#boardtable tbody tr.on{background:var(--hi);box-shadow:inset 3px 0 0 var(--ink)}
-.tk{font-weight:600}
-.nm{display:block;font-size:12.5px;color:var(--soft);max-width:19ch;overflow:hidden;text-overflow:ellipsis}
-.tag{display:inline-block;font-size:11px;color:var(--soft);border:1px solid var(--rule);border-radius:3px;padding:0 4px;margin-left:5px;vertical-align:1px;font-weight:500}
+#boardtable tbody tr:hover td{background:color-mix(in srgb,var(--closed) 7%,var(--stage))}
+#boardtable tbody tr.on td{background:color-mix(in srgb,var(--closed) 13%,var(--stage))}
+#boardtable tbody tr.on td:first-child{box-shadow:inset 2px 0 0 var(--closed)}
+.tk{font-weight:700}
+.nm{display:block;font-size:14px;font-weight:500;color:var(--soft);max-width:22ch;overflow:hidden;text-overflow:ellipsis}
+.tag{display:inline-block;font-size:13px;color:var(--soft);background:none;border:0;border-radius:0;padding:0;margin-left:8px;vertical-align:1px;font-weight:500}
 th.sorted{color:var(--ink)}
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:1px;flex:none}
 .t-high{background:var(--good)}.t-mid{background:var(--pending)}.t-low{background:var(--broken)}
-.tiers{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 6px}
-.tiers button{font:inherit;font-size:12.5px;color:var(--soft);background:none;border:1px solid var(--rule);border-radius:999px;padding:2px 10px;cursor:pointer}
-.tiers button:hover{background:var(--panel)}
-.tiers button.on{color:var(--ink);border-color:var(--ink);background:var(--hi)}
-.tierline{font-size:13.5px;color:var(--soft);margin-top:8px;max-width:70ch}
-.tierline b{color:var(--ink);font-weight:600}
-.dealhead{border-top:2px solid var(--ink);padding-top:10px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start}
-.terms{color:var(--soft);font-size:14px;margin-top:6px;max-width:70ch}
-.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:16px 0 4px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
-.fig1{padding:10px 12px 10px 0;border-right:1px solid var(--rule)}
-.fig1:last-child{border-right:0}
-.fig1+.fig1{padding-left:12px}
-.fig1 .v{font:600 clamp(24px,2.6vw,32px)/1.05 "Source Serif 4",Georgia,serif;font-variant-numeric:tabular-nums;white-space:nowrap}
-.fig1 .l{font-size:12.5px;color:var(--soft)}
-.fig1 .s{font-size:12.5px;color:var(--soft);white-space:nowrap}
-.fates{display:flex;height:30px;margin:14px 0 4px;border-radius:3px;overflow:hidden;gap:2px}
-.fates div{display:flex;align-items:center;padding:0 8px;color:#fff;font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden}
-.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--soft)}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.tiers{display:flex;gap:22px;flex-wrap:wrap;margin:0 0 14px}
+.board .tiers{display:flex;flex-direction:row;flex-wrap:wrap;align-items:flex-start;gap:8px;margin:0 0 16px;padding-bottom:14px;border-bottom:1px solid var(--rule)}
+.board .tiers button{font-size:13px;white-space:nowrap;justify-content:flex-start}
+.tiers button,.hz button,.seg button,.btn,.theme-toggle{display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:15px;font-weight:500;padding:4px 0;min-height:0;border:0;background:none;color:var(--soft);border-radius:0;cursor:pointer;box-shadow:none}
+.theme-toggle{width:36px;height:36px;padding:0;gap:0;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink)}
+:root:not([data-theme="light"]) .theme-toggle{background:var(--field);color:var(--ink)}
+.hz button .ico,.seg button .ico,.btn .ico{display:none}
+.tiers button .ico svg{width:13px;height:13px}
+.hz button .ico svg,.seg button .ico svg,.btn .ico svg,.theme-toggle .ico svg{width:15px;height:15px}
+.tiers button .ico svg,.hz button .ico svg,.seg button .ico svg,.btn .ico svg,.theme-toggle .ico svg{stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tone-blue{--pill:#10243C;--pill-ink:#86B7FF;--pill-ico:#1A3E68;--pill-line:#2E71EA}
+.tone-green{--pill:#0E2244;--pill-ink:#4C8DFF;--pill-ico:#16386A;--pill-line:#2E71EA}
+.tone-purple{--pill:#121E3A;--pill-ink:#C5D7FF;--pill-ico:#1C3058;--pill-line:#6E8CFF}
+.tone-orange{--pill:#0E2838;--pill-ink:#93E0FF;--pill-ico:#164058;--pill-line:#5EC8F0}
+.tone-navy{--pill:#0C1828;--pill-ink:#D5E2F0;--pill-ico:#1A2C44;--pill-line:#8EADD0}
+.tone-cyan{--pill:#0C2838;--pill-ink:#93E0FF;--pill-ico:#123848;--pill-line:#6AD4F5}
+.hz button:hover,.seg button:hover,.btn:hover{color:var(--ink)}
+.hz button.on,.seg button.on{color:var(--ink);box-shadow:inset 0 -2px 0 var(--closed)}
+.tiers button{padding:2px 8px;gap:5px;border:1px solid var(--pill-line);border-radius:999px;background:#fff;color:#113355;box-shadow:none}
+.tiers button .ico{display:inline-flex;align-items:center;justify-content:center;width:auto;height:auto;border-radius:0;background:none;color:#113355;flex:none}
+.btn{color:var(--ink);padding:8px 0}
+:root[data-theme="light"] .tone-blue{--pill:#EDF3FD;--pill-ink:#2E71EA;--pill-ico:#D6E6FF;--pill-line:#86B7FF}
+:root[data-theme="light"] .tone-green{--pill:#E7F0FF;--pill-ink:#1F5FD0;--pill-ico:#C9DBFB;--pill-line:#2E71EA}
+:root[data-theme="light"] .tone-purple{--pill:#EEF2FB;--pill-ink:#113355;--pill-ico:#D5DDED;--pill-line:#8EADD0}
+:root[data-theme="light"] .tone-orange{--pill:#E7F7FC;--pill-ink:#113355;--pill-ico:#C9EEF8;--pill-line:#86D4F0}
+:root[data-theme="light"] .tone-navy{--pill:#E8EEF5;--pill-ink:#113355;--pill-ico:#C5D4E4;--pill-line:#113355}
+:root[data-theme="light"] .tone-cyan{--pill:#E5F7FB;--pill-ink:#1A6F8C;--pill-ico:#C5EAF3;--pill-line:#5EC8F0}
+.tiers button.tone-blue{--pill:#E4EEFF;--pill-line:#2E71EA;--pill-ico:#E8F1FF;color:#2E71EA}
+.tiers button.tone-blue .ico{color:#2E71EA}
+.tiers button.tone-green{--pill:#E4EEFF;--pill-line:#8EB4F6;--pill-ico:#F4F8FF}
+.tiers button.tone-purple{--pill:#E4EEFF;--pill-line:#C5D0DE;--pill-ico:#EEF2F6}
+.tiers button.tone-navy{--pill:#E4EEFF;--pill-line:#D0D7E2;--pill-ico:#F2F4F7}
+.tiers button.on{background:var(--pill);border-color:#2E71EA;color:#113355;box-shadow:none}
+.tiers button.tone-blue.on{color:#2E71EA}
+.tierline{font-size:13px;font-weight:600;margin-top:8px;color:var(--soft)}
+.tier-high{color:var(--closed)}
+.tier-mid{color:var(--pending-ink)}
+.dealhead{padding-top:0;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start}
+.dealhead>div{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.dealhead h2{order:1}
+.dealhead .tierline{order:2}
+.dealhead .terms{order:3}
+.terms{color:var(--soft);font-size:14px;line-height:1.45;margin-top:6px;max-width:68ch}
+.figs{display:grid;grid-template-columns:1.4fr repeat(3,minmax(0,1fr));gap:8px 20px;margin:22px 0 6px;align-items:end}
+.figs.ev{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:18px}
+.fig1{padding:0;background:none;border:0;box-shadow:none}
+.fig1 .v{font:500 clamp(28px,2.4vw,36px)/1 "Capsule Sans Text",Geist,"Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.04em;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink)}
+.fig1:first-child .v{font-size:clamp(52px,5vw,72px);letter-spacing:-.05em;background:linear-gradient(165deg,var(--pending),var(--closed) 72%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.fig1 .l{font-size:13px;color:var(--soft);margin-top:4px}
+.fig1 .s{display:none}
+.fates{display:flex;height:16px;margin:28px 0 16px;border-radius:99px;overflow:hidden;gap:4px;background:none}
+.fates div{border-radius:99px;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 40%,white),var(--c)) !important;color:transparent;min-width:4px}
+.legend{display:flex;gap:22px 28px;flex-wrap:wrap;font-size:15px;color:var(--soft);align-items:end}
+.fig+.legend{margin-top:12px}
+.legend b{display:block;font:500 20px/1 "Capsule Sans Text",Geist,"Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.03em;color:var(--ink);margin-bottom:4px}
+.deal .fig.tall,#evfig{margin-top:20px}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
 .fig{position:relative;min-height:330px}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .fig.tall{min-height:360px}
 .fig.short{min-height:250px}
-svg text{font:12.5px Inter,system-ui,sans-serif;fill:var(--soft);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+svg text{font:14px "Capsule Sans Text",Geist,"Helvetica Neue",Helvetica,Arial,sans-serif;fill:var(--soft);paint-order:stroke;stroke:var(--stage);stroke-width:4px;stroke-linejoin:round}
+.fig svg,#evfig svg{shape-rendering:geometricPrecision}
+.px-in{animation:px-reveal .32s steps(6,end) both}
+.px-line{animation:px-stroke 1s steps(20,end) forwards}
+@keyframes px-reveal{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes px-stroke{to{stroke-dashoffset:0}}
 svg text.k{fill:var(--ink);font-weight:600}
-.hz{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:6px 0 0}
-.hz button,.seg button,.btn{font:inherit;font-size:13px;padding:6px 10px;min-height:34px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:5px;cursor:pointer}
-.hz button:hover,.seg button:hover,.btn:hover{border-color:var(--soft)}
-.hz button.on,.seg button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600;padding:8px 16px}
+.hz{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0 0}
 input[type=range]{accent-color:var(--ink);width:min(260px,100%)}
 .sec{padding-block:30px 8px}
 .sec>.wrap>h2{margin-bottom:6px}
-.sec .lede{color:var(--soft);max-width:75ch;margin-bottom:14px}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 36px}
-.card{border-top:1px solid var(--ink);padding-top:10px}
-.card h3{margin-bottom:2px}
-.note{font-size:12.5px;color:var(--soft)}
-.qt td,.qt th{font-size:13px;padding:6px 5px}
+.sec .lede,.board>.note,#smilenote,#resnote,#setnote{display:none}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 48px}
+.card{background:none;border:0;border-radius:0;padding:0;box-shadow:none}
+.card h3{margin-bottom:8px}
+.note{font-size:15px;color:var(--soft)}
+.qt td,.qt th{font-size:15px;padding:8px 6px}
 .pos{color:var(--good)}.neg{color:var(--broken)}
-.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px;background:var(--panel);padding:16px;border-radius:6px}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px;background:none;padding:0;border:0;box-shadow:none}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:10px}
-label{font-size:12.5px;color:var(--soft);display:grid;gap:3px}
-input[type=number],input[type=text],input[type=date],select,textarea{font:inherit;font-size:16px;padding:6px 8px;border:1px solid var(--rule);border-radius:5px;background:var(--bg);color:var(--ink)}
+label{font-size:15px;color:var(--soft);display:grid;gap:4px}
+input[type=number],input[type=text],input[type=date],select,textarea{font:inherit;font-size:16px;font-weight:500;padding:8px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;color:var(--ink)}
 input[type=number]{width:118px}
 textarea{width:100%;min-height:170px;font:13px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace}
-.parts{display:flex;height:22px;border-radius:3px;overflow:hidden;gap:2px;margin:8px 0}
-.parts div{min-width:2px}
-.big{font:600 34px/1 "Source Serif 4",Georgia,serif;font-variant-numeric:tabular-nums}
+.parts{display:flex;height:12px;border-radius:99px;overflow:hidden;gap:4px;margin:12px 0}
+.parts div{min-width:4px;border-radius:99px;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 45%,white),var(--c))}
+.big{font:500 48px/1 "Capsule Sans Text",Geist,"Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.045em;font-variant-numeric:tabular-nums;background:linear-gradient(165deg,var(--pending),var(--closed));-webkit-background-clip:text;background-clip:text;color:transparent}
 .own{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px}
 .fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .fields input,.fields select{width:100%}
@@ -112,118 +192,152 @@ textarea{width:100%;min-height:170px;font:13px/1.45 ui-monospace,SFMono-Regular,
 .ev td:first-child{white-space:normal}
 .lim{columns:2;column-gap:36px;padding-left:18px}
 .lim li{margin-bottom:6px;break-inside:avoid}
-.pt{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px 24px}
-.pt div{border-top:1px solid var(--rule);padding-top:8px}
-.pt b{display:block;font-weight:600}
-footer{border-top:1px solid var(--rule);margin-top:34px;padding-block:20px 40px;color:var(--soft);font-size:13px}
+.pt{display:grid;gap:0}
+.pt div{background:linear-gradient(90deg,color-mix(in srgb,var(--wash,var(--closed)) 28%,transparent),transparent 70%);border:0;border-radius:0;padding:22px 0;box-shadow:none;font-size:16px}
+.pt b{display:block;font-size:20px;font-weight:500;letter-spacing:-.03em;margin-bottom:4px}
+footer{margin-top:36px;padding:8px 0;color:var(--faint);font-size:14px}
+.sec .scroll{background:none;border:0;border-radius:0;padding:0;box-shadow:none}
+.pcell{display:inline-flex;flex-direction:column;align-items:flex-end;gap:5px;min-width:56px;font-weight:600}
+.pcell::after{content:"";width:52px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--broken),var(--closed));transform:scaleX(var(--p));transform-origin:left center}
 .empty{padding:40px 0;color:var(--soft)}
 details summary{cursor:pointer;color:var(--soft);font-size:13px;margin:8px 0}
-@media (min-width:1021px){.board .scroll{max-height:calc(100svh - 150px);min-height:560px;overflow-y:auto}.board thead th{position:sticky;top:0;background:var(--bg);z-index:1}}
-.warn{margin:12px 0 0;padding:0;list-style:none;font-size:13px;color:var(--soft)}
-.warn li{padding:6px 0 6px 12px;border-left:3px solid var(--pending);margin-bottom:6px;background:var(--panel)}
+.board .scroll{max-height:calc(100svh - 230px);overflow-x:hidden;overflow-y:auto;direction:rtl;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--ink) 32%,transparent) transparent}
+.board .scroll table,.board .scroll details{direction:ltr}
+.board .scroll::-webkit-scrollbar{-webkit-appearance:none;width:4px}
+.board .scroll::-webkit-scrollbar-track{background:transparent}
+.board .scroll::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--ink) 32%,transparent);border-radius:99px}
+.board table{table-layout:fixed}
+.board th{font-size:11px;font-weight:500;letter-spacing:.04em;color:var(--faint);padding:0 2px 6px;border-bottom:0}
+.board td{font-size:14px;padding:10px 4px;vertical-align:top;border-bottom:1px solid color-mix(in srgb,var(--rule) 70%,transparent)}
+.board td:first-child,.board th:first-child{overflow:hidden}
+.board .tk{font-size:14px;letter-spacing:-.01em}
+.board .nm{display:block;max-width:100%;margin-top:2px;font-size:12px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.board .tag{display:none}
+.board .pcell{min-width:0;gap:0;font-size:14px;font-weight:600;color:var(--ink)}
+.board .pcell::after{display:none}
+.board th:last-child,.board td:last-child{width:56px}
+.board thead th{position:sticky;top:0;background:var(--stage);z-index:1}
+.warn{display:none;margin:18px 0 0;padding:0;list-style:none;font-size:15px;color:var(--soft)}
+.warn li{padding:6px 0 6px 12px;border-left:2px solid var(--closed);margin-bottom:6px;background:none;border-radius:0}
 .warn li.anchor,.warn li.above_pv{border-left-color:var(--broken)}
-@media (max-width:1020px){.desk{grid-template-columns:minmax(0,1fr)}.deal{order:-1;margin-bottom:26px}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.fig1:nth-child(2){border-right:0}.fig1:nth-child(3){padding-left:0}.fig1:nth-child(n+3){border-top:1px solid var(--rule)}}
-@media (max-width:820px){.two,.calc,.own{grid-template-columns:minmax(0,1fr)}.lim{columns:1}.mast .wrap{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:600px){.hide-s{display:none}th,td{padding:6px 4px}.meta{gap:4px 16px}.meta b{font-size:19px}.fig{min-height:290px}}
-@media (prefers-reduced-motion:no-preference){.fates div,.parts div{transition:flex-basis .25s ease}}
+@media (max-width:1020px){.shell{grid-template-columns:minmax(0,1fr)}.maincol{order:-1;padding:8px 0 0}.board{position:static;border-right:0;padding-right:0}.board .scroll{max-height:280px}.figs,.figs.ev{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:820px){.stage{padding:10px}.two,.calc,.own{grid-template-columns:minmax(0,1fr)}.lim{columns:1}.mast .wrap{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.hide-s{display:none}th,td{padding:6px 4px}.meta{gap:4px 16px}.meta b{font-size:20px}.fig{min-height:290px}.figs{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:no-preference){.fates div,.parts div{transition:flex-basis .4s steps(8,end)}}
+html[data-scroll="on"] .appear{opacity:0}
+html[data-scroll="on"] .appear.in{animation:rise .55s cubic-bezier(.16,1,.3,1) both}
+html[data-scroll="on"] .appear.in.noplay{animation:none;opacity:1}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){h1::after,h2.typing::after,h3.typing::after,.px-in,.px-line{animation:none}.px-line{stroke-dashoffset:0}html[data-scroll="on"] .appear{opacity:1;animation:none}}
 </style>
 </head>
 <body>
-<header class="band mast">
+<div class="stage"><div class="app">
+<div class="canvas">
+<header class="band mast" id="top">
   <div class="wrap">
     <div>
-      <h1>Takeover options</h1>
-      <p class="dek" id="dek">Pending US takeovers, priced from their option quotes with a model trained on 502 past deals. Pick a deal to see how its options say it will end.</p>
+      <h1>Deal Radar</h1>
     </div>
-    <div class="meta" id="meta"></div>
+    <div class="mast-side">
+      <button type="button" id="theme" class="theme-toggle" aria-pressed="false" aria-label="Light">
+        <span class="ico" aria-hidden="true"><svg id="theme-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg></span>
+        <span id="theme-label" class="sr">Light</span>
+      </button>
+      <div class="meta" id="meta"></div>
+    </div>
   </div>
 </header>
 
 <main>
-<section class="band"><div class="wrap desk">
-  <div class="board">
+<div class="wrap shell">
+  <div class="board appear" id="board">
     <div class="boardhead">
       <h3 id="boardtitle">Pending deals</h3>
-      <input id="filter" type="text" placeholder="Filter by name or ticker" aria-label="Filter deals">
+      <label class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="filter" type="search" placeholder="Search deals" aria-label="Filter deals">
+      </label>
     </div>
     <div class="tiers" id="tiers" role="group" aria-label="Show deals by how well the model can read them"></div>
     <div class="scroll"><table id="boardtable">
       <thead><tr>
         <th data-k="ticker">Deal</th>
-        <th data-k="offer" class="hide-s">Offer</th>
-        <th data-k="spread">Spread</th>
         <th data-k="p">Closes</th>
-        <th data-k="wait" class="hide-s">Wait</th>
-        <th data-k="down">If it breaks</th>
       </tr></thead>
       <tbody></tbody>
-    </table></div>
-    <p class="note" style="margin-top:8px"><i class="dot t-high"></i>Best to analyze: at least half the offer is cash, its option quotes agree with the fit, nothing undermines the reading and the terms were researched with high confidence. <i class="dot t-mid"></i>Usable with care: nothing undermines the reading, but it leans on the trained priors for want of option quotes, is mostly paid in shares, or rests on terms researched with medium confidence. <i class="dot t-low"></i>Weak reading: the fallback sits near today's price, the stock trades at the offer's value, the quotes allow a second reading, part of the offer is not priced, or a mostly-stock offer has too few quotes to check. Hover a dot for the reasons.</p>
-    <p class="note" style="margin-top:8px">Spread: offer over stock price. Closes: the model's chance the deal completes. Wait: expected days until it is decided. If it breaks: the model's fallback price, as a fall from today's price. <span class="tag">few quotes</span> fewer than three usable option quotes, so the fit leans on the stock price and the trained priors. <span class="tag" style="border-color:var(--broken);color:var(--broken)">check</span> the fallback sits near today's price, so the closing chance is unreliable. <span class="tag">stock</span> more than half the offer is paid in shares, outside what the model was trained and tested on.</p>
-    <details id="skipped"></details>
+    </table>
+    <details id="skipped"></details></div>
   </div>
-
-  <div class="deal" id="deal">
-    <div class="empty" id="loading">Loading the board…</div>
-  </div>
-</div></section>
+  <div class="maincol">
+    <section class="band">
+      <div class="deal" id="deal">
+        <div class="empty appear" id="loading">Loading the board…</div>
+      </div>
+    </section>
 
 <section class="band sec" id="smilesec"><div class="wrap">
-  <h2 id="smiletitle">What the options say</h2>
-  <p class="lede" id="smilelede"></p>
+  <div class="appear">
+    <h2 id="smiletitle">What the options say</h2>
+    <p class="lede" id="smilelede"></p>
+  </div>
   <div class="two">
-    <div class="card">
-      <h3>Volatility smile at the chosen expiry</h3>
-      <p class="note" id="smilenote">Implied volatility of each quote (bar: bid to ask) against the model's (line) and Black–Scholes at the pre-deal volatility (dashed).</p>
+    <div class="card appear">
+      <h3>Smile</h3>
+      <p class="note" id="smilenote" hidden>Implied volatility of each quote against the model and Black–Scholes.</p>
       <div class="fig" id="smile"><svg></svg></div>
+      <div class="legend" id="smilekey"></div>
     </div>
-    <div class="card">
-      <h3>How the three fates build up over time</h3>
-      <p class="note">Chance of each state at each horizon. The deal is decided at a constant rate, so the pending share shrinks as time passes.</p>
+    <div class="card appear">
+      <h3>Over time</h3>
       <div class="fig" id="weights"><svg></svg></div>
+      <div class="legend" id="weightkey"></div>
     </div>
   </div>
 </div></section>
 
 <section class="band sec"><div class="wrap">
-  <h2>Every quote, priced</h2>
-  <p class="lede">The quotes the model was fitted to, with its price, its error in half-spreads (positive: the model is above the mid), the implied volatilities and the hedge ratio. Delta re-solves the closing chance from the moved stock price.</p>
+  <div class="appear">
+    <h2>Quotes</h2>
+  </div>
   <div class="two">
-    <div>
+    <div class="appear">
       <div class="scroll"><table class="qt" id="quotetable"><thead><tr><th>Expiry</th><th>Strike</th><th>Type</th><th>Bid</th><th>Ask</th><th>Model</th><th>Error</th><th class="hide-s">IV mkt</th><th class="hide-s">IV model</th><th>Delta</th></tr></thead><tbody></tbody></table></div>
       <details id="dropped"><summary>Quotes the filters dropped</summary><div class="scroll"><table class="qt"><thead><tr><th>Expiry</th><th>Strike</th><th>Type</th><th>Bid</th><th>Ask</th><th>Model</th><th>Why dropped</th></tr></thead><tbody></tbody></table></div></details>
     </div>
-    <div class="calc" id="calc">
+    <div class="calc appear" id="calc">
       <div>
-        <h3>Price any contract</h3>
+        <h3>Price one</h3>
         <div class="row" style="margin-top:10px">
-          <div class="seg" id="cp"><button data-v="put" class="on">Put</button><button data-v="call">Call</button></div>
+          <div class="seg" id="cp"><button data-v="put" class="on tone-orange"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v14M7 13l5 6 5-6"/></svg></span>Put</button><button data-v="call" class="tone-cyan"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20V6M7 11l5-6 5 6"/></svg></span>Call</button></div>
         </div>
         <div class="row">
           <label>Strike<input id="cK" type="number" step="0.5"></label>
           <label>Expiry<select id="cE"></select></label>
         </div>
-        <p class="note">Values are per share, from the fitted model on the board's date.</p>
       </div>
       <div id="cout"></div>
     </div>
   </div>
 </div></section>
 
-<section class="band sec"><div class="wrap">
-  <h2>The deal so far</h2>
-  <p class="lede" id="histlede">The same fit every two weeks since the announcement.</p>
+<section class="band sec" id="history"><div class="wrap">
+  <div class="appear">
+    <h2>So far</h2>
+    <p class="lede" id="histlede"></p>
+  </div>
   <div class="two">
-    <div class="card"><h3>Chance the deal closes</h3><div class="fig short" id="histp"><svg></svg></div></div>
-    <div class="card"><h3>Stock price, offer and fallback</h3><div class="fig short" id="histpx"><svg></svg></div></div>
+    <div class="card appear"><h3>Closes</h3><div class="fig short" id="histp"><svg></svg></div><div class="legend" id="histpkey"></div></div>
+    <div class="card appear"><h3>Price</h3><div class="fig short" id="histpx"><svg></svg></div><div class="legend" id="histpxkey"></div></div>
   </div>
 </div></section>
 
 <section class="band sec" id="price"><div class="wrap">
-  <h2>Price a deal yourself</h2>
-  <p class="lede">Enter a deal's terms and paste its option chain; the model is calibrated in your browser with the same code as the board. Load the selected deal to start from its numbers.</p>
+  <div class="appear">
+    <h2>Your deal</h2>
+  </div>
   <form class="own" id="ownform" autocomplete="off" novalidate>
-    <div>
+    <div class="appear">
       <div class="fields">
         <label>Name<input id="o_name" type="text" value="My deal"></label>
         <label>Stock price<input id="o_spot" type="number" step="any" required></label>
@@ -240,66 +354,169 @@ details summary{cursor:pointer;color:var(--soft);font-size:13px;margin:8px 0}
         <label>Settings<select id="o_set"></select></label>
         <label>Search<select id="o_search"><option value="paper" selected>As tested in the paper</option><option value="wide">Wide (more starting points)</option></select></label>
       </div>
-      <p class="note" style="margin-top:10px">Unaffected price: the stock's close before the deal was first reported. Market move: the S&amp;P 500 (SPY) now over its level then. Rates and volatilities as decimals (0.04 = 4%).</p>
     </div>
-    <div>
+    <div class="appear">
       <label>Option chain: one quote per line, as expiry (YYYY-MM-DD, or days), strike, C or P, bid, ask
         <textarea id="o_chain" spellcheck="false"></textarea></label>
       <div class="row" style="margin-top:10px">
-        <button type="button" class="btn" id="o_load">Load the selected deal</button>
-        <button type="submit" class="btn primary" id="o_go">Calibrate and price</button>
+        <button type="button" class="btn tone-blue" id="o_load"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v10M8 10l4 4 4-4"/><path d="M5 19h14"/></svg></span>Load the selected deal</button>
+        <button type="submit" class="btn tone-green" id="o_go"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 3L6 13h6l-1 8 8-12h-6z"/></svg></span>Calibrate and price</button>
       </div>
       <div class="err" id="o_err" role="status"></div>
     </div>
   </form>
 </div></section>
 
-<section class="band sec" id="resolved" hidden><div class="wrap">
-  <h2>Recently decided: what the model said the day before</h2>
-  <p class="lede">Deals that closed or broke in the last few weeks, priced on their last trading day before the news, with the same settings as the board. A break tests the fallback price as well as the closing chance.</p>
+<section class="band sec appear" id="resolved" hidden><div class="wrap">
+  <h2>Decided</h2>
   <div class="scroll"><table class="qt" id="restable"><thead><tr><th>Deal</th><th>Outcome</th><th>Day before</th><th>Closing chance</th><th>Stock then</th><th>Offer</th><th>Model's fallback</th><th>Stock after</th></tr></thead><tbody></tbody></table></div>
   <p class="note" id="resnote"></p>
 </div></section>
 
 <section class="band sec" id="evidence"><div class="wrap">
-  <h2>How well it works</h2>
-  <p class="lede">From the research paper: the model was trained on 251 deals agreed from 2004 to mid-2011 and then priced, untouched, the options of the 251 deals agreed from mid-2011 to 2018, using OptionMetrics quotes from WRDS. Each row is the model's average error divided by an alternative's on quotes it had not seen, with a 95% interval; left of the line favours the model.</p>
-  <div class="two">
-    <div class="fig" id="evfig" style="min-height:380px"><svg></svg></div>
-    <div>
-      <h3>Where to trust it, and where not</h3>
-      <ul class="lim" style="columns:1;margin-top:10px">
-        <li><b>Strikes without quotes.</b> Hidden strikes inside the quoted range: 30% lower error than a tuned volatility smile. Strikes beyond the quoted range: a third lower, and far ahead of holding the nearest volatility flat.</li>
-        <li><b>Not against a contract's own recent quote.</b> When a contract was quoted yesterday, yesterday's mid beats the model today. Use the model where there is no fresh quote.</li>
-        <li><b>Between two quoted strikes,</b> a straight line between their volatilities nearly matches it when every quote counts equally.</li>
-        <li><b>Recent deals.</b> On 51 deals announced from 2022 to 2026, with free end-of-day data, the model showed no advantage on hidden strikes.</li>
-        <li><b>Breaks.</b> The model is built for the jump when a deal fails, but the samples hold only nine breaks it could be scored on; it was more accurate on five.</li>
-      </ul>
-    </div>
+  <div class="appear">
+    <h2>Evidence</h2>
   </div>
+  <div class="figs ev appear">
+    <div class="fig1"><div class="v">30%</div><div class="l">Lower error inside the quotes</div></div>
+    <div class="fig1"><div class="v">⅓</div><div class="l">Lower error beyond the quotes</div></div>
+    <div class="fig1"><div class="v">5/9</div><div class="l">Breaks scored more accurately</div></div>
+    <div class="fig1"><div class="v">≈</div><div class="l">Straight line nearly matches</div></div>
+    <div class="fig1"><div class="v">Prior</div><div class="l">Yesterday's quote wins</div></div>
+    <div class="fig1"><div class="v">None</div><div class="l">No advantage, 2022–2026</div></div>
+  </div>
+  <div class="fig tall appear" id="evfig"><svg></svg></div>
 </div></section>
 
 <section class="band sec" id="method"><div class="wrap">
-  <h2>How the model works</h2>
-  <p class="lede">On any expiry date the target's stock is in one of three states. The option's value is the chance of each state times the option's value in it.</p>
-  <div class="pt">
-    <div><b style="color:var(--closed)">Closed</b>The deal has completed and holders receive the offer, paid on the closing date, with a small chance the offer was raised. For a stock deal the payment moves with the acquirer's shares.</div>
-    <div><b style="color:var(--broken)">Broken</b>The deal has failed and the stock trades around a fallback price: its unaffected price moved with the market and shifted by a fitted amount, spread by a break volatility.</div>
-    <div><b style="color:var(--pending)">Still pending</b>Nothing is decided yet. The stock trades in a narrow band near today's price, centred so the stock's forward price is matched exactly.</div>
-    <div><b>Closing chance</b>Never a free parameter: it is solved from the stock price, so the model always agrees with the stock market. It is the share of the gap between the fallback and the offer's present value that the stock has closed.</div>
-    <div><b>Timing</b>A deal is decided at a constant rate whose mean wait comes from 694 past deals (median about 88 days from announcement), scaled by a fitted factor, with a separate rate for early breaks.</div>
-    <div><b>Calibration</b>Six parameters are fitted to the day's quotes, each pulled towards its value across the 502 training deals; errors are counted in half-spreads, and a few bad quotes cannot dominate. The search starts where the paper's code started. A wider search runs alongside it, and a deal is flagged when the two disagree.</div>
+  <div class="appear">
+    <h2>Three states</h2>
   </div>
-  <h3 style="margin-top:24px">Trained settings</h3>
-  <div class="scroll"><table class="qt" id="settab" style="max-width:760px;margin-top:6px"><thead><tr><th>Parameter</th><th>Typical value</th><th>Spread across deals</th></tr></thead><tbody></tbody></table></div>
-  <p class="note" id="setnote"></p>
+  <div class="pt">
+    <div class="appear" style="--wash:var(--closed)"><b style="color:var(--closed)">Closed</b>Holders receive the offer.</div>
+    <div class="appear" style="--wash:var(--pending)"><b style="color:var(--pending-ink)">Pending</b>The stock stays near today's price.</div>
+    <div class="appear" style="--wash:var(--broken)"><b style="color:var(--ink)">Broken</b>The stock falls to a fallback.</div>
+  </div>
+  <div class="appear">
+    <h3 style="margin-top:28px">Settings</h3>
+    <div class="scroll"><table class="qt" id="settab" style="max-width:760px;margin-top:6px"><thead><tr><th>Parameter</th><th>Typical value</th><th>Spread across deals</th></tr></thead><tbody></tbody></table></div>
+    <p class="note" id="setnote"></p>
+  </div>
 </div></section>
+  </div>
+</div>
 </main>
 
-<footer class="band"><div class="wrap" id="foot">
-  Data: end-of-day option chains, stock prices and implied volatilities from DoltHub (post-no-preference/options and /stocks); Treasury bill rates from the US Treasury; deal terms from company filings. Model settings trained on OptionMetrics, CRSP and SDC data from WRDS (parameters only). Refresh with <code>python3 -m threestate board</code>. Research, not investment advice.
+<footer class="band appear"><div class="wrap" id="foot">
+  Research, not investment advice.
 </div></footer>
+</div></div></div>
 
+<script>
+(function () {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  document.documentElement.dataset.type = "on";
+  let queued = 0;
+  function textNodes(el) {
+    const nodes = [];
+    const walk = (n) => n.childNodes.forEach((c) => {
+      if (c.nodeType === 3) nodes.push(c);
+      else if (c.nodeType === 1) walk(c);
+    });
+    walk(el);
+    return nodes;
+  }
+  function typewrite(el) {
+    if (!el || el.dataset.typed) return;
+    const deal = el.closest("#deal");
+    if (deal) {
+      if (deal.dataset.typedhead) { el.classList.add("typed-go"); return; }
+      deal.dataset.typedhead = "1";
+    }
+    const nodes = textNodes(el);
+    const full = nodes.map((n) => n.textContent);
+    const label = full.join("").replace(/\s+/g, " ").trim();
+    if (!label) { el.classList.add("typed-go"); return; }
+    el.dataset.typed = "1";
+    if (!el.getAttribute("aria-label")) el.setAttribute("aria-label", label);
+    nodes.forEach((n) => { n.textContent = ""; });
+    el.classList.add("typed-go", "typing");
+    let ni = 0, i = 0;
+    const step = () => {
+      while (ni < nodes.length && i >= full[ni].length) { ni++; i = 0; }
+      if (ni >= nodes.length) { el.classList.remove("typing"); return; }
+      const ch = full[ni][i++];
+      nodes[ni].textContent += ch;
+      setTimeout(step, ch === " " ? 14 : 28);
+    };
+    step();
+  }
+  function start(el) {
+    setTimeout(() => typewrite(el), Math.min(queued, 6) * 110);
+    queued++;
+  }
+  function arm(el) {
+    if (!el || el.dataset.typewatch) return;
+    el.dataset.typewatch = "1";
+    const r = el.getBoundingClientRect();
+    if (!(r.height > 0 && r.bottom > 0 && r.top < innerHeight * 0.9)) { el.classList.add("typed-go"); return; }
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      let timer;
+      const mo = new MutationObserver(() => { clearTimeout(timer); timer = setTimeout(go, 80); });
+      function go() { mo.disconnect(); start(el); }
+      mo.observe(el, { childList: true, characterData: true, subtree: true });
+      timer = setTimeout(go, 140);
+    }, { threshold: 0.35 });
+    io.observe(el);
+  }
+  document.querySelectorAll("h1, h2, h3").forEach(arm);
+  new MutationObserver((recs) => {
+    recs.forEach((r) => r.addedNodes.forEach((node) => {
+      if (node.nodeType !== 1) return;
+      if (/^H[123]$/.test(node.tagName)) arm(node);
+      else if (node.querySelectorAll) node.querySelectorAll("h1, h2, h3").forEach(arm);
+    }));
+  }).observe(document.body, { childList: true, subtree: true });
+})();
+</script>
+<script>
+(function () {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  function show(el, animate) {
+    if (!animate) el.classList.add("noplay");
+    el.classList.add("in");
+  }
+  function seen(el) {
+    if (el.hidden || el.closest("[hidden]")) return false;
+    const r = el.getBoundingClientRect();
+    return r.height > 0 && r.bottom > 32 && r.top < innerHeight * 0.78;
+  }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting || e.target.hidden || e.target.closest("[hidden]")) return;
+      io.unobserve(e.target);
+      show(e.target, true);
+    });
+  }, { threshold: 0, rootMargin: "0px 0px -18% 0px" });
+  function watch(el) {
+    if (!el || el.dataset.rise) return;
+    el.dataset.rise = "1";
+    if (seen(el)) show(el, false);
+    else io.observe(el);
+  }
+  function scan(node) {
+    if (!node || node.nodeType !== 1) return;
+    if (node.classList.contains("appear")) watch(node);
+    node.querySelectorAll(".appear").forEach(watch);
+  }
+  document.querySelectorAll(".appear").forEach(watch);
+  new MutationObserver((recs) => {
+    recs.forEach((r) => r.addedNodes.forEach(scan));
+  }).observe(document.body, { childList: true, subtree: true });
+})();
+</script>
 <script src="threestate.js"></script>
 <script>
 {
@@ -318,7 +535,7 @@ const addDays = (s, n) => new Date(utc(s) + n * 864e5).toISOString().slice(0, 10
 const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 const REASONS = { expiry: "expiry under 5 days", in_the_money: "in the money", one_sided: "no bid", too_cheap: "mid under 5¢", too_wide: "spread wider than mid", bound: "above no-arbitrage bound", parity: "breaks put-call parity" };
 
-let BOARD = null, SETS = {}, ALL = [], cur = null, horizon = 90, expSel = null, sortKey = "spread", sortDir = -1, tierOnly = null;
+let BOARD = null, SETS = {}, ALL = [], cur = null, horizon = 90, expSel = null, sortKey = "p", sortDir = -1, tierOnly = null;
 
 /* ---------- a deal, ready to price ---------- */
 function curveFn(c, r0) {
@@ -351,6 +568,17 @@ function prep(row, st) {
 /* ---------- which deals are best to analyze ----------
    Green: the model's reading stands on ground it was trained and tested on. Amber: nothing undermines it,
    but one caveat applies. Red: the board's own warnings say the output carries little information. */
+const ICONS = {
+  all: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
+  high: '<svg viewBox="0 0 24 24"><path d="M5 13l5 5L20 7"/></svg>',
+  mid: '<svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+  low: '<svg viewBox="0 0 24 24"><path d="M12 3l8 4v6c0 5-3.4 7.6-8 9-4.6-1.4-8-4-8-9V7z"/></svg>',
+  date: '<svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>',
+};
+function pillIcon(name) {
+  return `<span class="ico" aria-hidden="true">${ICONS[name] || ICONS.all}</span>`;
+}
+
 const TIERS = {
   high: { rank: 0, label: "Best to analyze" },
   mid: { rank: 1, label: "Usable with care" },
@@ -398,8 +626,9 @@ function renderBoard() {
   const q = $("#filter").value.trim().toLowerCase();
   const priced = ALL.filter((d) => !d.row.error).map((d) => ({ d, s: summaryOf(d.row) }));
   const count = (t) => priced.filter(({ s }) => s.tier === t).length;
-  $("#tiers").innerHTML = `<button data-tier="" class="${tierOnly ? "" : "on"}" aria-pressed="${!tierOnly}">All ${priced.length}</button>` +
-    Object.keys(TIERS).map((t) => `<button data-tier="${t}" class="${tierOnly === t ? "on" : ""}" aria-pressed="${tierOnly === t}"><i class="dot t-${t}"></i>${TIERS[t].label} ${count(t)}</button>`).join("");
+  const tones = { high: "tone-green", mid: "tone-purple", low: "tone-navy" };
+  $("#tiers").innerHTML = `<button data-tier="" class="tone-blue ${tierOnly ? "" : "on"}" aria-pressed="${!tierOnly}">${pillIcon("all")}All ${priced.length}</button>` +
+    Object.keys(TIERS).map((t) => `<button data-tier="${t}" class="${tones[t]} ${tierOnly === t ? "on" : ""}" aria-pressed="${tierOnly === t}">${pillIcon(t)}${TIERS[t].label} ${count(t)}</button>`).join("");
   $$("#tiers button").forEach((b) => b.onclick = () => { tierOnly = b.dataset.tier || null; renderBoard(); });
   const rows = priced
     .filter(({ s }) => !tierOnly || s.tier === tierOnly)
@@ -410,10 +639,15 @@ function renderBoard() {
   });
   $$("#boardtable th").forEach((th) => th.classList.toggle("sorted", th.dataset.k === sortKey));
   $("#boardtable tbody").innerHTML = rows.map(({ d, s }) => `<tr data-t="${esc(s.ticker)}" class="${cur && cur.row === d.row ? "on" : ""}">
-    <td><i class="dot t-${s.tier}" title="${esc(tierText(s))}" role="img" aria-label="${esc(TIERS[s.tier].label)}"></i><span class="tk">${esc(s.ticker)}</span>${s.check ? '<span class="tag" style="border-color:var(--broken);color:var(--broken)">check</span>' : ""}${s.stock ? '<span class="tag" title="More than half paid in shares: outside the training sample">stock</span>' : ""}${!s.check && s.few ? '<span class="tag">few quotes</span>' : ""}<span class="nm">${esc(s.name)}</span></td>
-    <td class="hide-s">${money(s.offer)}</td><td>${pct(s.spread, 1)}</td><td>${pct(s.p)}</td>
-    <td class="hide-s">${Math.round(s.wait)}d</td><td>${pct(s.down)}</td></tr>`).join("") ||
-    `<tr><td colspan="6" class="note">No deal matches.</td></tr>`;
+    <td><i class="dot t-${s.tier}" title="${esc(tierText(s))}" role="img" aria-label="${esc(TIERS[s.tier].label)}"></i><span class="tk">${esc(s.ticker)}</span>${s.check ? '<span class="tag" style="color:var(--broken)">check</span>' : ""}${s.stock ? '<span class="tag" title="More than half paid in shares: outside the training sample">stock</span>' : ""}<span class="nm">${esc(s.name)}</span></td>
+    <td><span class="pcell" style="--p:${Math.max(0, Math.min(1, s.p))}">${pct(s.p)}</span></td></tr>`).join("") ||
+    `<tr><td colspan="2" class="note">No deal matches.</td></tr>`;
+  const on = $("#boardtable tbody tr.on");
+  if (on) {
+    const sc = on.closest(".scroll");
+    const delta = on.getBoundingClientRect().top - sc.getBoundingClientRect().top - (sc.clientHeight - on.offsetHeight) / 2;
+    sc.scrollTop += delta;
+  }
   const skipped = ALL.filter((d) => d.row.error);
   $("#boardtitle").textContent = `${rows.length} pending deal${rows.length === 1 ? "" : "s"}`;
   $("#skipped").innerHTML = skipped.length ? `<summary>${skipped.length} more pending deal${skipped.length === 1 ? "" : "s"} could not be priced</summary><ul class="note" style="padding-left:18px">` +
@@ -454,23 +688,28 @@ function renderDeal() {
   const fitTxt = f.basis === "quotes" ? num(f.mean_abs_error_half_spreads, 2) : f.quotes + (f.quotes === 1 ? " quote" : " quotes");
   const fitSub = f.basis === "quotes" ? `half-spreads, ${f.quotes} quotes` : "fit to stock price and priors";
   $("#deal").innerHTML = `
-    <div class="dealhead"><div><h2>${esc(r.target || r.ticker)} <span class="tag" style="font:500 13px Inter,sans-serif">${esc(r.ticker)}</span></h2>
+    <div class="appear">
+    <div class="dealhead"><div><h2>${esc(r.target || r.ticker)} <span class="tag">${esc(r.ticker)}</span></h2>
       <div class="terms">${meta.join(" · ")}</div>
-      <div class="tierline"><i class="dot t-${sum.tier}"></i>${esc(tierText(sum)).replace(/^([^:]+):/, "<b>$1</b>:")}</div></div></div>
+      <div class="tierline tier-${sum.tier}" title="${esc(tierText(sum))}">${esc(TIERS[sum.tier].label)}</div></div></div>
     <div class="figs">
-      <div class="fig1"><div class="l">Chance it closes</div><div class="v">${pct(f.p_close)}</div><div class="s">solved from the stock price</div></div>
-      <div class="fig1"><div class="l">If it breaks</div><div class="v">${money(f.fallback, f.fallback < 100 ? 2 : 0)}</div><div class="s">${pct(f.fallback / i.spot - 1)} from today</div></div>
-      <div class="fig1"><div class="l">Expected wait</div><div class="v">${Math.round(365 * f.expected_wait_years)} days</div><div class="s">until closed or broken</div></div>
-      <div class="fig1"><div class="l">Fit error</div><div class="v">${fitTxt}</div><div class="s">${fitSub}</div></div>
+      <div class="fig1"><div class="v">${pct(f.p_close)}</div><div class="l">Closes</div></div>
+      <div class="fig1"><div class="v">${money(f.fallback, f.fallback < 100 ? 2 : 0)}</div><div class="l">If it breaks</div></div>
+      <div class="fig1"><div class="v">${Math.round(365 * f.expected_wait_years)}</div><div class="l">Days</div></div>
+      <div class="fig1"><div class="v">${fitTxt}</div><div class="l">Fit</div></div>
     </div>
     ${warns.length ? `<ul class="warn">${warns.map((w) => `<li class="${esc(w.key)}">${esc(w.text)}</li>`).join("")}</ul>` : ""}
+    </div>
+    <div class="appear">
     <div class="fates" id="fates"></div>
     <div class="legend" id="fateslegend"></div>
     <div class="fig tall" id="dist"><svg></svg></div>
+    <div class="legend" id="distkey"></div>
     <div class="hz" id="hz"></div>
     <div class="row" style="margin-top:8px"><label style="grid-auto-flow:column;align-items:center;gap:10px">Horizon
-      <input type="range" id="hzr" min="5" max="540" step="1" value="${horizon}"></label><span class="note" id="hzlab"></span></div>`;
-  $("#hz").innerHTML = d.exps.slice(0, 10).map((e) => `<button data-e="${e}" class="${e === expSel ? "on" : ""}">${fdate(e, false)}${d.quotes.some((q) => q.exp === e) ? "" : ""}</button>`).join("");
+      <input type="range" id="hzr" min="5" max="540" step="1" value="${horizon}"></label><span class="note" id="hzlab"></span></div>
+    </div>`;
+  $("#hz").innerHTML = d.exps.slice(0, 10).map((e) => `<button data-e="${e}" class="tone-blue ${e === expSel ? "on" : ""}">${pillIcon("date")}${fdate(e, false)}</button>`).join("");
   $$("#hz button").forEach((b) => b.onclick = () => { expSel = b.dataset.e; horizon = days(d.asof, expSel); updateHorizon(); });
   $("#hzr").oninput = (e) => { horizon = +e.target.value; expSel = d.exps.find((x) => days(d.asof, x) === horizon) || null; updateHorizon(true); };
   observe($("#dist"), drawDist);
@@ -488,9 +727,9 @@ function updateHorizon(fromSlider) {
 function updateFates(c) {
   const d = cur, when = addDays(d.asof, horizon);
   const parts = [["closed", "Closed", c.w_c], ["pending", "Still pending", c.w_p], ["broken", "Broken", c.w_b]];
-  $("#fates").innerHTML = parts.map(([k, n, w]) => `<div style="flex:${Math.max(w, 0.0001)} 1 0;background:var(--${k})" title="${n} ${pct(w, 1)}">${w > 0.09 ? n + " " + pct(w) : w > 0.035 ? pct(w) : ""}</div>`).join("");
-  $("#fateslegend").innerHTML = parts.map(([k, n, w]) => `<span><i style="background:var(--${k})"></i>${n} ${pct(w, 1)}</span>`).join("") +
-    `<span>on ${fdate(when)} (${horizon} days)</span>`;
+  $("#fates").innerHTML = parts.map(([k, n, w]) => `<div style="flex:${Math.max(w, 0.0001)} 1 0;--c:var(--${k})" title="${n} ${pct(w, 1)}"></div>`).join("");
+  $("#fateslegend").innerHTML = parts.map(([k, n, w]) => `<span><b>${pct(w)}</b><i style="background:var(--${k})"></i>${n}</span>`).join("") +
+    `<span><b>${horizon}</b>days</span>`;
   const lab = $("#hzlab");
   if (lab) lab.textContent = fdate(when) + (expSel ? " · listed expiry" : "");
 }
@@ -506,6 +745,7 @@ function observe(box, fn) {
   figs.set(box, { ro, draw });
 }
 function redraw() { for (const [box, f] of figs) if (box.isConnected) f.draw(); else { f.ro.disconnect(); figs.delete(box); } }
+addEventListener("themechange", redraw);
 function ticks(lo, hi, n) {
   const span = hi - lo, step0 = span / Math.max(n, 1), mag = 10 ** Math.floor(Math.log10(step0));
   const step = [1, 2, 2.5, 5, 10].map((m) => m * mag).find((s) => span / s <= n) || 10 * mag;
@@ -514,10 +754,78 @@ function ticks(lo, hi, n) {
   return out;
 }
 const path = (pts) => pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + "," + p[1].toFixed(1)).join("");
+function strokeLine(pts, color, width, dash) {
+  if (!pts || pts.length < 2) return "";
+  return `<path d="${path(pts)}" fill="none" stroke="${color}" stroke-width="${width}" stroke-linejoin="round" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ""}/>`;
+}
+function seriesArea(pts, baseY, color, opacity) {
+  if (!pts || pts.length < 2) return "";
+  const a = pts[0], b = pts[pts.length - 1];
+  return `<path d="${path(pts)} L${b[0].toFixed(1)},${baseY.toFixed(1)} L${a[0].toFixed(1)},${baseY.toFixed(1)} Z" fill="${color}" fill-opacity="${opacity}"/>` + strokeLine(pts, color, 1.75);
+}
 const tx = (x, y, s, a = "middle", cls = "") => `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${a}" class="${cls}">${esc(s)}</text>`;
+const PIX = 4;
+const DOT = 9;
+const snap = (n) => Math.round(n / PIX) * PIX;
+const playOf = (svg) => svg.dataset.px !== "1" && !matchMedia("(prefers-reduced-motion: reduce)").matches;
+function commitFig(svg, html, play) {
+  svg.dataset.px = "1";
+  svg.innerHTML = play ? `<g class="px-in">${html}</g>` : html;
+}
+function guide(x1, y1, x2, y2) {
+  const n = (v) => typeof v === "number" ? v.toFixed(1) : v;
+  return `<line x1="${n(x1)}" y1="${n(y1)}" x2="${n(x2)}" y2="${n(y2)}" stroke="var(--mark)" stroke-width="1.75"/>`;
+}
+function ringOf(fill) {
+  return String(fill).indexOf("pending") >= 0 ? "#0A1F3D" : "#FFFFFF";
+}
+function dot(cx, cy, r, color, opacity, stroke) {
+  if (!(r > 0.6)) return "";
+  const edge = stroke ? ` stroke="${stroke}" stroke-width="2"` : "";
+  return `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r.toFixed(2)}" fill="${color}" opacity="${opacity}"${edge}/>`;
+}
+function dotColumn(x, top, bot, color, opacity, ring) {
+  let s = "";
+  const stroke = ring ? ringOf(color) : "";
+  for (let y = bot - DOT / 2; y > top - DOT * 0.2; y -= DOT) {
+    const into = y - top;
+    if (into < -DOT * 0.15) continue;
+    const edge = Math.max(0.34, Math.min(1, (into + DOT * 0.15) / (DOT * 0.85)));
+    s += dot(x, y, DOT * (0.16 + 0.30 * edge), color, opacity, stroke);
+  }
+  return s;
+}
+function pixelColumns(x0, x1, bot, sample, color, opacity, guideX) {
+  let s = "";
+  for (let x = x0 + DOT / 2; x < x1; x += DOT) {
+    const top = sample(x);
+    if (bot - top < 2) continue;
+    s += dotColumn(x, top, bot, color, opacity, guideX != null && Math.abs(x - guideX) <= DOT * 0.5);
+  }
+  return s;
+}
+function dotSpan(x, y0, y1, color, opacity, r) {
+  const lo = Math.min(y0, y1), hi = Math.max(y0, y1), rad = r || DOT * 0.32;
+  if (hi - lo < DOT) return dot(x, (lo + hi) / 2, rad, color, opacity);
+  let s = "";
+  for (let y = lo + DOT / 2; y < hi; y += DOT) s += dot(x, y, rad, color, opacity);
+  return s;
+}
+function dotPath(pts, color, opacity, r) {
+  if (!pts.length) return "";
+  const rad = r || DOT * 0.34;
+  let s = dot(pts[0][0], pts[0][1], rad, color, opacity);
+  for (let i = 1; i < pts.length; i++) {
+    const a = pts[i - 1], b = pts[i], dx = b[0] - a[0], dy = b[1] - a[1];
+    const n = Math.max(1, Math.round((Math.hypot(dx, dy) || 1) / (DOT * 1.15)));
+    for (let k = 1; k <= n; k++) s += dot(a[0] + dx * k / n, a[1] + dy * k / n, rad, color, opacity);
+  }
+  return s;
+}
 
 /* ---------- the picture: where the stock could be ---------- */
 function drawDist(svg, W, H) {
+  const play = playOf(svg);
   const d = cur, st = d.st, T = horizon / 365, r = d.rate(T), c = stateAt(d, T);
   const sb = Math.sqrt(c.v_b), sp = Math.sqrt(c.v_p), sc = Math.sqrt(c.v_c), cashDeal = c.stock_frac < 0.01;
   const raised = c.m_close * (1 + st.u);
@@ -525,62 +833,37 @@ function drawDist(svg, W, H) {
   let hi = Math.max(raised * 1.03, c.m_p * Math.exp(3.2 * sp), d.deal.spot * 1.06, cashDeal ? 0 : c.m_close * Math.exp(2.6 * sc));
   if (c.w_b > 0.002) hi = Math.max(hi, Math.min(c.m_b * Math.exp(2.2 * sb), raised * 1.25));
   lo = Math.max(lo, 0.01);
-  const m = { l: 12, r: 14, t: 36, b: 34 }, iw = W - m.l - m.r, ih = H - m.t - m.b;
+  const m = { l: 8, r: 12, t: 12, b: 32 }, iw = W - m.l - m.r, ih = H - m.t - m.b;
   const X = (v) => m.l + (v - lo) / (hi - lo) * iw;
-  const N = Math.max(160, Math.min(520, Math.round(iw)));
+  const N = Math.max(80, Math.min(240, Math.round(iw / 4)));
   const xs = Array.from({ length: N + 1 }, (_, k) => lo + (hi - lo) * k / N);
   const brk = xs.map((x) => c.w_b * TS.lognormalPdf(x, c.m_b, c.v_b));
   const pnd = xs.map((x) => c.w_p * TS.lognormalPdf(x, c.m_p, c.v_p));
   const cls = cashDeal ? null : xs.map((x) => c.w_c * ((1 - c.psi) * TS.lognormalPdf(x, c.m_close, c.v_c) + c.psi * TS.lognormalPdf(x, raised, c.v_c)));
   const ymax = Math.max(1e-12, ...brk, ...pnd, ...(cls || [0])) * 1.08;
   const Y = (v) => m.t + ih - v / ymax * ih;
-  const area = (ys) => path([[X(lo), Y(0)], ...xs.map((x, k) => [X(x), Y(ys[k])]), [X(hi), Y(0)]]) + "Z";
+  const base = m.t + ih;
+  const curve = (ys) => xs.map((x, k) => [X(x), Y(ys[k] || 0)]);
   let s = "";
-  for (const t of ticks(lo, hi, Math.max(3, Math.floor(iw / 90)))) s += `<line x1="${X(t)}" x2="${X(t)}" y1="${m.t + ih}" y2="${m.t + ih + 4}" stroke="var(--faint)"/>` + tx(X(t), m.t + ih + 18, "$" + (t >= 100 ? nf(0).format(t) : nf(t < 10 ? 2 : 1).format(t)));
-  s += `<path d="${area(brk)}" fill="var(--broken)" fill-opacity=".85"/>`;
-  s += `<path d="${area(pnd)}" fill="var(--pending)" fill-opacity=".9"/>`;
-  if (cls) s += `<path d="${area(cls)}" fill="var(--closed)" fill-opacity=".9"/>`;
-  s += `<line x1="${m.l}" x2="${m.l + iw}" y1="${m.t + ih}" y2="${m.t + ih}" stroke="var(--ink)"/>`;
-  // today's price
+  for (const t of ticks(lo, hi, Math.max(3, Math.floor(iw / 90)))) s += `<rect x="${X(t).toFixed(1)}" y="${base}" width="1.5" height="4" fill="var(--faint)"/>` + tx(X(t), base + 18, "$" + (t >= 100 ? nf(0).format(t) : nf(t < 10 ? 2 : 1).format(t)));
+  s += `<line x1="${m.l}" x2="${m.l + iw}" y1="${base}" y2="${base}" stroke="var(--ink)" stroke-width="1.5"/>`;
+  s += seriesArea(curve(brk), base, "var(--broken)", 0.28);
+  s += seriesArea(curve(pnd), base, "var(--pending)", 0.55);
+  if (cls) s += seriesArea(curve(cls), base, "var(--closed)", 0.4);
   const xs0 = X(d.deal.spot);
-  s += `<line x1="${xs0}" x2="${xs0}" y1="${m.t - 6}" y2="${m.t + ih}" stroke="var(--ink)" stroke-dasharray="3 3"/>`;
-  // closed state: a spike at the offer for cash deals
-  const labels = [];
-  if (cashDeal && c.w_c < 0.003) {
-    /* nothing to draw: the deal is read as almost certain not to close by this date */
-  } else if (cashDeal) {
-    const xc = X(c.m_close), hr = c.psi > 0 ? Math.max(4, ih * c.psi / Math.max(1 - c.psi, 1e-9)) : 0;
-    s += `<line x1="${xc}" x2="${xc}" y1="${m.t + ih}" y2="${m.t + 4}" stroke="var(--closed)" stroke-width="3"/><circle cx="${xc}" cy="${m.t + 4}" r="4.5" fill="var(--closed)"/>`;
-    if (c.w_c * c.psi > 0.003) s += `<line x1="${X(raised)}" x2="${X(raised)}" y1="${m.t + ih}" y2="${m.t + ih - Math.min(hr, ih * 0.5)}" stroke="var(--closed)" stroke-width="2"/>`;
-    labels.push({ x: xc, y: m.t - 8, t: `Closes ${pct(c.w_c * (1 - c.psi))}: ${money(c.m_close)}`, k: "closed" });
-  } else {
-    let km = 0; cls.forEach((v, k) => { if (v > cls[km]) km = k; });
-    labels.push({ x: X(xs[km]), y: Y(cls[km]) - 10, t: `Closes ${pct(c.w_c)}: about ${money(c.m_close)}`, k: "closed" });
+  s += `<line x1="${xs0.toFixed(1)}" x2="${xs0.toFixed(1)}" y1="${m.t}" y2="${base}" stroke="var(--mark)" stroke-width="1.25"/>`;
+  if (cashDeal && c.w_c >= 0.003) {
+    const xc = X(c.m_close), top = base - Math.max(28, ih * Math.min(c.w_c, 0.8));
+    s += `<line x1="${xc.toFixed(1)}" x2="${xc.toFixed(1)}" y1="${base}" y2="${top.toFixed(1)}" stroke="var(--closed)" stroke-width="2.5" stroke-linecap="round"/>`;
   }
-  let kp = 0; pnd.forEach((v, k) => { if (v > pnd[kp]) kp = k; });
-  if (c.w_p > 0.004) labels.push({ x: X(xs[kp]), y: Y(pnd[kp]) - 10, t: `Pending ${pct(c.w_p)}`, k: "pending" });
-  let kb = 0; brk.forEach((v, k) => { if (v > brk[kb]) kb = k; });
-  if (c.w_b > 0.004) labels.push({ x: X(xs[kb]), y: Math.min(Y(brk[kb]) - 10, m.t + ih - 18), t: `Breaks ${pct(c.w_b)}: near ${money(c.m_b, c.m_b < 100 ? 2 : 0)}`, k: "broken" });
-  labels.push({ x: xs0, y: m.t + ih - 6, t: "Stock " + money(d.deal.spot), k: "ink", side: true });
-  // place labels without collisions: keep inside, nudge upwards on overlap
-  const placed = [];
-  for (const L of labels) {
-    const w = L.t.length * 6.9 + 6;
-    let a = "middle", x = L.x;
-    if (L.side) { a = x > m.l + iw * 0.6 ? "end" : "start"; x += a === "end" ? -6 : 6; }
-    let x0 = a === "middle" ? x - w / 2 : a === "start" ? x : x - w;
-    if (x0 < m.l) { x += m.l - x0; x0 = m.l; }
-    if (x0 + w > m.l + iw) { x -= x0 + w - (m.l + iw); x0 = m.l + iw - w; }
-    let y = Math.max(L.y, 14);
-    for (let tries = 0; tries < 8; tries++) {
-      const hit = placed.find((p) => !(x0 + w < p.x0 || x0 > p.x0 + p.w) && Math.abs(p.y - y) < 16);
-      if (!hit) break;
-      y = L.side ? hit.y + 17 : hit.y - 17;
-    }
-    placed.push({ x0, w, y });
-    s += `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${a}" class="k" style="fill:var(--${L.k === "ink" ? "ink" : L.k})">${esc(L.t)}</text>`;
-  }
-  svg.innerHTML = s;
+  const key = [];
+  if (c.w_c > 0.004) key.push(`<span><i style="background:var(--closed)"></i><b>${pct(c.w_c)}</b> Closes ${money(c.m_close)}</span>`);
+  if (c.w_p > 0.004) key.push(`<span><i style="background:var(--pending)"></i><b>${pct(c.w_p)}</b> Pending</span>`);
+  if (c.w_b > 0.004) key.push(`<span><i style="background:var(--broken)"></i><b>${pct(c.w_b)}</b> Breaks ${money(c.m_b, c.m_b < 100 ? 2 : 0)}</span>`);
+  key.push(`<span><i style="background:var(--mark)"></i><b>${money(d.deal.spot)}</b> Stock</span>`);
+  const slot = document.getElementById("distkey");
+  if (slot) slot.innerHTML = key.join("");
+  commitFig(svg, s, play);
 }
 
 /* ---------- smile ---------- */
@@ -598,6 +881,7 @@ function renderSmileSection() {
 }
 
 function drawSmile(svg, W, H) {
+  const play = playOf(svg);
   const d = cur, T = horizon / 365, r = d.rate(T), fwd = d.deal.spot * Math.exp((r - d.deal.q_div) * T), disc = Math.exp(-r * T);
   const rows = expSel ? d.raw.filter((q) => q.exp === expSel && q.reason !== "in_the_money" && q.reason !== "expiry") : [];
   const ivs = rows.map((q) => ({ q, b: q.bid > 0 ? TS.impliedVol(q.bid, q.fwd, q.K, q.T, q.disc, q.call) : null, a: q.ask > 0 ? TS.impliedVol(q.ask, q.fwd, q.K, q.T, q.disc, q.call) : null }));
@@ -619,46 +903,57 @@ function drawSmile(svg, W, H) {
   for (const t of ticks(vLo, vHi, 5)) s += `<line x1="${m.l}" x2="${m.l + iw}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--rule)"/>` + tx(m.l - 6, Y(t) + 4, pct(t), "end");
   for (const t of ticks(kLo, kHi, Math.max(3, Math.floor(iw / 80)))) s += tx(X(t), m.t + ih + 18, "$" + nf(t >= 100 ? 0 : 1).format(t));
   s += `<line x1="${m.l}" x2="${m.l + iw}" y1="${m.t + ih}" y2="${m.t + ih}" stroke="var(--ink)"/>`;
-  // offer and fallback guides
-  for (const [v, lab, col] of [[d.deal.offer, "offer", "--closed"], [d.fit.fallback, "fallback", "--broken"], [d.deal.spot, "stock", "--ink"]]) {
-    if (v >= kLo && v <= kHi) s += `<line x1="${X(v)}" x2="${X(v)}" y1="${m.t}" y2="${m.t + ih}" stroke="var(${col})" stroke-opacity=".5" stroke-dasharray="2 4"/>` + tx(X(v), m.t + 10, lab, "middle");
+  for (const [v, col, dash] of [[d.deal.offer, "--closed", "4 3"], [d.fit.fallback, "--broken", "4 3"], [d.deal.spot, "--ink", ""]]) {
+    if (v < kLo || v > kHi) continue;
+    const x = X(v);
+    s += `<line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${m.t}" y2="${m.t + ih}" stroke="var(${col})" stroke-width="1.25"${dash ? ` stroke-dasharray="${dash}"` : ""}/>`;
   }
   s += `<line x1="${m.l}" x2="${m.l + iw}" y1="${Y(vol0)}" y2="${Y(vol0)}" stroke="var(--faint)" stroke-width="1.5" stroke-dasharray="6 4"/>`;
-  // Black–Scholes is labelled at the left end, below its line if the model curve starts close above it
-  const near = model.length && Math.abs(Y(model[0][1]) - (Y(vol0) - 6)) < 16 && Y(model[0][1]) <= Y(vol0);
-  s += tx(m.l + 4, Y(vol0) + (near ? 16 : -6), "Black–Scholes " + pct(vol0), "start");
   for (const v of ivs) {
     const x = X(v.q.K), used = v.q.used, col = used ? "var(--ink)" : "var(--faint)";
     if (v.b != null && v.b > vHi) continue;
-    if (v.b != null && v.a != null) s += `<line x1="${x}" x2="${x}" y1="${Y(Math.min(v.a, vHi))}" y2="${Y(v.b)}" stroke="${col}" stroke-width="${used ? 3 : 2}" stroke-linecap="round" stroke-opacity="${used ? 1 : .55}"/>`;
-    else if (v.a != null) s += `<line x1="${x}" x2="${x}" y1="${Y(Math.min(v.a, vHi))}" y2="${m.t + ih}" stroke="${col}" stroke-width="1.5" stroke-opacity=".35" stroke-dasharray="2 3"/>`;
+    if (v.b != null && v.a != null) {
+      const y1 = Y(Math.min(v.a, vHi)), y2 = Y(v.b);
+      s += `<line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${y1.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${col}" stroke-width="${used ? 2.5 : 1.5}" stroke-linecap="round" opacity="${used ? 1 : 0.45}"/>`;
+    }
   }
-  if (model.length) s += `<path d="${path(model.map(([K, v]) => [X(K), Y(v)]))}" fill="none" stroke="var(--closed)" stroke-width="2.5"/>`;
-  const last = model[model.length - 1];
-  if (last) s += tx(Math.min(X(last[0]), m.l + iw) - 4, Y(last[1]) - 8, "model", "end", "k");
-  if (!expSel) s += tx(m.l + iw / 2, m.t + ih / 2, "No listed expiry at this horizon: model only", "middle");
-  svg.innerHTML = s;
+  if (model.length) s += strokeLine(model.map(([K, v]) => [X(K), Y(v)]), "var(--closed)", 2);
+  if (!expSel) s += tx(m.l + iw / 2, m.t + ih / 2, "No listed expiry at this horizon", "middle");
+  const smileKey = document.getElementById("smilekey");
+  if (smileKey) smileKey.innerHTML = [
+    `<span><i style="background:var(--closed)"></i> Model</span>`,
+    `<span><i style="background:var(--ink)"></i> Quoted</span>`,
+    `<span><i style="background:var(--faint)"></i> Black–Scholes ${pct(vol0)}</span>`,
+    `<span><i style="background:var(--closed)"></i> Offer ${money(d.deal.offer)}</span>`,
+    `<span><i style="background:var(--broken)"></i> Fallback ${money(d.fit.fallback)}</span>`,
+    `<span><i style="background:var(--mark)"></i> Stock ${money(d.deal.spot)}</span>`
+  ].join("");
+  commitFig(svg, s, play);
 }
 
 function drawWeights(svg, W, H) {
-  const d = cur, Tmax = Math.max(1.2, horizon / 365 * 1.3), n = 120;
-  const pts = Array.from({ length: n + 1 }, (_, k) => { const T = Tmax * k / n; const c = k ? stateAt(d, T) : { w_c: 0, w_b: 0, w_p: 1 }; return [T, c.w_c, c.w_p, c.w_b]; });
-  const m = { l: 40, r: 104, t: 12, b: 34 }, iw = W - m.l - m.r, ih = H - m.t - m.b;
+  const play = playOf(svg);
+  const d = cur, Tmax = Math.max(1.2, horizon / 365 * 1.3);
+  const m = { l: 40, r: 12, t: 12, b: 34 }, iw = W - m.l - m.r, ih = H - m.t - m.b;
   const X = (T) => m.l + T / Tmax * iw, Y = (v) => m.t + ih - v * ih;
-  const band = (a, b) => path(pts.map((p) => [X(p[0]), Y(a(p))]).concat(pts.slice().reverse().map((p) => [X(p[0]), Y(b(p))]))) + "Z";
-  let s = "";
-  s += `<path d="${band((p) => p[1], () => 0)}" fill="var(--closed)"/>`;
-  s += `<path d="${band((p) => p[1] + p[2], (p) => p[1])}" fill="var(--pending)"/>`;
-  s += `<path d="${band(() => 1, (p) => p[1] + p[2])}" fill="var(--broken)"/>`;
+  const n = 64;
+  const Ts = Array.from({ length: n + 1 }, (_, i) => Tmax * i / n);
+  const states = Ts.map((T) => T < 1e-4 ? { w_c: 0, w_p: 1, w_b: 0 } : stateAt(d, T));
+  const band = (loOf, hiOf, color) => {
+    const top = states.map((c, i) => [X(Ts[i]), Y(hiOf(c))]);
+    const bot = states.map((c, i) => [X(Ts[i]), Y(loOf(c))]).reverse();
+    return `<path d="${path(top.concat(bot))} Z" fill="${color}"/>`;
+  };
+  let s = band((c) => c.w_c + c.w_p, () => 1, "var(--broken)");
+  s += band((c) => c.w_c, (c) => c.w_c + c.w_p, "var(--pending)");
+  s += band(() => 0, (c) => c.w_c, "var(--closed)");
+  const xh = X(horizon / 365);
+  s += `<line x1="${xh.toFixed(1)}" x2="${xh.toFixed(1)}" y1="${m.t}" y2="${m.t + ih}" stroke="var(--mark)" stroke-width="1.25"/>`;
   for (const t of [0, 0.25, 0.5, 0.75, 1]) s += tx(m.l - 6, Y(t) + 4, pct(t), "end");
   for (let mo = 0; mo <= Tmax * 12 + 1e-9; mo += Tmax > 1.6 ? 6 : 3) s += tx(X(mo / 12), m.t + ih + 18, mo ? mo + "m" : "now");
-  const xh = X(horizon / 365);
-  s += `<line x1="${xh}" x2="${xh}" y1="${m.t - 4}" y2="${m.t + ih}" stroke="var(--bg)" stroke-width="3"/><line x1="${xh}" x2="${xh}" y1="${m.t - 4}" y2="${m.t + ih}" stroke="var(--ink)" stroke-width="1.5"/>`;
-  const e = pts[n];
-  const ys = [["Closed", Y(e[1] / 2), "closed"], ["Pending", Y(e[1] + e[2] / 2), "pending"], ["Broken", Y(e[1] + e[2] + e[3] / 2), "broken"]];
-  for (let k = 1; k < ys.length; k++) if (ys[k][1] > ys[k - 1][1] - 15) ys[k][1] = ys[k - 1][1] - 15;
-  for (const [n2, y, k] of ys) s += `<text x="${m.l + iw + 8}" y="${(y + 4).toFixed(1)}" class="k" style="fill:var(--${k})">${n2}</text>`;
-  svg.innerHTML = s;
+  const weightKey = document.getElementById("weightkey");
+  if (weightKey) weightKey.innerHTML = `<span><i style="background:var(--closed)"></i> Closed</span><span><i style="background:var(--pending)"></i> Pending</span><span><i style="background:var(--broken)"></i> Broken</span><span><i style="background:var(--mark)"></i> This horizon</span>`;
+  commitFig(svg, s, play);
 }
 
 /* ---------- quotes and the calculator ---------- */
@@ -700,11 +995,10 @@ function calc() {
   const dl = TS.delta(d.st, d.deal, d.vals, K, T, call, r);
   const mk = d.raw.find((x) => x.exp === e && x.K === K && x.call === call);
   const tot = res.price || 1e-12, P = res.parts;
-  const seg = (k, v) => `<div style="flex:${Math.max(v / tot, 0)} 1 0;background:var(--${k})" title="${k} ${money(v, 3)}"></div>`;
-  $("#cout").innerHTML = `<div class="note">Model value of the ${num(K, K % 1 ? 2 : 0)} ${call ? "call" : "put"}, ${fdate(e)}</div>
-    <div class="big">${money(res.price, res.price < 1 ? 3 : 2)}</div>
+  const seg = (k, v) => `<div style="flex:${Math.max(v / tot, 0)} 1 0;--c:var(--${k})" title="${k} ${money(v, 3)}"></div>`;
+  $("#cout").innerHTML = `<div class="big">${money(res.price, res.price < 1 ? 3 : 2)}</div>
     <div class="parts">${seg("closed", P.closed)}${seg("pending", P.pending)}${seg("broken", P.broken)}</div>
-    <div class="legend"><span><i style="background:var(--closed)"></i>if it closes ${money(P.closed, 3)}</span><span><i style="background:var(--pending)"></i>if still pending ${money(P.pending, 3)}</span><span><i style="background:var(--broken)"></i>if it breaks ${money(P.broken, 3)}</span></div>
+    <div class="legend"><span><b>${money(P.closed, 2)}</b><i style="background:var(--closed)"></i>Closes</span><span><b>${money(P.pending, 2)}</b><i style="background:var(--pending)"></i>Pending</span><span><b>${money(P.broken, 2)}</b><i style="background:var(--broken)"></i>Breaks</span></div>
     <table class="qt" style="margin-top:10px"><tbody>
       <tr><td>Black–Scholes at ${pct(d.deal.vol_ref)}</td><td>${money(bs, 3)}</td></tr>
       <tr><td>Delta (closing chance re-solved)</td><td>${num(dl, 3)}</td></tr>
@@ -732,7 +1026,8 @@ function renderHistory() {
   });
 }
 function drawLines(svg, W, H, h, series, [lo, hi], fmt) {
-  const m = { l: 48, r: 70, t: 12, b: 30 }, iw = W - m.l - m.r, ih = H - m.t - m.b;
+  const play = playOf(svg);
+  const m = { l: 48, r: 12, t: 12, b: 30 }, iw = W - m.l - m.r, ih = H - m.t - m.b;
   const t0 = utc(h[0].date), t1 = Math.max(utc(h[h.length - 1].date), t0 + 864e5);
   const X = (s) => m.l + (utc(s) - t0) / (t1 - t0) * iw, Y = (v) => m.t + ih - (v - lo) / (hi - lo) * ih;
   let s = "";
@@ -743,14 +1038,13 @@ function drawLines(svg, W, H, h, series, [lo, hi], fmt) {
   for (const S of series) {
     const pts = h.filter((x) => x[S.k] != null).map((x) => [X(x.date), Y(x[S.k]), x.few]);
     if (!pts.length) continue;
-    s += `<path d="${path(pts)}" fill="none" stroke="var(${S.col})" stroke-width="2"/>`;
-    if (series.length === 1) for (const p of pts) s += `<circle cx="${p[0]}" cy="${p[1]}" r="3.6" fill="${p[2] ? "var(--bg)" : `var(${S.col})`}" stroke="var(${S.col})" stroke-width="1.6"/>`;
-    ends.push({ y: pts[pts.length - 1][1], S, v: h[h.length - 1][S.k] });
+    s += strokeLine(pts.map((p) => [p[0], p[1]]), `var(${S.col})`, 2);
+    if (series.length === 1) for (const p of pts) if (p[2]) s += `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3.5" fill="var(--stage)" stroke="var(${S.col})" stroke-width="1.75"/>`;
+    ends.push(S);
   }
-  ends.sort((a, b) => a.y - b.y);
-  for (let k = 1; k < ends.length; k++) if (ends[k].y < ends[k - 1].y + 15) ends[k].y = ends[k - 1].y + 15;
-  for (const e of ends) s += `<text x="${m.l + iw + 6}" y="${(e.y + 4).toFixed(1)}" class="k" style="fill:var(${e.S.col})">${esc(e.S.lab)}</text>`;
-  svg.innerHTML = s;
+  const key = svg.parentElement && svg.parentElement.nextElementSibling;
+  if (key && key.classList.contains("legend")) key.innerHTML = ends.map((S) => `<span><i style="background:var(${S.col})"></i> ${esc(S.lab)}</span>`).join("");
+  commitFig(svg, s, play);
 }
 
 /* ---------- evidence (numbers from the paper) ---------- */
@@ -764,22 +1058,23 @@ const EVIDENCE = [
   ["Recent deals 2022–26: outer strikes, vs tuned smile", 0.97, 0.85, 1.07, "recent"],
 ];
 function drawEvidence(svg, W, H) {
+  const play = playOf(svg);
   const narrow = W < 560, m = { l: narrow ? 8 : 300, r: 56, t: 24, b: 30 }, iw = W - m.l - m.r;
   const rowH = narrow ? 44 : (H - m.t - m.b) / EVIDENCE.length, lo = Math.log(0.3), hi = Math.log(2);
   const X = (v) => m.l + (Math.log(v) - lo) / (hi - lo) * iw;
   let s = "";
   const bottom = m.t + rowH * EVIDENCE.length;
-  for (const t of [0.3, 0.5, 0.75, 1, 1.5, 2]) s += `<line x1="${X(t)}" x2="${X(t)}" y1="${m.t - 6}" y2="${bottom}" stroke="${t === 1 ? "var(--ink)" : "var(--rule)"}" ${t === 1 ? 'stroke-dasharray="4 3"' : ""}/>` + tx(X(t), bottom + 18, t === 1 ? "1 (equal)" : String(t));
+  for (const t of [0.3, 0.5, 0.75, 1, 1.5, 2]) s += (t === 1 ? guide(X(t), m.t - 6, X(t), bottom) : `<line x1="${X(t)}" x2="${X(t)}" y1="${m.t - 6}" y2="${bottom}" stroke="var(--rule)"/>`) + tx(X(t), bottom + 18, t === 1 ? "1 (equal)" : String(t));
   s += tx(X(0.55), m.t - 10, "← model more accurate", "middle") + tx(X(1.45), m.t - 10, "alternative more accurate →", "middle");
   EVIDENCE.forEach(([lab, v, a, b, grp], k) => {
     const y = m.t + rowH * k + rowH * (narrow ? 0.72 : 0.5);
     const col = b < 1 ? "var(--closed)" : a > 1 ? "var(--broken)" : "var(--faint)";
     if (narrow) s += `<text x="${m.l}" y="${(y - 14).toFixed(1)}" text-anchor="start" class="k">${esc(lab)}</text>`;
     else s += `<text x="${m.l - 12}" y="${(y + 4).toFixed(1)}" text-anchor="end" class="${grp === "recent" ? "" : "k"}">${esc(lab)}</text>`;
-    s += `<line x1="${X(a)}" x2="${X(b)}" y1="${y}" y2="${y}" stroke="${col}" stroke-width="3" stroke-linecap="round"/><circle cx="${X(v)}" cy="${y}" r="6" fill="${col}" stroke="var(--bg)" stroke-width="2"/>`;
+    s += `<line x1="${X(a).toFixed(1)}" x2="${X(b).toFixed(1)}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${col}" stroke-width="2" stroke-linecap="round"/><circle cx="${X(v).toFixed(1)}" cy="${y.toFixed(1)}" r="4.5" fill="${col}"/>`;
     s += `<text x="${m.l + iw + 8}" y="${(y + 4).toFixed(1)}" text-anchor="start" class="k">${v.toFixed(2)}</text>`;
   });
-  svg.innerHTML = s;
+  commitFig(svg, s, play);
   svg.parentElement.style.minHeight = (narrow ? m.t + 44 * EVIDENCE.length + m.b : 380) + "px";
 }
 
@@ -902,9 +1197,8 @@ function boot(board) {
   const ok = ALL.filter((d) => !d.row.error);
   const fit = ok.filter((d) => d.fit.basis === "quotes").length;
   $("#meta").innerHTML = `<div><b>${ok.length}</b>pending deals</div><div><b>${fit}</b>fitted to quotes</div><div><b>${fdate(board.as_of)}</b>prices as of</div>`;
-  $("#dek").textContent = `${ok.length} pending US takeovers, priced from their option quotes with a model trained on 502 past deals. Pick a deal to see how its options say it will end.`;
   $$("#boardtable th").forEach((th) => th.onclick = () => { const k = th.dataset.k; sortDir = sortKey === k ? -sortDir : (k === "ticker" ? 1 : -1); sortKey = k; renderBoard(); });
-  $("#boardtable tbody").onclick = (e) => { const tr = e.target.closest("tr[data-t]"); if (tr) { const d = ALL.find((x) => x.row.ticker === tr.dataset.t); if (d) select(d); } };
+  $("#boardtable tbody").onclick = (e) => { const tr = e.target.closest("tr[data-t]"); if (tr) { const d = ALL.find((x) => x.row.ticker === tr.dataset.t); if (d) select(d); const sc = tr.closest(".scroll"); if (sc) sc.scrollLeft = 0; } };
   $("#filter").oninput = renderBoard;
   renderSettings();
   renderResolved(board.resolved);
@@ -930,6 +1224,26 @@ function fetchSettingsOnly() {
   renderSettings();
   observe($("#evfig"), drawEvidence);
 }
+}
+</script>
+<script>
+{
+const sun = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/>';
+const moon = '<path d="M20 15.5A8 8 0 1 1 9.5 4 6.5 6.5 0 0 0 20 15.5z"/>';
+const themeBtn = document.getElementById("theme");
+function paintTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  const light = theme === "light";
+  themeBtn.setAttribute("aria-pressed", light ? "true" : "false");
+  const next = light ? "Dark" : "Light";
+  themeBtn.setAttribute("aria-label", next);
+  document.getElementById("theme-label").textContent = next;
+  document.getElementById("theme-ico").innerHTML = light ? moon : sun;
+  try { localStorage.setItem("takeover-theme", theme); } catch (e) {}
+  dispatchEvent(new Event("themechange"));
+}
+paintTheme(document.documentElement.dataset.theme === "light" ? "light" : "dark");
+themeBtn.onclick = () => paintTheme(document.documentElement.dataset.theme === "light" ? "dark" : "light");
 }
 </script>
 </body>
