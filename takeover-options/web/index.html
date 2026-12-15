@@ -437,12 +437,14 @@ html[data-scroll="on"] .appear.in.noplay{animation:none;opacity:1}
     const full = nodes.map((n) => n.textContent);
     const label = full.join("").replace(/\s+/g, " ").trim();
     if (!label) { el.classList.add("typed-go"); return; }
+    const gen = el.dataset.typegen || "0";
     el.dataset.typed = "1";
     if (!el.getAttribute("aria-label")) el.setAttribute("aria-label", label);
     nodes.forEach((n) => { n.textContent = ""; });
     el.classList.add("typed-go", "typing");
     let ni = 0, i = 0;
     const step = () => {
+      if ((el.dataset.typegen || "0") !== gen) return;
       while (ni < nodes.length && i >= full[ni].length) { ni++; i = 0; }
       if (ni >= nodes.length) { el.classList.remove("typing"); return; }
       const ch = full[ni][i++];
@@ -451,6 +453,17 @@ html[data-scroll="on"] .appear.in.noplay{animation:none;opacity:1}
     };
     step();
   }
+  window.retypeHeading = function (el) {
+    if (!el) return;
+    el.dataset.typegen = String((+el.dataset.typegen || 0) + 1);
+    delete el.dataset.typed;
+    const deal = el.closest("#deal");
+    if (deal) delete deal.dataset.typedhead;
+    el.classList.remove("typed-go", "typing");
+    const r = el.getBoundingClientRect();
+    if (r.height > 0 && r.bottom > 0 && r.top < innerHeight * 0.92) typewrite(el);
+    else el.classList.add("typed-go");
+  };
   function start(el) {
     setTimeout(() => typewrite(el), Math.min(queued, 6) * 110);
     queued++;
@@ -687,6 +700,7 @@ function renderDeal() {
   const sum = summaryOf(r);
   const fitTxt = f.basis === "quotes" ? num(f.mean_abs_error_half_spreads, 2) : f.quotes + (f.quotes === 1 ? " quote" : " quotes");
   const fitSub = f.basis === "quotes" ? `half-spreads, ${f.quotes} quotes` : "fit to stock price and priors";
+  delete $("#deal").dataset.typedhead;
   $("#deal").innerHTML = `
     <div class="appear">
     <div class="dealhead"><div><h2>${esc(r.target || r.ticker)} <span class="tag">${esc(r.ticker)}</span></h2>
@@ -709,6 +723,7 @@ function renderDeal() {
     <div class="row" style="margin-top:8px"><label style="grid-auto-flow:column;align-items:center;gap:10px">Horizon
       <input type="range" id="hzr" min="5" max="540" step="1" value="${horizon}"></label><span class="note" id="hzlab"></span></div>
     </div>`;
+  if (window.retypeHeading) window.retypeHeading($("#deal h2"));
   $("#hz").innerHTML = d.exps.slice(0, 10).map((e) => `<button data-e="${e}" class="tone-blue ${e === expSel ? "on" : ""}">${pillIcon("date")}${fdate(e, false)}</button>`).join("");
   $$("#hz button").forEach((b) => b.onclick = () => { expSel = b.dataset.e; horizon = days(d.asof, expSel); updateHorizon(); });
   $("#hzr").oninput = (e) => { horizon = +e.target.value; expSel = d.exps.find((x) => days(d.asof, x) === horizon) || null; updateHorizon(true); };
@@ -870,6 +885,7 @@ function drawDist(svg, W, H) {
 function renderSmileSection() {
   const d = cur, f = d.fit, i = d.row.inputs;
   $("#smiletitle").textContent = "What " + (d.row.ticker || "the") + "'s options say";
+  if (window.retypeHeading) window.retypeHeading($("#smiletitle"));
   const used = d.quotes.length, raw = d.raw.length;
   $("#smilelede").textContent = raw ?
     `${raw} quotes in the chain on ${fdate(d.asof)}; ${used} passed the paper's filters (out of the money, two-sided, a mid of at least 5 cents, a spread no wider than the mid, inside the no-arbitrage bounds). ` +
